@@ -1,0 +1,71 @@
+﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Ticket/Status/{rClientTicketStatusId}/Delete"
+@model iTech_Core_3.Areas.Admin.Pages.Clients.TicketStatuses.DeleteModel
+
+@{
+    ViewData["Title"] = "ClientTicketStatus (Delete)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <hr />
+    <div class="text-right">
+        <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to ClientTicketStatus</a>
+    </div>
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketStatus.Disabled)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketStatus.Disabled)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketStatus.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketStatus.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketStatus.Notes)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketStatus.Notes)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketStatus.Order)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketStatus.Order)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketStatus.DateCreated)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketStatus.DateCreated)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketStatus.DateModified)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketStatus.DateModified)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketStatus.Client)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketStatus.Client.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketStatus.TicketStatusType)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketStatus.TicketStatusType.Name)
+        </dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="ClientTicketStatus.ClientTicketStatusId" />
+        <input type="submit" value="Delete" class="btn btn-danger" />
+    </form>
+</div>

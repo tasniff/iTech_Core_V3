@@ -1,0 +1,26 @@
+﻿using iTech.Data;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace iTech_Core_3.Areas.Admin.Pages.Clients
+{
+    public class IndexModel : PageModel
+    {
+        private readonly iTech.Data.ApplicationDbContext _context;
+
+        public IndexModel(iTech.Data.ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public IList<Client> Client { get; set; }
+
+        public async Task OnGetAsync(int rCompanyId)
+        {
+            Client = await _context.Clients
+                .Include(c => c.Company).ToListAsync();
+        }
+    }
+}

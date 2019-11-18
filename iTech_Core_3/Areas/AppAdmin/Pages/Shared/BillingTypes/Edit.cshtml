@@ -1,0 +1,53 @@
+﻿@page
+@model iTech_Core_3.Areas.AppAdmin.Pages.Shared.BillingTypes.EditModel
+
+@{
+    ViewData["Title"] = "BillingType (Edit)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" class="form-panel">
+            <div class="text-right">
+                <a asp-page="./Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to BillingType</a>
+            </div>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="BillingType.BillingTypeId" />
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="BillingType.Disabled" /> @Html.DisplayNameFor(model => model.BillingType.Disabled)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="BillingType.Name" class="control-label"></label>
+                <input asp-for="BillingType.Name" class="form-control" />
+                <span asp-validation-for="BillingType.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BillingType.Notes" class="control-label"></label>
+                <input asp-for="BillingType.Notes" class="form-control" />
+                <span asp-validation-for="BillingType.Notes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BillingType.DateCreated" class="control-label"></label>
+                <input asp-for="BillingType.DateCreated" class="form-control" readonly="readonly" />
+                <span asp-validation-for="BillingType.DateCreated" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BillingType.DateModified" class="control-label"></label>
+                <input asp-for="BillingType.DateModified" class="form-control" disabled="disabled" />
+                <span asp-validation-for="BillingType.DateModified" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-success" />
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

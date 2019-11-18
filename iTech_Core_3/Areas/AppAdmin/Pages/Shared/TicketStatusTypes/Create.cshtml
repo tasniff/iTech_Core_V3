@@ -1,0 +1,37 @@
+﻿@page
+@model iTech_Core_3.Areas.AppAdmin.Pages.Shared.TicketStatusTypes.CreateModel
+
+@{
+    ViewData["Title"] = "TicketStatusType (Create)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" class="form-panel">
+            <div class="text-right">
+                <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to TicketStatusType</a>
+            </div>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="TicketStatusType.Disabled" /> @Html.DisplayNameFor(model => model.TicketStatusType.Disabled)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="TicketStatusType.Name" class="control-label"></label>
+                <input asp-for="TicketStatusType.Name" class="form-control" />
+                <span asp-validation-for="TicketStatusType.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-success" />
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

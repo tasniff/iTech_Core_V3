@@ -1,0 +1,66 @@
+﻿@page "/Admin/Company/{rCompanyId}/Clients/{rClientId}/Details"
+@model iTech_Core_3.Areas.Admin.Pages.Clients.DetailsModel
+
+@{
+    ViewData["Title"] = "Client (Details)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<div>
+    <hr />
+    <div class="text-right">
+        <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to Client</a>
+    </div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Client.Disabled)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Client.Disabled)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Client.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Client.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Client.Notes)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Client.Notes)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Client.DateCreated)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Client.DateCreated)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Client.DateModified)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Client.DateModified)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Client.Company)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Client.Company.Name)
+        </dd>
+    </dl>
+</div>
+<div class=""><a asp-page="./Edit" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@Model.Client.ClientId" class="btn btn-sm btn-success">Edit</a></div>
+
+<hr />
+<div>
+    <a asp-page="./Tickets/Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Tickets</a>
+    <a asp-page="./Addresses/Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Addresses</a>
+    <a asp-page="./Rates/Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Rates</a>
+    <a asp-page="./TicketStatuses/Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Ticket Statuses</a>
+</div>
+
+<hr />
+<div class="text-right"><a asp-page="./Delete" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@Model.Client.ClientId" class="btn btn-sm btn-danger">Delete</a></div>

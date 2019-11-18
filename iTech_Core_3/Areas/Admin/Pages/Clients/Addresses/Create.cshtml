@@ -1,0 +1,90 @@
+﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Addresses/Create"
+@model iTech_Core_3.Areas.Admin.Pages.Clients.Addresses.CreateModel
+
+@{
+    ViewData["Title"] = "ClientAddress (Create)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" class="form-panel">
+            <div class="text-right">
+                <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to ClientAddress</a>
+            </div>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="ClientAddress.ClientId" class="control-label"></label>
+                <select asp-for="ClientAddress.ClientId" class="form-control" asp-items="ViewBag.ClientId"></select>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="ClientAddress.Disabled" /> @Html.DisplayNameFor(model => model.ClientAddress.Disabled)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientAddress.Name" class="control-label"></label>
+                <input asp-for="ClientAddress.Name" class="form-control" />
+                <span asp-validation-for="ClientAddress.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="ClientAddress.IsBilling" /> @Html.DisplayNameFor(model => model.ClientAddress.IsBilling)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientAddress.Address1" class="control-label"></label>
+                <input asp-for="ClientAddress.Address1" class="form-control" />
+                <span asp-validation-for="ClientAddress.Address1" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientAddress.Address2" class="control-label"></label>
+                <input asp-for="ClientAddress.Address2" class="form-control" />
+                <span asp-validation-for="ClientAddress.Address2" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientAddress.Address3" class="control-label"></label>
+                <input asp-for="ClientAddress.Address3" class="form-control" />
+                <span asp-validation-for="ClientAddress.Address3" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientAddress.City" class="control-label"></label>
+                <input asp-for="ClientAddress.City" class="form-control" />
+                <span asp-validation-for="ClientAddress.City" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientAddress.StateId" class="control-label"></label>
+                <select asp-for="ClientAddress.StateId" class="form-control" asp-items="ViewBag.StateId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientAddress.Zip" class="control-label"></label>
+                <input asp-for="ClientAddress.Zip" class="form-control" />
+                <span asp-validation-for="ClientAddress.Zip" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientAddress.Phone" class="control-label"></label>
+                <input asp-for="ClientAddress.Phone" class="form-control" />
+                <span asp-validation-for="ClientAddress.Phone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientAddress.Fax" class="control-label"></label>
+                <input asp-for="ClientAddress.Fax" class="form-control" />
+                <span asp-validation-for="ClientAddress.Fax" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientAddress.Email" class="control-label"></label>
+                <input asp-for="ClientAddress.Email" class="form-control" />
+                <span asp-validation-for="ClientAddress.Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-success" />
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,55 @@
+﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Ticket/Create"
+@model iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.CreateModel
+
+@{
+    ViewData["Title"] = "Client Ticket (Create)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" class="form-panel">
+            <div class="text-right">
+                <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to Tickets</a>
+            </div>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="ClientTicket.ClientId" class="control-label"></label>
+                <select asp-for="ClientTicket.ClientId" class="form-control" asp-items="ViewBag.ClientId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicket.ClientTicketStatusId" class="control-label"></label>
+                <select asp-for="ClientTicket.ClientTicketStatusId" class="form-control" asp-items="ViewBag.ClientTicketStatusId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicket.IssueDate" class="control-label"></label>
+                <input asp-for="ClientTicket.IssueDate" class="form-control" />
+                <span asp-validation-for="ClientTicket.IssueDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicket.Name" class="control-label"></label>
+                <input asp-for="ClientTicket.Name" class="form-control" />
+                <span asp-validation-for="ClientTicket.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicket.Note" class="control-label"></label>
+                <textarea asp-for="ClientTicket.Note" class="form-control"></textarea>
+                <span asp-validation-for="ClientTicket.Note" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicket.DateClosed" class="control-label"></label>
+                <input asp-for="ClientTicket.DateClosed" class="form-control" />
+                <span asp-validation-for="ClientTicket.DateClosed" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-lg btn-success" />
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

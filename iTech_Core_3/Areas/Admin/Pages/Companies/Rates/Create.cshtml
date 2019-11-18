@@ -1,0 +1,65 @@
+﻿@page "/Admin/Companies/{rCompanyId}/Rates/Create"
+@model iTech_Core_3.Areas.Admin.Pages.Companies.Rates.CreateModel
+
+@{
+    ViewData["Title"] = "CompanyRate (Create)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" class="form-panel">
+            <div class="text-right">
+                <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to CompanyRate</a>
+            </div>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="CompanyRate.CompanyId" class="control-label"></label>
+                <select asp-for="CompanyRate.CompanyId" class="form-control" asp-items="ViewBag.CompanyId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="CompanyRate.Name" class="control-label"></label>
+                <input asp-for="CompanyRate.Name" class="form-control" />
+                <span asp-validation-for="CompanyRate.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="CompanyRate.Disabled" /> @Html.DisplayNameFor(model => model.CompanyRate.Disabled)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="CompanyRate.Amount" class="control-label"></label>
+                <input asp-for="CompanyRate.Amount" class="form-control" />
+                <span asp-validation-for="CompanyRate.Amount" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CompanyRate.BillingTypeId" class="control-label"></label>
+                <select asp-for="CompanyRate.BillingTypeId" class="form-control" asp-items="ViewBag.BillingTypeId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="CompanyRate.Notes" class="control-label"></label>
+                <textarea asp-for="CompanyRate.Notes" class="form-control"></textarea>
+                <span asp-validation-for="CompanyRate.Notes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CompanyRate.StartDate" class="control-label"></label>
+                <input asp-for="CompanyRate.StartDate" class="form-control" />
+                <span asp-validation-for="CompanyRate.StartDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CompanyRate.EndDate" class="control-label"></label>
+                <input asp-for="CompanyRate.EndDate" class="form-control" />
+                <span asp-validation-for="CompanyRate.EndDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-success" />
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

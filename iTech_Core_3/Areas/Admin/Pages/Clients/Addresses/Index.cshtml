@@ -1,0 +1,124 @@
+﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Addresses/Index"
+@model iTech_Core_3.Areas.Admin.Pages.Clients.Addresses.IndexModel
+
+@{
+    ViewData["Title"] = "ClientAddress";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<p>
+    <a asp-page="Create" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">New ClientAddress</a>
+</p>
+<table class="table table-sm table-striped table-bordered">
+    <thead>
+        <tr>
+            <th></th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].Disabled)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].IsBilling)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].Address1)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].Address2)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].Address3)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].City)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].Zip)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].Phone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].Fax)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].DateCreated)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].DateModified)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].Client)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientAddress[0].State)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ClientAddress)
+        {
+            string disabled_class = string.Empty;
+            if (item.Disabled)
+            {
+                disabled_class = "disabled-row";
+            }
+            <tr class="@disabled_class">
+                <td>
+                    <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientAddressId="@item.ClientAddressId" class="btn btn-sm btn-primary">Details</a>
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Disabled)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IsBilling)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Address1)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Address2)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Address3)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.City)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Zip)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Phone)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Fax)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Email)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DateCreated)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DateModified)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Client.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.State.AlphaCode)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,52 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace iTech.Data
+{
+    public class ClientTicket
+    {
+
+        public ClientTicket()
+        {
+            DateCreated = DateModified = DateTime.Now;
+            IssueDate = DateTime.Now;
+
+        }
+
+        public int ClientTicketId { get; set; }
+
+        [Display(Name = "Client")]
+        public int ClientId { get; set; }
+
+        [Display(Name = "Status")]
+        public int ClientTicketStatusId { get; set; }
+
+        [DataType(DataType.Date)]
+        [Display(Name = "Issue Date")]
+        public DateTime IssueDate { get; set; }
+
+        [Required]
+        [StringLength(78)]
+        [Display(Name = "Ticket")]
+        public string Name { get; set; }
+
+        [Display(Name = "Note")]
+        [DataType(DataType.MultilineText)]
+        public string Note { get; set; }
+
+        [DataType(DataType.DateTime)]
+        [Display(Name = "Date Closed")]
+        public DateTime? DateClosed { get; set; }
+
+        [Display(Name = "Date Created")]
+        public DateTime DateCreated { get; set; }
+
+        [Display(Name = "Date Modified")]
+        public DateTime DateModified { get; set; }
+
+        public virtual Client Client { get; set; }
+
+        public virtual ClientTicketStatus ClientTicketStatus { get; set; }
+
+    }
+}

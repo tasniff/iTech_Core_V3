@@ -1,0 +1,45 @@
+﻿@page
+@model iTech_Core_3.Areas.AppAdmin.Pages.Shared.TicketStatusTypes.DetailsModel
+
+@{
+    ViewData["Title"] = "TicketStatusType (Details)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<div>
+    <hr />
+        <div class="text-right">
+        <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to TicketStatusType</a>
+    </div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.TicketStatusType.Disabled)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.TicketStatusType.Disabled)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.TicketStatusType.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.TicketStatusType.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.TicketStatusType.DateCreated)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.TicketStatusType.DateCreated)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.TicketStatusType.DateModified)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.TicketStatusType.DateModified)
+        </dd>
+    </dl>
+</div>
+    <div class=""><a asp-page="./Edit" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rTicketStatusTypeId="@Model.TicketStatusType.TicketStatusTypeId" class="btn btn-sm btn-success">Edit</a></div>
+    <hr />
+    <div class="text-right"><a asp-page="./Delete" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rTicketStatusTypeId="@Model.TicketStatusType.TicketStatusTypeId" class="btn btn-sm btn-danger">Delete</a></div>

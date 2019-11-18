@@ -1,0 +1,64 @@
+﻿@page
+@model iTech_Core_3.Areas.AppAdmin.Pages.Shared.BillingTypes.IndexModel
+
+@{
+    ViewData["Title"] = "BillingType";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<p>
+    <a asp-page="Create" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">New BillingType</a>
+</p>
+<table class="table table-sm table-striped table-bordered">
+    <thead>
+        <tr>
+            <th></th>
+            <th>
+                @Html.DisplayNameFor(model => model.BillingType[0].Disabled)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BillingType[0].Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BillingType[0].Notes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BillingType[0].DateCreated)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BillingType[0].DateModified)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.BillingType)
+        {
+            string disabled_class = string.Empty;
+            if (item.Disabled)
+            {
+                disabled_class = "disabled-row";
+            }
+            <tr class="@disabled_class">
+                <td>
+                    <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rBillingTypeId="@item.BillingTypeId" class="btn btn-sm btn-primary">Details</a>
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Disabled)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Notes)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DateCreated)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DateModified)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

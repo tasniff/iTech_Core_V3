@@ -1,0 +1,192 @@
+﻿@inject ApplicationDbContext DbContext
+
+@{
+    string companyName = string.Empty;
+    string clientName = string.Empty;
+    int? companyId = null;
+    int? clientId = null;
+
+    if (ViewData["rCompanyId"] != null)
+    {
+        companyId = Convert.ToInt32(ViewData["rCompanyid"].ToString());
+        companyName = DbContext.Companies.Find(companyId).Name.ToString();
+    }
+
+    if (ViewData["rClientId"] != null)
+    {
+        clientId = Convert.ToInt32(ViewData["rClientId"].ToString());
+        clientName = DbContext.Clients.Find(clientId).Name.ToString();
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - iTech</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <nav class="navbar fixed-top nav-top navbar-expand-lg navbar-light bg-info">
+            <div class="container-fluid">
+                <a class="open-nav-button" onclick="openNav()">&#9776;</a>
+                <a class="navbar-brand" asp-area="" asp-page="/Index">iTechonomized</a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
+                    <partial name="_LoginPartial" />
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="AppAdmin" asp-page="/Index">AppAdmin</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="Admin" asp-page="/Index">Admin</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div id="sidebar">
+
+        <ul class="nav nav-pills flex-column">
+            @if (Global.IsAuthenticated())
+            {
+                <li class="nav-item">
+                    <a class="nav-link" asp-area="Admin" asp-page="/Companies/Index">Companies</a>
+                </li>
+                @if (ViewData["rCompanyId"] != null)
+                {
+                    <li class="nav-item dropdown">
+                        <hr />
+                        <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@companyName</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Details">Details</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Edit">Edit</a>
+                            <hr />
+                            <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Clients/Index">Clients</a>
+                            <hr />
+                            <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Addresses/Index">Addresses</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Rates/Index">Rates</a>
+                        </div>
+                    </li>
+                }
+                @if (ViewData["rClientId"] != null)
+                {
+                    <li class="nav-item dropdown">
+                        <hr />
+                        <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@clientName</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Details">Details</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Edit">Edit</a>
+                            <hr />
+                            <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Tickets/Index">Tickets</a>
+                            <hr />
+                            <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Addresses/Index">Addresses</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Rates/Index">Rates</a>
+                            <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/TicketStatuses/Index">Ticket Statuses</a>
+                        </div>
+                    </li>
+                }
+            }
+            <li class="nav-item">
+                <a class="nav-link" href="#">Link</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+            </li>
+        </ul>
+
+    </div>
+
+
+
+    <div class="content" id="content">
+
+
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb small">
+                @if (Global.IsAuthenticated())
+                {
+                    <li class="breadcrumb-item"><a asp-area="" asp-page="/Index">Home</a></li>
+                    if (ViewData["rCompanyId"] != null)
+                    {
+                        <li class="breadcrumb-item">@companyName</li>
+                    }
+                    if (ViewData["rClientId"] != null)
+                    {
+                        <li class="breadcrumb-item">@clientName</li>
+                    }
+                }
+            </ol>
+        </nav>
+        <hr />
+
+        <partial name="_ResultMessage" />
+
+
+        <main role="main" class="main pb-3">
+            @RenderBody()
+        </main>
+
+    </div>
+
+    <footer class="border-top footer text-muted" id="footer">
+        <div class="container-fluid text-center">
+            &copy; 2019 - iTech - <a asp-area="" asp-page="/Privacy">Privacy</a>
+        </div>
+    </footer>
+
+
+
+
+
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $(".alert-success.alert-dismissible").fadeTo(10000, 200).slideUp(200, function () {
+                $(".alert-success.alert-dismissible").alert('close');
+            });
+
+
+
+        });
+
+        function openNav() {
+
+            //alert($("#sidebar").width());
+
+            if ($("#sidebar").width() == "0") {
+                //alert("expanding");
+                $("#sidebar").animate({ width: "250px" }, 350);
+                $("#content").animate({ marginLeft: "250px" }, 350);
+                $("#footer").animate({ paddingLeft: "250px" }, 350);
+            }
+            else {
+                //alert("shrinking");
+                $("#sidebar").animate({ width: "0" }, 350);
+                $("#content").animate({ marginLeft: "0" }, 350);
+                $("#footer").animate({ paddingLeft: "0" }, 350);
+            }
+
+        }
+
+    </script>
+
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

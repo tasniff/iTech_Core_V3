@@ -1,0 +1,128 @@
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+
+namespace iTech.Data
+{
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
+    {
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+            : base(options)
+        {
+        }
+
+        public DbSet<Company> Companies { get; set; }
+        public DbSet<CompanyAddress> CompanyAddresses { get; set; }
+        public DbSet<CompanyRate> CompanyRate { get; set; }
+
+
+        public DbSet<Client> Clients { get; set; }
+        public DbSet<ClientTicket> ClientTickets { get; set; }
+        public DbSet<ClientAddress> ClientAddresses { get; set; }
+        public DbSet<ClientRate> ClientRates { get; set; }
+        public DbSet<ClientTicketStatus> ClientTicketStatuses { get; set; }
+
+
+        public DbSet<State> States { get; set; }
+        public DbSet<BillingType> BillingTypes { get; set; }
+        public DbSet<TicketStatusType> TicketStatusTypes { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+
+            builder.Entity<ApplicationUser>(entity =>
+            {
+                entity.Property(e => e.Id).HasColumnName("UserId");
+                entity.HasMany(e => e.Companies).WithOne(e => e.ApplicationUser).OnDelete(DeleteBehavior.Cascade);
+            });
+
+            builder.Entity<CompanyRate>(entity =>
+            {
+                entity.HasKey(e => e.CompanyRateId);
+                entity.Property(e => e.CompanyRateId).UseIdentityColumn();
+                entity.HasOne(e => e.Company).WithMany(e => e.CompanyRates).HasForeignKey(e => e.CompanyId);
+                entity.HasMany(e => e.ClientRates).WithOne(e => e.CompanyRate).OnDelete(DeleteBehavior.Restrict);
+            });
+
+            builder.Entity<Client>(entity =>
+            {
+                entity.HasKey(e => e.ClientId);
+                entity.Property(e => e.ClientId).UseIdentityColumn();
+                entity.HasOne(e => e.Company).WithMany(e => e.Clients).HasForeignKey(e => e.CompanyId);
+                entity.HasMany(e => e.ClientAddresses).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
+                entity.HasMany(e => e.ClientRates).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
+                entity.HasMany(e => e.ClientTicketStatuses).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
+                entity.HasMany(e => e.ClientTickets).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
+            });
+
+            builder.Entity<ClientTicket>(entity =>
+            {
+                entity.HasKey(e => e.ClientTicketId);
+                entity.Property(e => e.ClientTicketId).UseIdentityColumn();
+                entity.HasOne(e => e.Client).WithMany(e => e.ClientTickets).HasForeignKey(e => e.ClientId);
+                entity.HasOne(e => e.ClientTicketStatus).WithMany(e => e.ClientTickets).HasForeignKey(e => e.ClientTicketStatusId);
+            });
+
+            builder.Entity<ClientAddress>(entity =>
+            {
+                entity.HasKey(e => e.ClientAddressId);
+                entity.Property(e => e.ClientAddressId).UseIdentityColumn();
+                entity.HasOne(e => e.Client).WithMany(e => e.ClientAddresses).HasForeignKey(e => e.ClientId);
+            });
+
+            builder.Entity<ClientRate>(entity =>
+            {
+                entity.HasKey(e => new { e.ClientId, e.CompanyRateId });
+                entity.HasOne(e => e.Client).WithMany(e => e.ClientRates).HasForeignKey(e => e.ClientId);
+                entity.HasOne(e => e.CompanyRate).WithMany(e => e.ClientRates).HasForeignKey(e => e.CompanyRateId);
+            });
+
+            builder.Entity<ClientTicketStatus>(entity =>
+            {
+                entity.HasKey(e => e.ClientTicketStatusId);
+                entity.Property(e => e.ClientTicketStatusId).UseIdentityColumn();
+                entity.HasOne(e => e.Client).WithMany(e => e.ClientTicketStatuses).HasForeignKey(e => e.ClientId);
+                entity.HasOne(e => e.TicketStatusType).WithMany(e => e.ClientTicketStatuses).HasForeignKey(e => e.TicketStatusTypeId);
+                entity.HasMany(e => e.ClientTickets).WithOne(e => e.ClientTicketStatus).OnDelete(DeleteBehavior.Restrict);
+            });
+
+
+            builder.Entity<Company>(entity =>
+            {
+                entity.HasKey(e => e.CompanyId);
+                entity.Property(e => e.CompanyId).UseIdentityColumn();
+                entity.HasOne(e => e.ApplicationUser).WithMany(e => e.Companies).HasForeignKey(e => e.UserId);
+                entity.HasMany(e => e.CompanyAddresses).WithOne(e => e.Company).OnDelete(DeleteBehavior.Cascade);
+                entity.HasMany(e => e.CompanyRates).WithOne(e => e.Company).OnDelete(DeleteBehavior.Cascade);
+                entity.HasMany(e => e.Clients).WithOne(e => e.Company).OnDelete(DeleteBehavior.Cascade);
+            });
+
+            builder.Entity<State>(entity =>
+            {
+                entity.HasKey(e => e.StateId);
+                entity.Property(e => e.StateId).UseIdentityColumn();
+                entity.HasMany(e => e.CompanyAddresses).WithOne(e => e.State).OnDelete(DeleteBehavior.Restrict);
+                entity.HasMany(e => e.ClientAddresses).WithOne(e => e.State).OnDelete(DeleteBehavior.Restrict);
+
+            });
+
+            builder.Entity<BillingType>(entity =>
+            {
+                entity.HasKey(e => e.BillingTypeId);
+                entity.Property(e => e.BillingTypeId).UseIdentityColumn();
+                entity.HasMany(e => e.CompanyRates).WithOne(e => e.BillingType).OnDelete(DeleteBehavior.Restrict);
+
+            });
+
+            builder.Entity<TicketStatusType>(entity =>
+            {
+                entity.HasKey(e => e.TicketStatusTypeId);
+                entity.Property(e => e.TicketStatusTypeId).UseIdentityColumn();
+                entity.HasMany(e => e.ClientTicketStatuses).WithOne(e => e.TicketStatusType).OnDelete(DeleteBehavior.Restrict);
+            });
+
+
+
+        }
+    }
+}

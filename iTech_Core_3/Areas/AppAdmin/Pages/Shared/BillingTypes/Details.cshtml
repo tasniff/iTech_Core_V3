@@ -1,0 +1,51 @@
+﻿@page
+@model iTech_Core_3.Areas.AppAdmin.Pages.Shared.BillingTypes.DetailsModel
+
+@{
+    ViewData["Title"] = "BillingType (Details)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<div>
+    <hr />
+        <div class="text-right">
+        <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to BillingType</a>
+    </div>
+    <hr />
+    <div class="text-right"><a asp-page="./Edit" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rBillingTypeId="@Model.BillingType.BillingTypeId" class="btn btn-sm btn-success">Edit</a></div>
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.BillingType.Disabled)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.BillingType.Disabled)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.BillingType.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.BillingType.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.BillingType.Notes)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.BillingType.Notes)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.BillingType.DateCreated)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.BillingType.DateCreated)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.BillingType.DateModified)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.BillingType.DateModified)
+        </dd>
+    </dl>
+</div>
+    <hr />
+    <div class="text-right"><a asp-page="./Delete" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rBillingTypeId="@Model.BillingType.BillingTypeId" class="btn btn-sm btn-danger">Delete</a></div>
