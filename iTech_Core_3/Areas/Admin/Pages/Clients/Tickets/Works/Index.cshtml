@@ -1,0 +1,48 @@
+﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Ticket/{rClientTicketId}/Work/Index"
+@model iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works.IndexModel
+
+@{
+    ViewData["Title"] = "ClientTicketWork";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<p>
+    <a asp-page="Create" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-primary">New ClientTicketWork</a>
+</p>
+<table class="table table-sm table-striped table-bordered">
+    <thead>
+        <tr>
+            <th></th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketWork[0].DateWorkDone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketWork[0].Summary)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketWork[0].Hours)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.ClientTicketWork) {
+        <tr>
+            <td>
+                <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketWorkId="@item.ClientTicketWorkId" class="btn btn-sm btn-primary">Details</a>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateWorkDone)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Summary)
+            </td>
+            <td>
+                <div>@Html.DisplayFor(modelItem => item.Hours)</div>
+                <div class="small">@Html.DisplayFor(modelItem => item.CompanyRate.Name)</div>
+                <div class="small">@Html.DisplayFor(modelItem => item.ApplicationUser.UserName)</div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

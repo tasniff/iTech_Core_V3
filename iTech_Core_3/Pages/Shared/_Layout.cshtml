@@ -3,8 +3,10 @@
 @{
     string companyName = string.Empty;
     string clientName = string.Empty;
+    string ticketName = string.Empty;
     int? companyId = null;
     int? clientId = null;
+    int? ticketId = null;
 
     if (ViewData["rCompanyId"] != null)
     {
@@ -16,6 +18,12 @@
     {
         clientId = Convert.ToInt32(ViewData["rClientId"].ToString());
         clientName = DbContext.Clients.Find(clientId).Name.ToString();
+    }
+
+    if (ViewData["rClientTicketId"] != null)
+    {
+        ticketId = Convert.ToInt32(ViewData["rClientTicketId"].ToString());
+        ticketName = DbContext.ClientTickets.Find(ticketId).Name.ToString();
     }
 }
 
@@ -122,6 +130,10 @@
                     if (ViewData["rClientId"] != null)
                     {
                         <li class="breadcrumb-item">@clientName</li>
+                    }
+                    if (ViewData["rClientTicketId"] != null)
+                    {
+                        <li class="breadcrumb-item">@ticketName</li>
                     }
                 }
             </ol>

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace iTech.Data
@@ -47,6 +48,8 @@ namespace iTech.Data
         public virtual Client Client { get; set; }
 
         public virtual ClientTicketStatus ClientTicketStatus { get; set; }
+
+        public List<ClientTicketWork> ClientTicketWorks { get; set; }
 
     }
 }

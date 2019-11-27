@@ -153,6 +153,19 @@ namespace iTech.Data
                 .ToList();
             return new SelectList(rates, "CompanyRateId", "Name");
         }
+
+        public SelectList GetClientRatesSelectListByClientId(int clientid)
+        {
+            IEnumerable<ClientRate> rates = new List<ClientRate>();
+            rates = context.ClientRates
+                .Where(c => c.ClientId == clientid)
+                .Where(c => c.CompanyRate.Disabled == false)
+                .Where(c => c.Disabled == false)
+                .OrderBy(c => c.Name)
+                .ToList();
+            return new SelectList(rates, "CompanyRateId", "Name");
+        }
+
         public static void Display_Message(int result, string message, int? reason = LogCode.Success)
         {
             var tempData = _tempDataDictionaryFactory.GetTempData(_httpContextAccessor.HttpContext);
@@ -189,7 +202,7 @@ namespace iTech.Helpers.RouteDataHelper
         public static List<string> RouteDataKeys = new List<string> {
             "rCompanyId",
             "rClientId",
-            "rTicketId"
+            "rClientTicketId"
             };
 
         public MyRouteDataHelper()

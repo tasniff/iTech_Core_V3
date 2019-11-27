@@ -501,6 +501,56 @@ namespace iTech.Data.Migrations
                     b.ToTable("ClientTicketStatuses");
                 });
 
+            modelBuilder.Entity("iTech.Data.ClientTicketWork", b =>
+                {
+                    b.Property<int>("ClientTicketWorkId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:IdentityIncrement", 1)
+                        .HasAnnotation("SqlServer:IdentitySeed", 1)
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("ClientTicketId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CompanyRateId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateWorkDone")
+                        .HasColumnType("datetime2");
+
+                    b.Property<double>("Hours")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Summary")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(255)")
+                        .HasMaxLength(255);
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)")
+                        .HasMaxLength(450);
+
+                    b.HasKey("ClientTicketWorkId");
+
+                    b.HasIndex("ClientTicketId");
+
+                    b.HasIndex("CompanyRateId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("ClientTicketWorks");
+                });
+
             modelBuilder.Entity("iTech.Data.Company", b =>
                 {
                     b.Property<int>("CompanyId")
@@ -849,6 +899,25 @@ namespace iTech.Data.Migrations
                         .HasForeignKey("TicketStatusTypeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("iTech.Data.ClientTicketWork", b =>
+                {
+                    b.HasOne("iTech.Data.ClientTicket", "ClientTicket")
+                        .WithMany("ClientTicketWorks")
+                        .HasForeignKey("ClientTicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("iTech.Data.CompanyRate", "CompanyRate")
+                        .WithMany("ClientTicketWorks")
+                        .HasForeignKey("CompanyRateId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("iTech.Data.ApplicationUser", "ApplicationUser")
+                        .WithMany("ClientTicketWorks")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("iTech.Data.Company", b =>
