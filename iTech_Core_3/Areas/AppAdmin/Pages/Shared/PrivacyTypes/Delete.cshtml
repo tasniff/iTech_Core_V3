@@ -1,0 +1,53 @@
+﻿@page "/AppAdmin/Privacy/Types/{rPrivacyTypeId}/Delete"
+@model iTech_Core_3.Areas.AppAdmin.Pages.Shared.PrivacyTypes.DeleteModel
+
+@{
+    ViewData["Title"] = "Privacy Type (Delete)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <hr />
+    <div class="text-right">
+        <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to Privacy Types</a>
+    </div>
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PrivacyType.Disabled)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PrivacyType.Disabled)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PrivacyType.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PrivacyType.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PrivacyType.Order)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PrivacyType.Order)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PrivacyType.DateCreated)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PrivacyType.DateCreated)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PrivacyType.DateModified)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PrivacyType.DateModified)
+        </dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="PrivacyType.PrivacyTypeId" />
+        <input type="submit" value="Delete" class="btn btn-sm btn-danger" />
+    </form>
+</div>

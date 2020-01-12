@@ -49,6 +49,8 @@ namespace iTech
                     options.Conventions.AuthorizeAreaFolder("Admin", "/Companies", "CompanyAdmin");
                 });
 
+            services.AddServerSideBlazor();
+
             services.AddAuthorization(options =>
             {
                 options.AddPolicy("AppAdmin",
@@ -58,6 +60,8 @@ namespace iTech
                 options.AddPolicy("ClientAdmin",
                      policy => policy.RequireRole("Administrator", "CompanyAdmin", "ClientAdmin"));
             });
+
+            services.AddScoped<ClientService>();
 
         }
 
@@ -87,6 +91,9 @@ namespace iTech
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapRazorPages();
+                endpoints.MapBlazorHub();
+                //endpoints.MapFallbackToPage("/Shared/_Host");
+
             });
 
             Global.Configure(

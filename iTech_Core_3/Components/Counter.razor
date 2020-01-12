@@ -1,0 +1,124 @@
+﻿@inject iTech.Data.ClientService clientService;
+
+@*<h1>Counter</h1>
+
+<p>Current count: @currentCount</p>
+
+<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+    *@
+<div>Companies</div>
+
+@if (clientList == null)
+{
+    <div>Loading ... please wait</div>
+}
+else
+{
+    <ul>
+        @foreach (var client in clientList)
+        {
+            <li>@client.Name</li>
+        }
+    </ul>
+}
+
+<div>
+    <div style="float:left">
+        <button class="btn btn-primary" @onclick="@AddClient">Add Client</button>
+    </div>
+</div>
+
+
+@if (isAdd)
+{
+    <div class="modal" tabindex="-1" style="display:block" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">@modalTitle</h3>
+                    <button type="button" class="close" @onclick="closeModal">
+                        <span aria-hidden="true">X</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <input type="hidden" @bind="CompanyId" />
+                        <div class="form-group">
+                            <label for="Name" class="control-label">Name</label>
+                            <input for="Name" class="form-control" @bind="Name" />
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-block btn-info" @onclick="@(async () => await SaveClient())" data-dismiss="modal">Save</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+@code {
+    private int currentCount = 0;
+
+    protected List<iTech.Data.Client> clientList;
+    protected bool isAdd = false;
+
+    protected Data.Client Client = new Data.Client();
+
+    protected int CompanyId { get; set; } = 1;
+
+    protected string Name { get; set; }
+
+
+
+    protected string modalTitle { get; set; }
+
+    //protected class ClientViewModel
+    //{
+    //    public int CompanyId { get; set; }
+    //    public string Name { get; set; }
+    //}
+
+    protected override async Task OnInitializedAsync()
+    {
+        await GetAllClientByCompanyId();
+        Client.CompanyId = 1;
+    }
+
+
+    private void IncrementCount()
+    {
+        currentCount++;
+    }
+
+    protected void AddClient()
+    {
+        Client = new Data.Client();
+        Client.CompanyId = 1;
+        this.modalTitle = "Add Client";
+        this.isAdd = true;
+    }
+    protected async Task GetAllClientByCompanyId()
+    {
+        clientList = await clientService.GetAllByComanyId(1, 3);
+    }
+
+    protected async Task SaveClient()
+    {
+        await Task.Run(() =>
+        {
+            Client.CompanyId = CompanyId;
+            Client.Name = Name;
+            clientService.AddClient(Client);
+        });
+
+        this.isAdd = false;
+        await GetAllClientByCompanyId();
+    }
+    protected void closeModal()
+    {
+        this.isAdd = false;
+    }
+}

@@ -30,6 +30,7 @@ namespace iTech.Data
         public List<Company> Companies { get; set; }
 
         public List<ClientTicketWork> ClientTicketWorks { get; set; }
+        public List<ClientTicketNote> ClientTicketNotes { get; set; }
 
 
     }

@@ -15,11 +15,11 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients
             _context = context;
         }
 
-        public IList<Client> Client { get; set; }
+        public IList<Client> Clients { get; set; }
 
         public async Task OnGetAsync(int rCompanyId)
         {
-            Client = await _context.Clients
+            Clients = await _context.Clients
                 .Include(c => c.Company).ToListAsync();
         }
     }

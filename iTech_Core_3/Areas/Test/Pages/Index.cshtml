@@ -1,0 +1,10 @@
+﻿@page "/Test/{value?}"
+@model iTech.Areas.Test.Pages.IndexModel
+
+
+<h1>Test</h1>
+
+<h3>@Model.value</h3>
+
+
+@(await Html.RenderComponentAsync<iTech.Components.Test>(RenderMode.ServerPrerendered, new { value = Model.value }))

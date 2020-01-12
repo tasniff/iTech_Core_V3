@@ -135,9 +135,9 @@ button.accept-policy {
 }
 
 #content {
-    transition: margin-left .5s; /* If you want a transition effect */
+    /* transition: margin-left .5s;  If you want a transition effect */
     padding: 5px;
-    margin-left: 250px;
+    margin-left: 260px;
 }
 
 .content {

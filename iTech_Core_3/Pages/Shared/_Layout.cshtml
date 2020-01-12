@@ -35,6 +35,7 @@
     <title>@ViewData["Title"] - iTech</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" />
+    <base href="~/" />
 </head>
 <body>
     <header>
@@ -164,7 +165,9 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/_framework/blazor.server.js"></script>
 
+    @RenderSection("Scripts", required: false)
 
     <script type="text/javascript">
         $(document).ready(function () {
@@ -183,22 +186,19 @@
 
             if ($("#sidebar").width() == "0") {
                 //alert("expanding");
-                $("#sidebar").animate({ width: "250px" }, 350);
-                $("#content").animate({ marginLeft: "250px" }, 350);
-                $("#footer").animate({ paddingLeft: "250px" }, 350);
+                $("#sidebar").animate({ width: "250px" }, 100);
+                $("#content").animate({ marginLeft: "260px" }, 100);
+                $("#footer").animate({ paddingLeft: "260px" }, 100);
             }
             else {
                 //alert("shrinking");
-                $("#sidebar").animate({ width: "0" }, 350);
-                $("#content").animate({ marginLeft: "0" }, 350);
-                $("#footer").animate({ paddingLeft: "0" }, 350);
+                $("#sidebar").animate({ width: "0" }, 100);
+                $("#content").animate({ marginLeft: "20px" }, 100);
+                $("#footer").animate({ paddingLeft: "20px" }, 100);
             }
 
         }
 
     </script>
-
-
-    @RenderSection("Scripts", required: false)
 </body>
 </html>

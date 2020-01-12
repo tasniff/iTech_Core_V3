@@ -166,6 +166,12 @@ namespace iTech.Data
             return new SelectList(rates, "CompanyRateId", "Name");
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="result"></param>
+        /// <param name="message"></param>
+        /// <param name="reason"></param>
         public static void Display_Message(int result, string message, int? reason = LogCode.Success)
         {
             var tempData = _tempDataDictionaryFactory.GetTempData(_httpContextAccessor.HttpContext);
@@ -276,6 +282,13 @@ struct DisplayMessageResult
 
 }
 
+
+struct EnabledOptions
+{
+    public const int Enabled = 1;
+    public const int Disabled = 2;
+    public const int All = 3;
+}
 
 public class DisplayMessages
 {

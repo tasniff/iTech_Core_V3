@@ -456,6 +456,69 @@ namespace iTech.Data.Migrations
                     b.ToTable("ClientTickets");
                 });
 
+            modelBuilder.Entity("iTech.Data.ClientTicketNote", b =>
+                {
+                    b.Property<int>("ClientTicketNoteId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:IdentityIncrement", 1)
+                        .HasAnnotation("SqlServer:IdentitySeed", 1)
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Cc")
+                        .HasColumnType("nvarchar(4000)")
+                        .HasMaxLength(4000);
+
+                    b.Property<int>("ClientTicketId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("From")
+                        .HasColumnType("nvarchar(400)")
+                        .HasMaxLength(400);
+
+                    b.Property<string>("Note")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PrivacyTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RawData")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Summary")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(1000)")
+                        .HasMaxLength(1000);
+
+                    b.Property<string>("To")
+                        .HasColumnType("nvarchar(4000)")
+                        .HasMaxLength(4000);
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)")
+                        .HasMaxLength(450);
+
+                    b.HasKey("ClientTicketNoteId");
+
+                    b.HasIndex("ClientTicketId");
+
+                    b.HasIndex("PrivacyTypeId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("ClientTicketNote");
+                });
+
             modelBuilder.Entity("iTech.Data.ClientTicketStatus", b =>
                 {
                     b.Property<int>("ClientTicketStatusId")
@@ -715,6 +778,36 @@ namespace iTech.Data.Migrations
                     b.ToTable("CompanyRate");
                 });
 
+            modelBuilder.Entity("iTech.Data.PrivacyType", b =>
+                {
+                    b.Property<int>("PrivacyTypeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:IdentityIncrement", 1)
+                        .HasAnnotation("SqlServer:IdentitySeed", 1)
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("Disabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(255)")
+                        .HasMaxLength(255);
+
+                    b.Property<int>("Order")
+                        .HasColumnType("int");
+
+                    b.HasKey("PrivacyTypeId");
+
+                    b.ToTable("PrivacyTypes");
+                });
+
             modelBuilder.Entity("iTech.Data.State", b =>
                 {
                     b.Property<int>("StateId")
@@ -884,6 +977,26 @@ namespace iTech.Data.Migrations
                         .HasForeignKey("ClientTicketStatusId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("iTech.Data.ClientTicketNote", b =>
+                {
+                    b.HasOne("iTech.Data.ClientTicket", "ClientTicket")
+                        .WithMany("ClientTicketNotes")
+                        .HasForeignKey("ClientTicketId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("iTech.Data.PrivacyType", "PrivacyType")
+                        .WithMany("ClientTicketNotes")
+                        .HasForeignKey("PrivacyTypeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("iTech.Data.ApplicationUser", "ApplicationUser")
+                        .WithMany("ClientTicketNotes")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("iTech.Data.ClientTicketStatus", b =>

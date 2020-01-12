@@ -15,6 +15,7 @@
         <tr>
             <th></th>
             <th></th>
+            <th></th>
             <th>
                 @Html.DisplayNameFor(model => model.ClientTicket[0].ClientTicketStatusId)
             </th>
@@ -48,6 +49,9 @@
             </td>
             <td>
                 <a asp-page="./Works/Index" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketId="@item.ClientTicketId" class="btn btn-sm btn-primary">Work</a>
+            </td>
+            <td>
+                <a asp-page="./Notes/Index" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketId="@item.ClientTicketId" class="btn btn-sm btn-primary">Notes</a>
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.ClientTicketStatus.Name)

@@ -1,0 +1,51 @@
+﻿@page "/AppAdmin/Privacy/Types/{rPrivacyTypeId}/Details"
+@model iTech_Core_3.Areas.AppAdmin.Pages.Shared.PrivacyTypes.DetailsModel
+
+@{
+    ViewData["Title"] = "Privacy Type (Details)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<div>
+    <hr />
+    <div class="text-right">
+        <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to Privacy Types</a>
+    </div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PrivacyType.Disabled)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PrivacyType.Disabled)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PrivacyType.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PrivacyType.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PrivacyType.Order)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PrivacyType.Order)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PrivacyType.DateCreated)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PrivacyType.DateCreated)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.PrivacyType.DateModified)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PrivacyType.DateModified)
+        </dd>
+    </dl>
+</div>
+<div class=""><a asp-page="./Edit" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rPrivacyTypeId="@Model.PrivacyType.PrivacyTypeId" class="btn btn-lg btn-success">Edit</a></div>
+<hr />
+<div class="text-right"><a asp-page="./Delete" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rPrivacyTypeId="@Model.PrivacyType.PrivacyTypeId" class="btn btn-sm btn-danger">Delete</a></div>

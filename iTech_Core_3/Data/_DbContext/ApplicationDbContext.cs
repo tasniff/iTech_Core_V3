@@ -10,6 +10,8 @@ namespace iTech.Data
         {
         }
 
+
+
         public DbSet<Company> Companies { get; set; }
         public DbSet<CompanyAddress> CompanyAddresses { get; set; }
         public DbSet<CompanyRate> CompanyRate { get; set; }
@@ -22,10 +24,15 @@ namespace iTech.Data
         public DbSet<ClientRate> ClientRates { get; set; }
         public DbSet<ClientTicketStatus> ClientTicketStatuses { get; set; }
 
+        public DbSet<ClientTicketNote> ClientTicketNote { get; set; }
+
 
         public DbSet<State> States { get; set; }
         public DbSet<BillingType> BillingTypes { get; set; }
         public DbSet<TicketStatusType> TicketStatusTypes { get; set; }
+
+
+        public DbSet<PrivacyType> PrivacyTypes { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -36,6 +43,7 @@ namespace iTech.Data
                 entity.Property(e => e.Id).HasColumnName("UserId");
                 entity.HasMany(e => e.Companies).WithOne(e => e.ApplicationUser).OnDelete(DeleteBehavior.Cascade);
                 entity.HasMany(e => e.ClientTicketWorks).WithOne(e => e.ApplicationUser).OnDelete(DeleteBehavior.Restrict);
+                entity.HasMany(e => e.ClientTicketNotes).WithOne(e => e.ApplicationUser).OnDelete(DeleteBehavior.Restrict);
             });
 
             builder.Entity<CompanyRate>(entity =>
@@ -74,6 +82,15 @@ namespace iTech.Data
                 entity.HasOne(e => e.ClientTicket).WithMany(e => e.ClientTicketWorks).HasForeignKey(e => e.ClientTicketId);
                 entity.HasOne(e => e.CompanyRate).WithMany(e => e.ClientTicketWorks).HasForeignKey(e => e.CompanyRateId);
                 entity.HasOne(e => e.ApplicationUser).WithMany(e => e.ClientTicketWorks).HasForeignKey(e => e.UserId);
+            });
+            
+            builder.Entity<ClientTicketNote>(entity =>
+            {
+                entity.HasKey(e => e.ClientTicketNoteId);
+                entity.Property(e => e.ClientTicketNoteId).UseIdentityColumn();
+                entity.HasOne(e => e.ClientTicket).WithMany(e => e.ClientTicketNotes).HasForeignKey(e => e.ClientTicketId);
+                entity.HasOne(e => e.ApplicationUser).WithMany(e => e.ClientTicketNotes).HasForeignKey(e => e.UserId);
+                entity.HasOne(e => e.PrivacyType).WithMany(e => e.ClientTicketNotes).HasForeignKey(e => e.PrivacyTypeId);
             });
 
             builder.Entity<ClientAddress>(entity =>
@@ -134,6 +151,13 @@ namespace iTech.Data
                 entity.HasMany(e => e.ClientTicketStatuses).WithOne(e => e.TicketStatusType).OnDelete(DeleteBehavior.Restrict);
             });
 
+            builder.Entity<PrivacyType>(entity =>
+            {
+                entity.HasKey(e => e.PrivacyTypeId);
+                entity.Property(e => e.PrivacyTypeId).UseIdentityColumn();
+                entity.HasMany(e => e.ClientTicketNotes).WithOne(e => e.PrivacyType).OnDelete(DeleteBehavior.Restrict);
+
+            });
 
 
         }
