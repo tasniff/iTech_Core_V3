@@ -30,7 +30,9 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
             ClientTicketWork = await _context.ClientTicketWorks
                 .Include(c => c.ApplicationUser)
                 .Include(c => c.ClientTicket)
-                .Include(c => c.CompanyRate).FirstOrDefaultAsync(m => m.ClientTicketWorkId == rClientTicketWorkId);
+                .Include(c => c.ClientRate)
+                .Include(c => c.ClientRate.CompanyRate)
+                .FirstOrDefaultAsync(m => m.ClientTicketWorkId == rClientTicketWorkId);
 
             if (ClientTicketWork == null)
             {

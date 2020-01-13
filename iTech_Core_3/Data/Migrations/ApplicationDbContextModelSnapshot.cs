@@ -15,7 +15,7 @@ namespace iTech.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "3.0.0")
+                .HasAnnotation("ProductVersion", "3.1.0")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
@@ -385,6 +385,11 @@ namespace iTech.Data.Migrations
 
             modelBuilder.Entity("iTech.Data.ClientRate", b =>
                 {
+                    b.Property<int>("ClientRateId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
                     b.Property<int>("ClientId")
                         .HasColumnType("int");
 
@@ -405,7 +410,12 @@ namespace iTech.Data.Migrations
                         .HasColumnType("nvarchar(250)")
                         .HasMaxLength(250);
 
-                    b.HasKey("ClientId", "CompanyRateId");
+                    b.Property<int>("Order")
+                        .HasColumnType("int");
+
+                    b.HasKey("ClientRateId");
+
+                    b.HasIndex("ClientId");
 
                     b.HasIndex("CompanyRateId");
 
@@ -573,10 +583,10 @@ namespace iTech.Data.Migrations
                         .HasAnnotation("SqlServer:IdentitySeed", 1)
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int>("ClientTicketId")
+                    b.Property<int>("ClientRateId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("CompanyRateId")
+                    b.Property<int>("ClientTicketId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("DateCreated")
@@ -605,9 +615,9 @@ namespace iTech.Data.Migrations
 
                     b.HasKey("ClientTicketWorkId");
 
-                    b.HasIndex("ClientTicketId");
+                    b.HasIndex("ClientRateId");
 
-                    b.HasIndex("CompanyRateId");
+                    b.HasIndex("ClientTicketId");
 
                     b.HasIndex("UserId");
 
@@ -1016,16 +1026,17 @@ namespace iTech.Data.Migrations
 
             modelBuilder.Entity("iTech.Data.ClientTicketWork", b =>
                 {
+                    b.HasOne("iTech.Data.ClientRate", "ClientRate")
+                        .WithMany("ClientTicketWorks")
+                        .HasForeignKey("ClientRateId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("iTech.Data.ClientTicket", "ClientTicket")
                         .WithMany("ClientTicketWorks")
                         .HasForeignKey("ClientTicketId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.HasOne("iTech.Data.CompanyRate", "CompanyRate")
-                        .WithMany("ClientTicketWorks")
-                        .HasForeignKey("CompanyRateId")
-                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("iTech.Data.ApplicationUser", "ApplicationUser")
                         .WithMany("ClientTicketWorks")

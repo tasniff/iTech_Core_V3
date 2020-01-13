@@ -1,5 +1,5 @@
-﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Rates/{rCompanyRateId}/Edit"
-@model iTech_Core_3.Areas.Admin.Pages.Clients.Rates.EditModel
+﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Rates/{rClientRateId}/Edit"
+@model iTech.EditModel
 
 @{
     ViewData["Title"] = "ClientRate (Edit)";
@@ -14,36 +14,41 @@
                 <a asp-page="./Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to ClientRate</a>
             </div>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            @*<input type="hidden" asp-for="ClientRate.ClientId" />
-            <input type="hidden" asp-for="ClientRate.CompanyRateId" />*@
+            <input type="hidden" asp-for="rate.ClientRateId" />
+            <div class="form-group">
+                <label asp-for="rate.ClientId" class="control-label"></label>
+                <select asp-for="rate.ClientId" class="form-control" asp-items="ViewBag.ClientId"></select>
+                <span asp-validation-for="rate.ClientId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="rate.CompanyRateId" class="control-label"></label>
+                <select asp-for="rate.CompanyRateId" class="form-control" asp-items="ViewBag.CompanyRateId"></select>
+                <span asp-validation-for="rate.CompanyRateId" class="text-danger"></span>
+            </div>
             <div class="form-group form-check">
                 <label class="form-check-label">
-                    <input class="form-check-input" asp-for="ClientRate.Disabled" /> @Html.DisplayNameFor(model => model.ClientRate.Disabled)
+                    <input class="form-check-input" asp-for="rate.Disabled" /> @Html.DisplayNameFor(model => model.rate.Disabled)
                 </label>
             </div>
             <div class="form-group">
-                <label asp-for="ClientRate.ClientId" class="control-label"></label>
-                <select asp-for="ClientRate.ClientId" class="form-control" asp-items="ViewBag.ClientId" readonly="true"></select>
+                <label asp-for="rate.Name" class="control-label"></label>
+                <input asp-for="rate.Name" class="form-control" />
+                <span asp-validation-for="rate.Name" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="ClientRate.CompanyRateId" class="control-label"></label>
-                <select asp-for="ClientRate.CompanyRateId" class="form-control" asp-items="ViewBag.CompanyRateId" readonly="true"></select>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="ClientRate.Name" class="control-label"></label>
-                <input asp-for="ClientRate.Name" class="form-control" />
-                <span asp-validation-for="ClientRate.Name" class="text-danger"></span>
+                <label asp-for="rate.Order" class="control-label"></label>
+                <input asp-for="rate.Order" class="form-control" />
+                <span asp-validation-for="rate.Order" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="ClientRate.DateCreated" class="control-label"></label>
-                <input asp-for="ClientRate.DateCreated" class="form-control" readonly="readonly" />
-                <span asp-validation-for="ClientRate.DateCreated" class="text-danger"></span>
+                <label asp-for="rate.DateCreated" class="control-label"></label>
+                <input asp-for="rate.DateCreated" class="form-control" readonly="readonly" />
+                <span asp-validation-for="rate.DateCreated" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="ClientRate.DateModified" class="control-label"></label>
-                <input asp-for="ClientRate.DateModified" class="form-control" disabled="disabled" />
-                <span asp-validation-for="ClientRate.DateModified" class="text-danger"></span>
+                <label asp-for="rate.DateModified" class="control-label"></label>
+                <input asp-for="rate.DateModified" class="form-control" disabled="disabled" />
+                <span asp-validation-for="rate.DateModified" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-success" />

@@ -1,10 +1,13 @@
-﻿using iTech.Data;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using System.Threading.Tasks;
+using iTech.Data;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Clients.Rates
+namespace iTech
 {
     public class DetailsModel : PageModel
     {
@@ -17,9 +20,18 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Rates
 
         public ClientRate ClientRate { get; set; }
 
-        public async Task<IActionResult> OnGetAsync(int? rClientId)
+        [BindProperty(SupportsGet = true)]
+        public int rCompanyId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int? rClientRateId { get; set; }
+
+        public async Task<IActionResult> OnGetAsync()
         {
-            if (rClientId == null)
+            if (rClientRateId == null)
             {
                 return NotFound();
             }
@@ -27,7 +39,8 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Rates
             ClientRate = await _context.ClientRates
                 .Include(c => c.Client)
                 .Include(c => c.CompanyRate)
-                .FirstOrDefaultAsync(m => m.ClientId == rClientId);
+                .Include(c => c.CompanyRate.BillingType)
+                .FirstOrDefaultAsync(m => m.ClientRateId == rClientRateId);
 
             if (ClientRate == null)
             {

@@ -30,7 +30,7 @@ namespace iTech.Data
         [Display(Name = "Ticket Owner")]
         public string UserId { get; set; }
 
-        public int? CompanyRateId { get; set; }
+        public int ClientRateId { get; set; }
 
         [Display(Name = "Date Work Done")]
         [DataType(DataType.Date)]
@@ -53,11 +53,14 @@ namespace iTech.Data
         [Display(Name = "Date Modified")]
         public DateTime DateModified { get; set; }
 
+        [Display(Name = "Ticket")]
         public ClientTicket ClientTicket { get; set; }
 
+        [Display(Name = "Owner")]
         public ApplicationUser ApplicationUser { get; set; }
 
-        public CompanyRate CompanyRate { get; set; }
+        [Display(Name = "Client Rate")]
+        public ClientRate ClientRate { get; set; }
 
     }
 }

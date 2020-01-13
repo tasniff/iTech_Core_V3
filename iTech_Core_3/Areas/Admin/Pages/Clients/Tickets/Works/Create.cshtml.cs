@@ -22,7 +22,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
         {
             ClientTicketWork = new ClientTicketWork();
             ClientTicketWork.ClientTicketId = rClientTicketId;
-            ViewData["CompanyRateId"] = new Global(_context).GetClientRatesSelectListByClientId(rClientId);
+            ViewData["ClientRateId"] = new Global(_context).GetClientRatesSelectListByClientId(rClientId);
             return Page();
         }
 

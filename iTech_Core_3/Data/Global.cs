@@ -133,16 +133,16 @@ namespace iTech.Data
             return new SelectList(rates, "CompanyRateId", "Name");
         }
 
-        public SelectList GetCompanyRatesSelectListByCompanyRateId(int companyrateid)
+        public SelectList GetCompanyRatesSelectListByCompanyRateId(int companyRateId)
         {
             IEnumerable<CompanyRate> rates = new List<CompanyRate>();
             rates = context.CompanyRate
-                .Where(c => c.CompanyRateId == companyrateid)
+                .Where(c => c.CompanyRateId == companyRateId)
                 .ToList();
-            return new SelectList(rates, "CompanyRateId", "Name", companyrateid);
+            return new SelectList(rates, "CompanyRateId", "Name", companyRateId);
         }
 
-        public SelectList GetCompanyRatesSelectListByCompanyId(int companyid)
+        public SelectList GetCompanyRatesSelectListByCompanyId(int companyid, int? companyRateId)
         {
             IEnumerable<CompanyRate> rates = new List<CompanyRate>();
             rates = context.CompanyRate
@@ -151,7 +151,7 @@ namespace iTech.Data
                 .Where(c => c.Disabled == false)
                 .OrderBy(c => c.Name)
                 .ToList();
-            return new SelectList(rates, "CompanyRateId", "Name");
+            return new SelectList(rates, "CompanyRateId", "Name", companyRateId);
         }
 
         public SelectList GetClientRatesSelectListByClientId(int clientid)
@@ -161,9 +161,9 @@ namespace iTech.Data
                 .Where(c => c.ClientId == clientid)
                 .Where(c => c.CompanyRate.Disabled == false)
                 .Where(c => c.Disabled == false)
-                .OrderBy(c => c.Name)
+                .OrderBy(c => c.Order)
                 .ToList();
-            return new SelectList(rates, "CompanyRateId", "Name");
+            return new SelectList(rates, "ClientRateId", "Name");
         }
 
         /// <summary>

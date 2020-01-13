@@ -25,7 +25,9 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
             ClientTicketWork = await _context.ClientTicketWorks
                 .Include(c => c.ApplicationUser)
                 .Include(c => c.ClientTicket)
-                .Include(c => c.CompanyRate).ToListAsync();
+                .Include(c => c.ClientRate)
+                .Include(c => c.ClientRate.CompanyRate)
+                .ToListAsync();
         }
     }
 }

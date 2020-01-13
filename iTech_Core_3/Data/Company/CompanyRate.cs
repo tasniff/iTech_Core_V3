@@ -61,7 +61,6 @@ namespace iTech.Data
 
         public List<ClientRate> ClientRates { get; set; }
 
-        public List<ClientTicketWork> ClientTicketWorks { get; set; }
 
     }
 }

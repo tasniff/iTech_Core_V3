@@ -1,5 +1,5 @@
-﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Rates/{rCompanyRateId}/Delete"
-@model iTech_Core_3.Areas.Admin.Pages.Clients.Rates.DeleteModel
+﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Rates/{rClientRateId}/Delete"
+@model iTech.DeleteModel
 
 @{
     ViewData["Title"] = "ClientRate (Delete)";
@@ -53,8 +53,7 @@
     </dl>
 
     <form method="post">
-        <input type="hidden" asp-for="ClientRate.ClientId" />
-        <input type="hidden" asp-for="ClientRate.CompanyRateId" />
-        <input type="submit" value="Delete" class="btn btn-danger" />
+        <input type="hidden" asp-for="ClientRate.ClientRateId" />
+        <input type="submit" value="Delete" class="btn btn-sm btn-danger" />
     </form>
 </div>

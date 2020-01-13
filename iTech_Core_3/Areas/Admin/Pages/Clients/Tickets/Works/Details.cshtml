@@ -21,6 +21,12 @@
             @Html.DisplayFor(model => model.ClientTicketWork.DateWorkDone)
         </dd>
         <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketWork.ClientRate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketWork.ClientRate.Name)
+        </dd>
+        <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicketWork.Hours)
         </dt>
         <dd class="col-sm-10">
@@ -39,6 +45,18 @@
             @Html.DisplayFor(model => model.ClientTicketWork.Notes)
         </dd>
         <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketWork.ClientTicket)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketWork.ClientTicket.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketWork.ApplicationUser)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketWork.ApplicationUser.UserName)
+        </dd>
+        <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicketWork.DateCreated)
         </dt>
         <dd class="col-sm-10">
@@ -50,24 +68,7 @@
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ClientTicketWork.DateModified)
         </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicketWork.ClientTicket)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicketWork.ClientTicket.Name)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicketWork.ApplicationUser)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicketWork.ApplicationUser.Id)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicketWork.CompanyRate)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicketWork.CompanyRate.Name)
-        </dd>
+
     </dl>
 </div>
 <div class=""><a asp-page="./Edit" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketWorkId="@Model.ClientTicketWork.ClientTicketWorkId" class="btn btn-lg btn-success">Edit</a></div>

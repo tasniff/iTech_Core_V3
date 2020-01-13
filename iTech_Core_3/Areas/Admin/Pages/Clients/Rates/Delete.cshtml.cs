@@ -1,11 +1,13 @@
-﻿using iTech.Data;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using System.Linq;
-using System.Threading.Tasks;
+using iTech.Data;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Clients.Rates
+namespace iTech
 {
     public class DeleteModel : PageModel
     {
@@ -19,14 +21,25 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Rates
         [BindProperty]
         public ClientRate ClientRate { get; set; }
 
-        public async Task<IActionResult> OnGetAsync(int rCompanyId, int rClientId, int rCompanyRateId)
+        [BindProperty(SupportsGet = true)]
+        public int rCompanyId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int? rClientRateId { get; set; }
+
+        public async Task<IActionResult> OnGetAsync()
         {
+            if (rClientRateId == null)
+            {
+                return NotFound();
+            }
+
             ClientRate = await _context.ClientRates
                 .Include(c => c.Client)
-                .Include(c => c.CompanyRate)
-                .Where(m => m.ClientId == rClientId)
-                .Where(m => m.CompanyRateId == rCompanyRateId)
-                .FirstOrDefaultAsync();
+                .Include(c => c.CompanyRate).FirstOrDefaultAsync(m => m.ClientRateId == rClientRateId);
 
             if (ClientRate == null)
             {
@@ -35,22 +48,21 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Rates
             return Page();
         }
 
-        public async Task<IActionResult> OnPostAsync(int rCompanyId, int rClientId, int rCompanyRateId)
+        public async Task<IActionResult> OnPostAsync()
         {
+            if (rClientRateId == null)
+            {
+                return NotFound();
+            }
 
-            ClientRate = await _context.ClientRates
-                .Include(c => c.Client)
-                .Include(c => c.CompanyRate)
-                .Where(c => c.ClientId == rClientId)
-                .Where(m => m.CompanyRateId == rCompanyRateId)
-                .FirstOrDefaultAsync();
+            ClientRate = await _context.ClientRates.FindAsync(rClientRateId);
 
             if (ClientRate != null)
             {
                 _context.ClientRates.Remove(ClientRate);
                 await _context.SaveChangesAsync();
             }
-
+        
             Global.Display_Message(DisplayMessageResult.Success, DisplayMessages.RecordDeleted);
             return RedirectToPage("./Index", new { rCompanyId = rCompanyId, rClientId = rClientId });
         }

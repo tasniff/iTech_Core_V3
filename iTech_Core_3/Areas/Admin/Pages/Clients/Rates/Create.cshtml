@@ -1,5 +1,5 @@
 ﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Rates/Create"
-@model iTech_Core_3.Areas.Admin.Pages.Clients.Rates.CreateModel
+@model iTech.CreateModel
 
 @{
     ViewData["Title"] = "ClientRate (Create)";
@@ -31,6 +31,11 @@
                 <label asp-for="ClientRate.Name" class="control-label"></label>
                 <input asp-for="ClientRate.Name" class="form-control" />
                 <span asp-validation-for="ClientRate.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientRate.Order" class="control-label"></label>
+                <input asp-for="ClientRate.Order" class="form-control" />
+                <span asp-validation-for="ClientRate.Order" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-success" />

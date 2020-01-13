@@ -32,7 +32,9 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
             ClientTicketWork = await _context.ClientTicketWorks
                 .Include(c => c.ApplicationUser)
                 .Include(c => c.ClientTicket)
-                .Include(c => c.CompanyRate).FirstOrDefaultAsync(m => m.ClientTicketWorkId == rClientTicketWorkId);
+                .Include(c => c.ClientRate)
+                .Include(c => c.ClientRate.CompanyRate)
+                .FirstOrDefaultAsync(m => m.ClientTicketWorkId == rClientTicketWorkId);
 
             if (ClientTicketWork == null)
             {
@@ -40,7 +42,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
             }
             //ViewData["UserId"] = new SelectList(_context.Users, "Id", "Id");
             //ViewData["ClientTicketId"] = new SelectList(_context.ClientTickets, "ClientTicketId", "Name");
-            ViewData["CompanyRateId"] = new Global(_context).GetClientRatesSelectListByClientId(rClientId);
+            ViewData["ClientRateId"] = new Global(_context).GetClientRatesSelectListByClientId(rClientId);
             return Page();
         }
 

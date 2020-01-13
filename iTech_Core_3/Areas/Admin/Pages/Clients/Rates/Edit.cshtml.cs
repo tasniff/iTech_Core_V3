@@ -1,11 +1,14 @@
-﻿using iTech.Data;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using iTech.Data;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Clients.Rates
+namespace iTech
 {
     public class EditModel : PageModel
     {
@@ -17,30 +20,41 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Rates
         }
 
         [BindProperty]
-        public ClientRate ClientRate { get; set; }
+        public ClientRate rate { get; set; }
 
-        public async Task<IActionResult> OnGetAsync(int rCompanyId, int rClientId, int rCompanyRateId)
+        [BindProperty(SupportsGet = true)]
+        public int rCompanyId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int? rClientRateId { get; set; }
+
+        public async Task<IActionResult> OnGetAsync()
         {
+            if (rClientRateId == null)
+            {
+                return NotFound();
+            }
 
-            ClientRate = await _context.ClientRates
+            rate = await _context.ClientRates
                 .Include(c => c.Client)
                 .Include(c => c.CompanyRate)
-                .Where(m => m.ClientId == rClientId)
-                .Where(m => m.CompanyRateId == rCompanyRateId)
-                .FirstOrDefaultAsync();
+                .FirstOrDefaultAsync(m => m.ClientRateId == rClientRateId);
 
-            if (ClientRate == null)
+            if (rate == null)
             {
                 return NotFound();
             }
             ViewData["ClientId"] = new Global(_context).GetClientSelectListByClientId(rClientId);
-            ViewData["CompanyRateId"] = new Global(_context).GetCompanyRatesSelectListByCompanyRateId(ClientRate.CompanyRateId);
+            ViewData["CompanyRateId"] = new Global(_context).GetCompanyRatesSelectListByCompanyId(rCompanyId, rate.CompanyRateId);
             return Page();
         }
 
         // To protect from overposting attacks, please enable the specific properties you want to bind to, for
         // more details see https://aka.ms/RazorPagesCRUD.
-        public async Task<IActionResult> OnPostAsync(int rClientRateId, int rCompanyId, int rClientId, int rCompanyRateId)
+        public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
             {
@@ -48,7 +62,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Rates
                 return Page();
             }
 
-            _context.Attach(ClientRate).State = EntityState.Modified;
+            _context.Attach(rate).State = EntityState.Modified;
 
             try
             {
@@ -56,7 +70,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Rates
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!ClientRateExists(ClientRate.ClientId))
+                if (!ClientRateExists())
                 {
                     return NotFound();
                 }
@@ -70,9 +84,9 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Rates
             return RedirectToPage("./Index", new { rCompanyId = rCompanyId, rClientId = rClientId });
         }
 
-        private bool ClientRateExists(int id)
+        private bool ClientRateExists()
         {
-            return _context.ClientRates.Any(e => e.ClientId == id);
+            return _context.ClientRates.Any(e => e.ClientRateId == rClientId);
         }
     }
 }

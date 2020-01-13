@@ -1,5 +1,5 @@
-﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Rate/Details"
-@model iTech_Core_3.Areas.Admin.Pages.Clients.Rates.DetailsModel
+﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Rates/{rClientRateId}/Details"
+@model iTech.DetailsModel
 
 @{
     ViewData["Title"] = "ClientRate (Details)";
@@ -27,6 +27,21 @@
             @Html.DisplayFor(model => model.ClientRate.Name)
         </dd>
         <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientRate.Order)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientRate.Order)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientRate.CompanyRate)
+        </dt>
+        <dd class="col-sm-10">
+            <div>@Html.DisplayFor(model => model.ClientRate.CompanyRate.Name)</div>
+            <div>@Html.DisplayFor(model => model.ClientRate.CompanyRate.Amount) (@Html.DisplayFor(model => model.ClientRate.CompanyRate.BillingType.Name))</div>
+            <div class="small">Start: @Html.DisplayFor(model => model.ClientRate.CompanyRate.StartDate)</div>
+            <div class="small">End: @Html.DisplayFor(model => model.ClientRate.CompanyRate.EndDate)</div>
+        </dd>
+        <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientRate.DateCreated)
         </dt>
         <dd class="col-sm-10">
@@ -38,17 +53,8 @@
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ClientRate.DateModified)
         </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientRate.Client)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientRate.Client.Name)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientRate.CompanyRate)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientRate.CompanyRate.Name)
-        </dd>
     </dl>
 </div>
+<div class=""><a asp-page="./Edit" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientRateId="@Model.ClientRate.ClientRateId" class="btn btn-lg btn-success">Edit</a></div>
+<hr />
+<div class="text-right"><a asp-page="./Delete" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientRateId="@Model.ClientRate.ClientRateId" class="btn btn-sm btn-danger">Delete</a></div>
