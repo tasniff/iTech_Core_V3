@@ -19,7 +19,7 @@ namespace iTech.Data
         public int ClientTicketId { get; set; }
 
         [StringLength(450)]
-        [Display(Name = "Note Owner")]
+        [Display(Name = "Owner")]
         public string UserId { get; set; }
 
         [Display(Name = "Privacy")]

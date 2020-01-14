@@ -7,6 +7,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using Google.Apis.Auth.OAuth2;
+//using System.Threading;
+using Google.Apis.Auth;
+using Google.Apis.Util.Store;
+using System.Threading;
 
 namespace iTech.Data
 {
@@ -149,6 +154,9 @@ namespace iTech.Data
                 .Where(c => c.CompanyId == companyid)
                 .Where(c => c.Company.Disabled == false)
                 .Where(c => c.Disabled == false)
+                .Where(c => c.StartDate != null)
+                .Where(c => c.StartDate.Value.Date <= DateTime.Today)
+                .Where(c => c.EndDate.Value == null || c.EndDate.Value > DateTime.Today)
                 .OrderBy(c => c.Name)
                 .ToList();
             return new SelectList(rates, "CompanyRateId", "Name", companyRateId);
@@ -195,6 +203,33 @@ namespace iTech.Data
                     break;
             }
             tempData["Result-Message"] = message;
+        }
+
+        public static async Task<UserCredential> GetGoogleOauth2Credentials()
+        {
+            UserCredential credential;
+            string[] scopes = new string[] { }; // user basic profile
+
+            //Read client id and client secret from Web config file
+
+            credential = await GoogleWebAuthorizationBroker.AuthorizeAsync(
+                new ClientSecrets
+                {
+                        ClientId = "9604236198-q7uchsgi68f0l82kvahsp9s51vetv4qs.apps.googleusercontent.com",
+                        ClientSecret = "o0Z15Dc8ixXd5kDXXg2juzUg"
+                },
+                scopes,
+                "user",
+                CancellationToken.None,
+                new FileDataStore("Auth.Api.Store")
+            );
+            return credential;
+
+
+
+
+            //var jwtPayload = GoogleJsonWebSignature.ValidateAsync(credential.Token.IdToken).Result;
+            //var username = jwtPayload.Email;
         }
 
     }

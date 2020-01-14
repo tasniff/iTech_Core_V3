@@ -1,0 +1,38 @@
+﻿@page
+@model iTech.Areas.AppAdmin.Pages.Email.IndexModel
+@{
+}
+
+<h2>Messages</h2>
+
+
+<table>
+    <tr>
+        <th>Date</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Subject</th>
+        <th>TextBody</th>
+    </tr>
+    @foreach (var message in Model.Messages)
+    {
+    <tr>
+        <td>
+            @message.Date
+        </td>
+        <td>
+            @message.From
+        </td>
+        <td>
+            @message.To
+        </td>
+        <td>
+            @message.Subject
+        </td>
+        <td style="white-space:pre-line">
+            @message.TextBody
+        </td>
+    </tr>
+
+    }
+</table>

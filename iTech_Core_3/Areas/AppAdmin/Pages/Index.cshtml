@@ -1,4 +1,5 @@
-﻿@page 
+﻿@page
+
 @model iTech.Areas.AppAdmin.Pages.IndexModel
 @{
 }
@@ -8,6 +9,6 @@
 <div><a asp-area="AppAdmin" asp-page="/Shared/BillingTypes/Index">Billing Types</a></div>
 <div><a asp-area="AppAdmin" asp-page="/Shared/TicketStatusTypes/Index">Ticket Status Types</a></div>
 <div><a asp-area="AppAdmin" asp-page="/Shared/PrivacyTypes/Index">Privacy Types</a></div>
+<div><a asp-area="AppAdmin" asp-page="/Email/Index">Email</a></div>
 
 
-@(await Html.RenderComponentAsync<iTech.Components.Counter>(RenderMode.ServerPrerendered))
