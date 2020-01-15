@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Ticket/{rClientTicketId}/Notes/{rClientTicketNoteId}/Details"
 @model iTech.Admin.Pages.Clients.Tickets.Notes.DetailsModel
 
 @{
@@ -9,7 +9,7 @@
 
 <div>
     <hr />
-        <div class="text-right">
+    <div class="text-right">
         <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to ClientTicketNote</a>
     </div>
     <hr />
@@ -19,6 +19,12 @@
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ClientTicketNote.Date)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketNote.PrivacyType)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketNote.PrivacyType.Name)
         </dd>
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicketNote.From)
@@ -51,10 +57,16 @@
             @Html.DisplayFor(model => model.ClientTicketNote.Note)
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicketNote.RawData)
+            @Html.DisplayNameFor(model => model.ClientTicketNote.ClientTicket)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicketNote.RawData)
+            @Html.DisplayFor(model => model.ClientTicketNote.ClientTicket.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketNote.ApplicationUser)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketNote.ApplicationUser.UserName)
         </dd>
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicketNote.DateCreated)
@@ -68,26 +80,8 @@
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ClientTicketNote.DateModified)
         </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicketNote.ClientTicket)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicketNote.ClientTicket.Name)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicketNote.ApplicationUser)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicketNote.ApplicationUser.Id)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicketNote.PrivacyType)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicketNote.PrivacyType.PrivacyTypeId)
-        </dd>
     </dl>
 </div>
-    <div class=""><a asp-page="./Edit" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketNoteId="@Model.ClientTicketNote.ClientTicketNoteId" class="btn btn-lg btn-success">Edit</a></div>
-    <hr />
-    <div class="text-right"><a asp-page="./Delete" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketNoteId="@Model.ClientTicketNote.ClientTicketNoteId" class="btn btn-sm btn-danger">Delete</a></div>
+<div class=""><a asp-page="./Edit" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketNoteId="@Model.ClientTicketNote.ClientTicketNoteId" class="btn btn-lg btn-success">Edit</a></div>
+<hr />
+<div class="text-right"><a asp-page="./Delete" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketNoteId="@Model.ClientTicketNote.ClientTicketNoteId" class="btn btn-sm btn-danger">Delete</a></div>

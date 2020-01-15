@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Ticket/{rClientTicketId}/Notes/{rClientTicketNoteId}/Delete"
 @model iTech.Admin.Pages.Clients.Tickets.Notes.DeleteModel
 
 @{
@@ -19,6 +19,12 @@
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ClientTicketNote.Date)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketNote.PrivacyType)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketNote.PrivacyType.Name)
         </dd>
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicketNote.From)
@@ -51,10 +57,16 @@
             @Html.DisplayFor(model => model.ClientTicketNote.Note)
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicketNote.RawData)
+            @Html.DisplayNameFor(model => model.ClientTicketNote.ClientTicket)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicketNote.RawData)
+            @Html.DisplayFor(model => model.ClientTicketNote.ClientTicket.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicketNote.ApplicationUser)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicketNote.ApplicationUser.UserName)
         </dd>
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicketNote.DateCreated)
@@ -68,26 +80,8 @@
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ClientTicketNote.DateModified)
         </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicketNote.ClientTicket)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicketNote.ClientTicket.Name)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicketNote.ApplicationUser)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicketNote.ApplicationUser.Id)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicketNote.PrivacyType)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicketNote.PrivacyType.PrivacyTypeId)
-        </dd>
     </dl>
-    
+
     <form method="post">
         <input type="hidden" asp-for="ClientTicketNote.ClientTicketNoteId" />
         <input type="submit" value="Delete" class="btn btn-sm btn-danger" />

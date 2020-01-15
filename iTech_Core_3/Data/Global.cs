@@ -174,6 +174,15 @@ namespace iTech.Data
             return new SelectList(rates, "ClientRateId", "Name");
         }
 
+        public SelectList GetPrivacyTypes(int? privacytypeid)
+        {
+            IEnumerable<PrivacyType> types = new List<PrivacyType>();
+            types = context.PrivacyTypes
+                .Where(p => p.Disabled == false)
+                .ToList();
+            return new SelectList(types, "PrivacyTypeId", "Name", privacytypeid);
+        }
+
         /// <summary>
         /// 
         /// </summary>

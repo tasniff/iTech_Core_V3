@@ -22,9 +22,22 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
         [BindProperty]
         public ClientTicketNote ClientTicketNote { get; set; }
 
-        public async Task<IActionResult> OnGetAsync(int? id)
+        [BindProperty(SupportsGet = true)]
+        public int rCompanyId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientTicketId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int? rClientTicketNoteId { get; set; }
+
+
+        public async Task<IActionResult> OnGetAsync()
         {
-            if (id == null)
+            if (rClientTicketNoteId == null)
             {
                 return NotFound();
             }
@@ -32,15 +45,14 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
             ClientTicketNote = await _context.ClientTicketNotes
                 .Include(c => c.ApplicationUser)
                 .Include(c => c.ClientTicket)
-                .Include(c => c.PrivacyType).FirstOrDefaultAsync(m => m.ClientTicketNoteId == id);
+                .Include(c => c.PrivacyType)
+                .FirstOrDefaultAsync(m => m.ClientTicketNoteId == rClientTicketNoteId);
 
             if (ClientTicketNote == null)
             {
                 return NotFound();
             }
-           ViewData["UserId"] = new SelectList(_context.Users, "Id", "Id");
-           ViewData["ClientTicketId"] = new SelectList(_context.ClientTickets, "ClientTicketId", "Name");
-           ViewData["PrivacyTypeId"] = new SelectList(_context.PrivacyTypes, "PrivacyTypeId", "PrivacyTypeId");
+            ViewData["PrivacyTypeId"] = new Global(_context).GetPrivacyTypes(ClientTicketNote.PrivacyTypeId);
             return Page();
         }
 
@@ -73,7 +85,7 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
             }
 
             Global.Display_Message(DisplayMessageResult.Success, DisplayMessages.RecordUpdated);
-            return RedirectToPage("./Index");
+            return RedirectToPage("./Index", new { rCompanyId = rCompanyId, rClientId = rClientId, rClientTicketId = rClientTicketId });
         }
 
         private bool ClientTicketNoteExists(int id)

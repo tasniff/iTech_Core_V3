@@ -21,9 +21,21 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
         [BindProperty]
         public ClientTicketNote ClientTicketNote { get; set; }
 
-        public async Task<IActionResult> OnGetAsync(int? id)
+        [BindProperty(SupportsGet = true)]
+        public int rCompanyId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientTicketId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int? rClientTicketNoteId { get; set; }
+
+        public async Task<IActionResult> OnGetAsync()
         {
-            if (id == null)
+            if (rClientTicketNoteId == null)
             {
                 return NotFound();
             }
@@ -31,7 +43,7 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
             ClientTicketNote = await _context.ClientTicketNotes
                 .Include(c => c.ApplicationUser)
                 .Include(c => c.ClientTicket)
-                .Include(c => c.PrivacyType).FirstOrDefaultAsync(m => m.ClientTicketNoteId == id);
+                .Include(c => c.PrivacyType).FirstOrDefaultAsync(m => m.ClientTicketNoteId == rClientTicketNoteId);
 
             if (ClientTicketNote == null)
             {
@@ -40,14 +52,14 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
             return Page();
         }
 
-        public async Task<IActionResult> OnPostAsync(int? id)
+        public async Task<IActionResult> OnPostAsync()
         {
-            if (id == null)
+            if (rClientTicketNoteId == null)
             {
                 return NotFound();
             }
 
-            ClientTicketNote = await _context.ClientTicketNotes.FindAsync(id);
+            ClientTicketNote = await _context.ClientTicketNotes.FindAsync(rClientTicketNoteId);
 
             if (ClientTicketNote != null)
             {
@@ -56,7 +68,7 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
             }
         
             Global.Display_Message(DisplayMessageResult.Success, DisplayMessages.RecordDeleted);
-            return RedirectToPage("./Index");
+            return RedirectToPage("./Index", new { rCompanyId = rCompanyId, rClientId = rClientId, rClientTicketId = rClientTicketId });
         }
     }
 }

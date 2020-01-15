@@ -21,14 +21,25 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
         public IActionResult OnGet()
         {
             ClientTicketNote = new ClientTicketNote();
-            ViewData["UserId"] = new SelectList(_context.Users, "Id", "Id");
-            ViewData["ClientTicketId"] = new SelectList(_context.ClientTickets, "ClientTicketId", "Name");
-            ViewData["PrivacyTypeId"] = new SelectList(_context.PrivacyTypes, "PrivacyTypeId", "PrivacyTypeId");
+            ClientTicketNote.UserId = Global.GetUserId();
+            ClientTicketNote.ClientTicketId = rClientTicketId;
+            ViewData["PrivacyTypeId"] = new Global(_context).GetPrivacyTypes(null);
             return Page();
         }
 
         [BindProperty]
         public ClientTicketNote ClientTicketNote { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rCompanyId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientTicketId { get; set; }
+
+
 
         // To protect from overposting attacks, please enable the specific properties you want to bind to, for
         // more details see https://aka.ms/RazorPagesCRUD.
@@ -43,7 +54,7 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
             await _context.SaveChangesAsync();
 
             Global.Display_Message(DisplayMessageResult.Success, DisplayMessages.RecordCreated);
-            return RedirectToPage("./Index");
+            return RedirectToPage("./Index", new { rCompanyId = rCompanyId, rClientId = rClientId, rClientTicketId = rClientTicketId });
         }
     }
 }

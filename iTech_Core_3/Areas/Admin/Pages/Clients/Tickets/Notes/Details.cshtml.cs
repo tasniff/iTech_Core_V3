@@ -20,9 +20,21 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
 
         public ClientTicketNote ClientTicketNote { get; set; }
 
-        public async Task<IActionResult> OnGetAsync(int? id)
+        [BindProperty(SupportsGet = true)]
+        public int rCompanyId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientTicketId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int? rClientTicketNoteId { get; set; }
+
+        public async Task<IActionResult> OnGetAsync()
         {
-            if (id == null)
+            if (rClientTicketNoteId == null)
             {
                 return NotFound();
             }
@@ -30,7 +42,7 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
             ClientTicketNote = await _context.ClientTicketNotes
                 .Include(c => c.ApplicationUser)
                 .Include(c => c.ClientTicket)
-                .Include(c => c.PrivacyType).FirstOrDefaultAsync(m => m.ClientTicketNoteId == id);
+                .Include(c => c.PrivacyType).FirstOrDefaultAsync(m => m.ClientTicketNoteId == rClientTicketNoteId);
 
             if (ClientTicketNote == null)
             {
