@@ -101,7 +101,7 @@ namespace iTech
                 app.ApplicationServices.GetRequiredService<ITempDataDictionaryFactory>()
             );
 
-            CreateRoles(sp);
+            //CreateRoles(sp);
         }
 
         private void CreateRoles(IServiceProvider serviceProvider)

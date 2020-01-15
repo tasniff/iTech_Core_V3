@@ -11,7 +11,6 @@ namespace iTech.Data
         }
 
 
-
         public DbSet<Company> Companies { get; set; }
         public DbSet<CompanyAddress> CompanyAddresses { get; set; }
         public DbSet<CompanyRate> CompanyRate { get; set; }
@@ -24,7 +23,9 @@ namespace iTech.Data
         public DbSet<ClientRate> ClientRates { get; set; }
         public DbSet<ClientTicketStatus> ClientTicketStatuses { get; set; }
 
-        public DbSet<ClientTicketNote> ClientTicketNote { get; set; }
+        public DbSet<ClientTicketNote> ClientTicketNotes { get; set; }
+
+        public DbSet<ClientDomain> ClientDomains { get; set; }
 
 
         public DbSet<State> States { get; set; }
@@ -64,6 +65,7 @@ namespace iTech.Data
                 entity.HasMany(e => e.ClientTicketStatuses).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
                 entity.HasMany(e => e.ClientTickets).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
                 entity.HasMany(e => e.ClientRates).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
+                entity.HasMany(e => e.ClientDomains).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
             });
 
             builder.Entity<ClientTicket>(entity =>
@@ -116,6 +118,12 @@ namespace iTech.Data
                 entity.HasOne(e => e.Client).WithMany(e => e.ClientTicketStatuses).HasForeignKey(e => e.ClientId);
                 entity.HasOne(e => e.TicketStatusType).WithMany(e => e.ClientTicketStatuses).HasForeignKey(e => e.TicketStatusTypeId);
                 entity.HasMany(e => e.ClientTickets).WithOne(e => e.ClientTicketStatus).OnDelete(DeleteBehavior.Restrict);
+            });
+
+            builder.Entity<ClientDomain>(entity =>
+            {
+                entity.HasKey(e => e.ClientDomainId);
+                entity.HasOne(e => e.Client).WithMany(e => e.ClientDomains).HasForeignKey(e => e.ClientId);
             });
 
 

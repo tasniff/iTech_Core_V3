@@ -9,6 +9,9 @@
 <table>
     <tr>
         <th>Date</th>
+        <th>Domain</th>
+        <th>ClientId</th>
+        <th>ClientTicketId</th>
         <th>From</th>
         <th>To</th>
         <th>Subject</th>
@@ -16,23 +19,32 @@
     </tr>
     @foreach (var message in Model.Messages)
     {
-    <tr>
-        <td>
-            @message.Date
-        </td>
-        <td>
-            @message.From
-        </td>
-        <td>
-            @message.To
-        </td>
-        <td>
-            @message.Subject
-        </td>
-        <td style="white-space:pre-line">
-            @message.TextBody
-        </td>
-    </tr>
+<tr>
+    <td valign="top">
+        @message.Date
+    </td>
+    <td valign="top">
+        @message.Domain
+    </td>
+    <td valign="top">
+        @message.ClientId
+    </td>
+    <td valign="top">
+        @message.ClientTicketId
+    </td>
+    <td valign="top">
+        @message.From
+    </td>
+    <td valign="top">
+        @message.To
+    </td>
+    <td valign="top">
+        @message.Subject
+    </td>
+    <td valign="top" style="white-space:pre-line">
+        @message.TextBody
+    </td>
+</tr>
 
     }
 </table>

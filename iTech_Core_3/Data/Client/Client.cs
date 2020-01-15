@@ -47,6 +47,7 @@ namespace iTech.Data
         public List<ClientTicketStatus> ClientTicketStatuses { get; set; }
 
         public List<ClientTicket> ClientTickets { get; set; }
+        public List<ClientDomain> ClientDomains { get; set; }
     }
 
 

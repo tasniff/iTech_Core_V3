@@ -10,6 +10,7 @@ namespace iTech.Data
         public ClientTicketNote()
         {
             DateCreated = DateModified = DateTime.Now;
+            PrivacyTypeId = 1;  // 1- Public, 2 - Private
 
         }
 

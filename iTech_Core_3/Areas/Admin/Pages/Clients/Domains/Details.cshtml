@@ -1,0 +1,46 @@
+﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Domains/{rClientDomainId}/Details"
+@model iTech.Areas.Pages.Clients.Domains.DetailsModel
+
+@{
+    ViewData["Title"] = "ClientDomain (Details)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<div>
+    <hr />
+        <div class="text-right">
+        <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to ClientDomain</a>
+    </div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientDomain.Client)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientDomain.Client.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientDomain.Domain)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientDomain.Domain)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientDomain.DateCreated)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientDomain.DateCreated)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientDomain.DateModified)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientDomain.DateModified)
+        </dd>
+
+    </dl>
+</div>
+    <div class=""><a asp-page="./Edit" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientDomainId="@Model.ClientDomain.ClientDomainId" class="btn btn-lg btn-success">Edit</a></div>
+    <hr />
+    <div class="text-right"><a asp-page="./Delete" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientDomainId="@Model.ClientDomain.ClientDomainId" class="btn btn-sm btn-danger">Delete</a></div>

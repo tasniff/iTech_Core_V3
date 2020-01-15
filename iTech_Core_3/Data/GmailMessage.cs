@@ -40,6 +40,10 @@ namespace iTech.Data
 
         public string MimeVersion { get; set; }
 
+        public int ClientId { get; set; } = 0;
+
+        public int ClientTicketId { get; set; } = 0;
+
     }
 
 }

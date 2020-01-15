@@ -1,0 +1,88 @@
+﻿@page
+@model iTech.Admin.Pages.Clients.Tickets.Notes.EditModel
+
+@{
+    ViewData["Title"] = "ClientTicketNote (Edit)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" class="form-panel">
+            <div class="text-right">
+                <a asp-page="./Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to ClientTicketNote</a>
+            </div>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ClientTicketNote.ClientTicketNoteId" />
+            <div class="form-group">
+                <label asp-for="ClientTicketNote.ClientTicketId" class="control-label"></label>
+                <select asp-for="ClientTicketNote.ClientTicketId" class="form-control" asp-items="ViewBag.ClientTicketId"></select>
+                <span asp-validation-for="ClientTicketNote.ClientTicketId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicketNote.UserId" class="control-label"></label>
+                <select asp-for="ClientTicketNote.UserId" class="form-control" asp-items="ViewBag.UserId"></select>
+                <span asp-validation-for="ClientTicketNote.UserId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicketNote.PrivacyTypeId" class="control-label"></label>
+                <select asp-for="ClientTicketNote.PrivacyTypeId" class="form-control" asp-items="ViewBag.PrivacyTypeId"></select>
+                <span asp-validation-for="ClientTicketNote.PrivacyTypeId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicketNote.Date" class="control-label"></label>
+                <input asp-for="ClientTicketNote.Date" class="form-control" />
+                <span asp-validation-for="ClientTicketNote.Date" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicketNote.From" class="control-label"></label>
+                <input asp-for="ClientTicketNote.From" class="form-control" />
+                <span asp-validation-for="ClientTicketNote.From" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicketNote.To" class="control-label"></label>
+                <input asp-for="ClientTicketNote.To" class="form-control" />
+                <span asp-validation-for="ClientTicketNote.To" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicketNote.Cc" class="control-label"></label>
+                <input asp-for="ClientTicketNote.Cc" class="form-control" />
+                <span asp-validation-for="ClientTicketNote.Cc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicketNote.Summary" class="control-label"></label>
+                <input asp-for="ClientTicketNote.Summary" class="form-control" />
+                <span asp-validation-for="ClientTicketNote.Summary" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicketNote.Note" class="control-label"></label>
+                <textarea asp-for="ClientTicketNote.Note" class="form-control"></textarea>
+                <span asp-validation-for="ClientTicketNote.Note" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicketNote.RawData" class="control-label"></label>
+                <input asp-for="ClientTicketNote.RawData" class="form-control" />
+                <span asp-validation-for="ClientTicketNote.RawData" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicketNote.DateCreated" class="control-label"></label>
+                <input asp-for="ClientTicketNote.DateCreated" class="form-control" readonly="readonly" />
+                <span asp-validation-for="ClientTicketNote.DateCreated" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientTicketNote.DateModified" class="control-label"></label>
+                <input asp-for="ClientTicketNote.DateModified" class="form-control" disabled="disabled" />
+                <span asp-validation-for="ClientTicketNote.DateModified" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-success" />
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

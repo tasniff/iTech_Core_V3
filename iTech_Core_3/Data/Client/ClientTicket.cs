@@ -11,6 +11,7 @@ namespace iTech.Data
         {
             DateCreated = DateModified = DateTime.Now;
             IssueDate = DateTime.Now;
+            ClientTicketStatusId = 1;
 
         }
 

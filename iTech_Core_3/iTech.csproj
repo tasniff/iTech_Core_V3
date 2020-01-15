@@ -57,7 +57,8 @@
 
 
   <ItemGroup>
-    <Folder Include="Areas\Admin\Pages\Clients\Tickets\Notes\" />
+    <Folder Include="Areas\Admin\Pages\Clients\_\" />
+    <Folder Include="Areas\Admin\Pages\Companies\_\" />
     <Folder Include="Areas\Identity\Pages\" />
   </ItemGroup>
 

@@ -383,6 +383,32 @@ namespace iTech.Data.Migrations
                     b.ToTable("ClientAddresses");
                 });
 
+            modelBuilder.Entity("iTech.Data.ClientDomain", b =>
+                {
+                    b.Property<int>("ClientDomainId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("ClientId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Domain")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ClientDomainId");
+
+                    b.HasIndex("ClientId");
+
+                    b.ToTable("ClientDomains");
+                });
+
             modelBuilder.Entity("iTech.Data.ClientRate", b =>
                 {
                     b.Property<int>("ClientRateId")
@@ -526,7 +552,7 @@ namespace iTech.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("ClientTicketNote");
+                    b.ToTable("ClientTicketNotes");
                 });
 
             modelBuilder.Entity("iTech.Data.ClientTicketStatus", b =>
@@ -956,6 +982,15 @@ namespace iTech.Data.Migrations
                         .WithMany("ClientAddresses")
                         .HasForeignKey("StateId")
                         .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("iTech.Data.ClientDomain", b =>
+                {
+                    b.HasOne("iTech.Data.Client", "Client")
+                        .WithMany("ClientDomains")
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 

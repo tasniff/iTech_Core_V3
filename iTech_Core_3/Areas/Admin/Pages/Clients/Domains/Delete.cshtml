@@ -1,0 +1,48 @@
+﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Domains/{rClientDomainId}/Delete"
+@model iTech.Areas.Pages.Clients.Domains.DeleteModel
+
+@{
+    ViewData["Title"] = "ClientDomain (Delete)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <hr />
+    <div class="text-right">
+        <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to ClientDomain</a>
+    </div>
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientDomain.Client)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientDomain.Client.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientDomain.Domain)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientDomain.Domain)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientDomain.DateCreated)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientDomain.DateCreated)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientDomain.DateModified)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientDomain.DateModified)
+        </dd>
+
+    </dl>
+    
+    <form method="post">
+        <input type="hidden" asp-for="ClientDomain.ClientDomainId" />
+        <input type="submit" value="Delete" class="btn btn-sm btn-danger" />
+    </form>
+</div>

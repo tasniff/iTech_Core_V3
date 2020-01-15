@@ -215,8 +215,8 @@ namespace iTech.Data
             credential = await GoogleWebAuthorizationBroker.AuthorizeAsync(
                 new ClientSecrets
                 {
-                        ClientId = "9604236198-q7uchsgi68f0l82kvahsp9s51vetv4qs.apps.googleusercontent.com",
-                        ClientSecret = "o0Z15Dc8ixXd5kDXXg2juzUg"
+                    ClientId = "9604236198-q7uchsgi68f0l82kvahsp9s51vetv4qs.apps.googleusercontent.com",
+                    ClientSecret = "o0Z15Dc8ixXd5kDXXg2juzUg"
                 },
                 scopes,
                 "user",
@@ -230,6 +230,29 @@ namespace iTech.Data
 
             //var jwtPayload = GoogleJsonWebSignature.ValidateAsync(credential.Token.IdToken).Result;
             //var username = jwtPayload.Email;
+        }
+
+        public int GetClientIdFromDomain(string domain)
+        {
+            int id = context.ClientDomains
+                .Where(d => d.Domain.ToLower().Trim() == domain.ToLower().Trim())
+                .Select(d => d.ClientId)
+                .FirstOrDefault();
+            return id;
+        }
+
+        public int TicketCreate(ClientTicket ticket)
+        {
+            context.ClientTickets.Add(ticket);
+            context.SaveChanges();
+            return ticket.ClientTicketId;
+        }
+
+        public int TicketNoteCreate(ClientTicketNote note)
+        {
+            context.ClientTicketNotes.Add(note);
+            context.SaveChanges();
+            return note.ClientTicketNoteId;
         }
 
     }

@@ -1,0 +1,100 @@
+﻿@page
+@model iTech.Admin.Pages.Clients.Tickets.Notes.IndexModel
+
+@{
+    ViewData["Title"] = "ClientTicketNote";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<p>
+    <a asp-page="Create" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-primary">New ClientTicketNote</a>
+</p>
+<table class="table table-sm table-striped table-bordered">
+    <thead>
+        <tr>
+            <th></th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketNote[0].Date)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketNote[0].From)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketNote[0].To)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketNote[0].Cc)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketNote[0].Summary)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketNote[0].Note)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketNote[0].RawData)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketNote[0].DateCreated)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketNote[0].DateModified)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketNote[0].ClientTicket)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketNote[0].ApplicationUser)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClientTicketNote[0].PrivacyType)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.ClientTicketNote) {
+        <tr>
+            <td>
+                <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketNoteId="@item.ClientTicketNoteId" class="btn btn-sm btn-primary">Details</a> 
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Date)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.From)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.To)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cc)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Summary)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Note)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RawData)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateCreated)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateModified)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClientTicket.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ApplicationUser.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PrivacyType.PrivacyTypeId)
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
