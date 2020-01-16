@@ -14,42 +14,7 @@
     <thead>
         <tr>
             <th></th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicketNote[0].Date)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicketNote[0].From)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicketNote[0].To)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicketNote[0].Cc)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicketNote[0].Summary)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicketNote[0].Note)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicketNote[0].RawData)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicketNote[0].DateCreated)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicketNote[0].DateModified)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicketNote[0].ClientTicket)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicketNote[0].ApplicationUser)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicketNote[0].PrivacyType)
-            </th>
+            <th>Note</th>
         </tr>
     </thead>
     <tbody>
@@ -59,40 +24,18 @@
                 <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketNoteId="@item.ClientTicketNoteId" class="btn btn-sm btn-primary">Details</a> 
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Date)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.From)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.To)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Cc)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Summary)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Note)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.RawData)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DateCreated)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DateModified)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ClientTicket.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.ApplicationUser.Id)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.PrivacyType.PrivacyTypeId)
+                <div class="font-weight-bold">@Html.DisplayFor(modelItem => item.Summary)</div>
+                <hr />
+                <div class="small">
+                    <div>Date: @Html.DisplayFor(modelItem => item.Date)</div>
+                    <div>MessageId: @Html.DisplayFor(modelItem => item.MessageId)</div>
+                    <div>From: @Html.DisplayFor(modelItem => item.From)</div>
+                    <div>To: @Html.DisplayFor(modelItem => item.To)</div>
+                    <div>CC: @Html.DisplayFor(modelItem => item.Cc)</div>
+                    <div>Privacy: @Html.DisplayFor(modelItem => item.PrivacyType.Name)</div>
+                </div>
+                <hr />
+                <div class="pre-line">@Html.DisplayFor(modelItem => item.Note)</div>
             </td>
         </tr>
 }

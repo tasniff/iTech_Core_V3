@@ -21,10 +21,13 @@ namespace iTech.Data
 
         [StringLength(450)]
         [Display(Name = "Owner")]
-        public string UserId { get; set; }
+        public string CreatorUserId { get; set; }
 
         [Display(Name = "Privacy")]
         public int PrivacyTypeId { get; set; }
+
+        [StringLength(1000)]
+        public string MessageId { get; set; }
 
         public DateTime Date { get; set; }
 

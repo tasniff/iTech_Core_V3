@@ -14,6 +14,7 @@
                 <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to Tickets</a>
             </div>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ClientTicket.CreatorUserId" />
             <div class="form-group">
                 <label asp-for="ClientTicket.ClientId" class="control-label"></label>
                 <select asp-for="ClientTicket.ClientId" class="form-control" asp-items="ViewBag.ClientId"></select>
@@ -36,11 +37,6 @@
                 <label asp-for="ClientTicket.Note" class="control-label"></label>
                 <textarea asp-for="ClientTicket.Note" class="form-control"></textarea>
                 <span asp-validation-for="ClientTicket.Note" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ClientTicket.DateClosed" class="control-label"></label>
-                <input asp-for="ClientTicket.DateClosed" class="form-control" />
-                <span asp-validation-for="ClientTicket.DateClosed" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-lg btn-success" />

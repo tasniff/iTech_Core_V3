@@ -15,10 +15,10 @@
     </div>
     <dl class="row">
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicket.IssueDate)
+            @Html.DisplayNameFor(model => model.ClientTicket.Client)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicket.IssueDate)
+            @Html.DisplayFor(model => model.ClientTicket.Client.Name)
         </dd>
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicket.Name)
@@ -27,10 +27,28 @@
             @Html.DisplayFor(model => model.ClientTicket.Name)
         </dd>
         <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicket.ClientTicketStatus)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicket.ClientTicketStatus.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicket.IssueDate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicket.IssueDate)
+        </dd>
+        <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicket.Note)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicket.Note)
+            <div class="pre-line">@Html.DisplayFor(model => model.ClientTicket.Note)</div>
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicket.CreatorUserId)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicket.Owner.UserName)
         </dd>
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicket.DateClosed)
@@ -49,18 +67,6 @@
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ClientTicket.DateModified)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicket.Client)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicket.Client.Name)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicket.ClientTicketStatus)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicket.ClientTicketStatus.Name)
         </dd>
     </dl>
 

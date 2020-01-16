@@ -12,6 +12,7 @@ using Google.Apis.Auth.OAuth2;
 using Google.Apis.Auth;
 using Google.Apis.Util.Store;
 using System.Threading;
+using Microsoft.EntityFrameworkCore;
 
 namespace iTech.Data
 {
@@ -42,12 +43,13 @@ namespace iTech.Data
             return _httpContextAccessor.HttpContext.User.Identity.IsAuthenticated;
         }
 
-        public SelectList GetClientTicketStatusesByClientid(int clientid)
+        public SelectList GetClientTicketStatusesSelectListByClientid(int clientid)
         {
             IEnumerable<ClientTicketStatus> statuses = new List<ClientTicketStatus>();
 
             statuses = context.ClientTicketStatuses
                 .Where(c => c.ClientId == clientid)
+                .Where(c => c.Disabled == false)
                 .OrderBy(c => c.Order)
                 .ToList();
 
@@ -262,6 +264,17 @@ namespace iTech.Data
             context.ClientTicketNotes.Add(note);
             context.SaveChanges();
             return note.ClientTicketNoteId;
+        }
+
+        public int CheckReferences(List<string> references)
+        {
+            int ticketid = context.ClientTicketNotes
+                .Include(n => n.ClientTicket)
+                .Where(n => references.Contains(n.MessageId))
+                .Select(n => n.ClientTicketId)
+                .FirstOrDefault();
+
+            return (ticketid);
         }
 
     }

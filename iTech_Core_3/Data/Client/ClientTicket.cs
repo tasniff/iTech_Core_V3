@@ -46,12 +46,19 @@ namespace iTech.Data
         [Display(Name = "Date Modified")]
         public DateTime DateModified { get; set; }
 
+        public string CreatorUserId { get; set; }
+
         public virtual Client Client { get; set; }
+
+        [StringLength(450)]
+        [Display(Name = "Owner")]
+        public virtual ApplicationUser Owner { get; set; }
 
         public virtual ClientTicketStatus ClientTicketStatus { get; set; }
 
         public List<ClientTicketWork> ClientTicketWorks { get; set; }
 
         public List<ClientTicketNote> ClientTicketNotes { get; set; }
+
     }
 }

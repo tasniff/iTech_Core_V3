@@ -15,7 +15,7 @@
             </div>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ClientTicketNote.ClientTicketId" />
-            <input type="hidden" asp-for="ClientTicketNote.UserId" />
+            <input type="hidden" asp-for="ClientTicketNote.CreatorUserId" />
             @*<div class="form-group">
                     <label asp-for="ClientTicketNote.ClientTicketId" class="control-label"></label>
                     <select asp-for="ClientTicketNote.ClientTicketId" class="form-control" asp-items="ViewBag.ClientTicketId"></select>

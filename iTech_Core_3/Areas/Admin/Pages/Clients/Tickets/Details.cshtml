@@ -41,7 +41,15 @@
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicket.Note)
         </dt>
-        <dd class="col-sm-10 pre-line">@Html.DisplayFor(model => model.ClientTicket.Note)</dd>
+        <dd class="col-sm-10">
+            <div class="pre-line">@Html.DisplayFor(model => model.ClientTicket.Note)</div>
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientTicket.Owner)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientTicket.Owner.UserName)
+        </dd>
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicket.DateClosed)
         </dt>

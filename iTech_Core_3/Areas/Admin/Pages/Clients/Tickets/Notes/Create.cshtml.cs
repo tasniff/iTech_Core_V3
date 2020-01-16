@@ -21,7 +21,7 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
         public IActionResult OnGet()
         {
             ClientTicketNote = new ClientTicketNote();
-            ClientTicketNote.UserId = Global.GetUserId();
+            ClientTicketNote.CreatorUserId = Global.GetUserId();
             ClientTicketNote.ClientTicketId = rClientTicketId;
             ViewData["PrivacyTypeId"] = new Global(_context).GetPrivacyTypes(null);
             return Page();

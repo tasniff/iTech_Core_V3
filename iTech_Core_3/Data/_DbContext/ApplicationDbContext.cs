@@ -45,6 +45,7 @@ namespace iTech.Data
                 entity.HasMany(e => e.Companies).WithOne(e => e.ApplicationUser).OnDelete(DeleteBehavior.Cascade);
                 entity.HasMany(e => e.ClientTicketWorks).WithOne(e => e.ApplicationUser).OnDelete(DeleteBehavior.Restrict);
                 entity.HasMany(e => e.ClientTicketNotes).WithOne(e => e.ApplicationUser).OnDelete(DeleteBehavior.Restrict);
+                entity.HasMany(e => e.ClientTickets).WithOne(e => e.Owner).HasForeignKey(e => e.CreatorUserId).OnDelete(DeleteBehavior.Restrict);
             });
 
             builder.Entity<CompanyRate>(entity =>
@@ -75,6 +76,7 @@ namespace iTech.Data
                 entity.HasOne(e => e.Client).WithMany(e => e.ClientTickets).HasForeignKey(e => e.ClientId);
                 entity.HasOne(e => e.ClientTicketStatus).WithMany(e => e.ClientTickets).HasForeignKey(e => e.ClientTicketStatusId);
                 entity.HasMany(e => e.ClientTicketWorks).WithOne(e => e.ClientTicket).OnDelete(DeleteBehavior.Cascade);
+                entity.HasOne(e => e.Owner).WithMany(e => e.ClientTickets).HasForeignKey(e => e.CreatorUserId);
             });
 
             builder.Entity<ClientTicketWork>(entity =>
@@ -91,7 +93,7 @@ namespace iTech.Data
                 entity.HasKey(e => e.ClientTicketNoteId);
                 entity.Property(e => e.ClientTicketNoteId).UseIdentityColumn();
                 entity.HasOne(e => e.ClientTicket).WithMany(e => e.ClientTicketNotes).HasForeignKey(e => e.ClientTicketId);
-                entity.HasOne(e => e.ApplicationUser).WithMany(e => e.ClientTicketNotes).HasForeignKey(e => e.UserId);
+                entity.HasOne(e => e.ApplicationUser).WithMany(e => e.ClientTicketNotes).HasForeignKey(e => e.CreatorUserId);
                 entity.HasOne(e => e.PrivacyType).WithMany(e => e.ClientTicketNotes).HasForeignKey(e => e.PrivacyTypeId);
             });
 

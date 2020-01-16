@@ -15,26 +15,21 @@
             </div>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ClientTicketNote.ClientTicketId" />
-            <input type="hidden" asp-for="ClientTicketNote.UserId" />
+            <input type="hidden" asp-for="ClientTicketNote.CreatorUserId" />
             <input type="hidden" asp-for="ClientTicketNote.ClientTicketNoteId" />
-            @*<div class="form-group">
-                    <label asp-for="ClientTicketNote.ClientTicketId" class="control-label"></label>
-                    <select asp-for="ClientTicketNote.ClientTicketId" class="form-control" asp-items="ViewBag.ClientTicketId"></select>
-                    <span asp-validation-for="ClientTicketNote.ClientTicketId" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="ClientTicketNote.UserId" class="control-label"></label>
-                    <select asp-for="ClientTicketNote.UserId" class="form-control" asp-items="ViewBag.UserId"></select>
-                    <span asp-validation-for="ClientTicketNote.UserId" class="text-danger"></span>
-                </div>*@
             <div class="form-group">
                 <label asp-for="ClientTicketNote.PrivacyTypeId" class="control-label"></label>
                 <select asp-for="ClientTicketNote.PrivacyTypeId" class="form-control" asp-items="ViewBag.PrivacyTypeId"></select>
                 <span asp-validation-for="ClientTicketNote.PrivacyTypeId" class="text-danger"></span>
             </div>
             <div class="form-group">
+                <label asp-for="ClientTicketNote.MessageId" class="control-label"></label>
+                <input asp-for="ClientTicketNote.MessageId" class="form-control" readonly="readonly" />
+                <span asp-validation-for="ClientTicketNote.MessageId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
                 <label asp-for="ClientTicketNote.Date" class="control-label"></label>
-                <input asp-for="ClientTicketNote.Date" class="form-control" />
+                <input asp-for="ClientTicketNote.Date" class="form-control" readonly="readonly" />
                 <span asp-validation-for="ClientTicketNote.Date" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -63,10 +58,10 @@
                 <span asp-validation-for="ClientTicketNote.Note" class="text-danger"></span>
             </div>
             @*<div class="form-group">
-                <label asp-for="ClientTicketNote.RawData" class="control-label"></label>
-                <input asp-for="ClientTicketNote.RawData" class="form-control" />
-                <span asp-validation-for="ClientTicketNote.RawData" class="text-danger"></span>
-            </div>*@
+                    <label asp-for="ClientTicketNote.RawData" class="control-label"></label>
+                    <input asp-for="ClientTicketNote.RawData" class="form-control" />
+                    <span asp-validation-for="ClientTicketNote.RawData" class="text-danger"></span>
+                </div>*@
             <div class="form-group">
                 <label asp-for="ClientTicketNote.DateCreated" class="control-label"></label>
                 <input asp-for="ClientTicketNote.DateCreated" class="form-control" readonly="readonly" />

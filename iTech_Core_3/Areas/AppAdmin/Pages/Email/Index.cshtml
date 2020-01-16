@@ -6,45 +6,31 @@
 <h2>Messages</h2>
 
 
-<table>
+<table class="table table-striped table-bordered table-striped">
     <tr>
-        <th>Date</th>
-        <th>Domain</th>
-        <th>ClientId</th>
-        <th>ClientTicketId</th>
-        <th>From</th>
-        <th>To</th>
-        <th>Subject</th>
-        <th>TextBody</th>
+        <th></th>
     </tr>
     @foreach (var message in Model.Messages)
     {
-<tr>
-    <td valign="top">
-        @message.Date
-    </td>
-    <td valign="top">
-        @message.Domain
-    </td>
-    <td valign="top">
-        @message.ClientId
-    </td>
-    <td valign="top">
-        @message.ClientTicketId
-    </td>
-    <td valign="top">
-        @message.From
-    </td>
-    <td valign="top">
-        @message.To
-    </td>
-    <td valign="top">
-        @message.Subject
-    </td>
-    <td valign="top" style="white-space:pre-line">
-        @message.TextBody
-    </td>
-</tr>
+        <tr>
+            <td valign="top">
+                <div class="font-weight-bold">@message.Subject</div>
+                <div class="small">
+                    <div>Date: @message.Date</div>
+                    <hr />
+                    <div>MessageId: @message.MessageId</div>
+                    <div>References: @message.References</div>
+                    <div>Domain: @message.Domain</div>
+                    <div>ClientId: @message.ClientId</div>
+                    <div>ClientTicketId: @message.ClientTicketId</div>
+                    <div>From: @message.From</div>
+                    <div>To: @message.To</div>
+                    <div>Cc: @message.Cc</div>
+                </div>
+                <hr />
+                <div class="pre-line">@message.TextBody</div>
+            </td>
+        </tr>
 
     }
 </table>

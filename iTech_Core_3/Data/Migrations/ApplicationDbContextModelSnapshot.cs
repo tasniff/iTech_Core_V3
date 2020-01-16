@@ -463,6 +463,9 @@ namespace iTech.Data.Migrations
                     b.Property<int>("ClientTicketStatusId")
                         .HasColumnType("int");
 
+                    b.Property<string>("CreatorUserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<DateTime?>("DateClosed")
                         .HasColumnType("datetime2");
 
@@ -489,6 +492,8 @@ namespace iTech.Data.Migrations
 
                     b.HasIndex("ClientTicketStatusId");
 
+                    b.HasIndex("CreatorUserId");
+
                     b.ToTable("ClientTickets");
                 });
 
@@ -508,6 +513,10 @@ namespace iTech.Data.Migrations
                     b.Property<int>("ClientTicketId")
                         .HasColumnType("int");
 
+                    b.Property<string>("CreatorUserId")
+                        .HasColumnType("nvarchar(450)")
+                        .HasMaxLength(450);
+
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
 
@@ -520,6 +529,10 @@ namespace iTech.Data.Migrations
                     b.Property<string>("From")
                         .HasColumnType("nvarchar(400)")
                         .HasMaxLength(400);
+
+                    b.Property<string>("MessageId")
+                        .HasColumnType("nvarchar(1000)")
+                        .HasMaxLength(1000);
 
                     b.Property<string>("Note")
                         .IsRequired()
@@ -540,17 +553,13 @@ namespace iTech.Data.Migrations
                         .HasColumnType("nvarchar(4000)")
                         .HasMaxLength(4000);
 
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(450)")
-                        .HasMaxLength(450);
-
                     b.HasKey("ClientTicketNoteId");
 
                     b.HasIndex("ClientTicketId");
 
-                    b.HasIndex("PrivacyTypeId");
+                    b.HasIndex("CreatorUserId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("PrivacyTypeId");
 
                     b.ToTable("ClientTicketNotes");
                 });
@@ -1022,6 +1031,11 @@ namespace iTech.Data.Migrations
                         .HasForeignKey("ClientTicketStatusId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.HasOne("iTech.Data.ApplicationUser", "Owner")
+                        .WithMany("ClientTickets")
+                        .HasForeignKey("CreatorUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("iTech.Data.ClientTicketNote", b =>
@@ -1032,16 +1046,16 @@ namespace iTech.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("iTech.Data.ApplicationUser", "ApplicationUser")
+                        .WithMany("ClientTicketNotes")
+                        .HasForeignKey("CreatorUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("iTech.Data.PrivacyType", "PrivacyType")
                         .WithMany("ClientTicketNotes")
                         .HasForeignKey("PrivacyTypeId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("iTech.Data.ApplicationUser", "ApplicationUser")
-                        .WithMany("ClientTicketNotes")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("iTech.Data.ClientTicketStatus", b =>

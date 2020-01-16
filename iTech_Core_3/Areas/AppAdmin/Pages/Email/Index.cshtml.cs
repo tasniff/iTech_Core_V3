@@ -31,21 +31,6 @@ namespace iTech.Areas.AppAdmin.Pages.Email
 
         public async void OnGet()
         {
-            //UserCredential credential;
-            //string[] scopes = new string[] { "https://mail.google.com/" }; // user basic profile
-
-            ////Read client id and client secret from Web config file
-
-            //var certificate = new X509Certificate2(@"C:\path\to\certificate.p12", "password", X509KeyStorageFlags.Exportable);
-            //var credential = new ServiceAccountCredential(new ServiceAccountCredential
-            //    .Initializer("your-developer-id@developer.gserviceaccount.com")
-            //{
-            //    // Note: other scopes can be found here: https://developers.google.com/gmail/api/auth/scopes
-            //    Scopes = new[] { "https://mail.google.com/" },
-            //    User = "user@gmail.com" // this is the user's GMail account email address
-            //}.FromCertificate(certificate));
-
-            //bool result = await credential.RequestAccessTokenAsync(CancellationToken.None);
 
             var credential = await GoogleWebAuthorizationBroker.AuthorizeAsync(
                 new ClientSecrets
@@ -58,14 +43,6 @@ namespace iTech.Areas.AppAdmin.Pages.Email
                 CancellationToken.None
             );
 
-            //var secrets = new ClientSecrets
-            //{
-            //    ClientId = "323670879772-n1dnum1e61ecoermb607ieg2fdbsri1n.apps.googleusercontent.com",
-            //    ClientSecret = "zA0ISBnH4LvRq8Ch73kBEJge"
-            //};
-
-            //var credential = await GoogleWebAuthorizationBroker.AuthorizeAsync(secrets, new[] { "https://mail.google.com/" }, "support@ubidog.com", CancellationToken.None);
-
             if (credential.Token.IsExpired(SystemClock.Default))
             {
                 await credential.RefreshTokenAsync(CancellationToken.None);
@@ -74,17 +51,12 @@ namespace iTech.Areas.AppAdmin.Pages.Email
             using (var mailclient = new ImapClient())
             {
 
-                List<GmailMessage> messages = new List<GmailMessage>();
-                List<string> toList = new List<string>();
-                List<string> fromList = new List<string>();
-
-
                 mailclient.Connect("imap.gmail.com", 993, true);
 
                 var oauth2 = new SaslMechanismOAuth2("support@ubidog.com", credential.Token.AccessToken);
                 mailclient.Authenticate(oauth2);
 
-                mailclient.Inbox.Open(FolderAccess.ReadOnly);
+                mailclient.Inbox.Open(FolderAccess.ReadWrite);
 
                 var folder = mailclient.Inbox;
 
@@ -96,6 +68,25 @@ namespace iTech.Areas.AppAdmin.Pages.Email
 
                     var message = mailclient.Inbox.GetMessage(uid);
 
+                    List<string> processlist = new List<string>
+                    {
+                        "tsniff@ubidog.com",
+                        "jharrison@ubidog.com",
+                        "troy.sniff@gmail.com",
+
+                    };
+
+                    bool create_ticket = false;
+
+
+                    foreach (var a in message.From.Mailboxes)
+                    {
+                        fromaddress = a;
+                        if (processlist.Contains(a.Address)) create_ticket = true;
+
+                        break;
+                    }
+
                     var gmessage = new GmailMessage
                     {
                         MessageId = message.MessageId,
@@ -105,63 +96,116 @@ namespace iTech.Areas.AppAdmin.Pages.Email
                         HtmlBody = message.HtmlBody
                     };
 
-                    foreach (var a in message.From.Mailboxes)
+
+                    if (String.IsNullOrWhiteSpace(gmessage.TextBody))
                     {
-                        fromaddress = a;
-                        break;
+                        if (String.IsNullOrWhiteSpace(gmessage.HtmlBody))
+                        {
+                            gmessage.TextBody = "<----- MESSAGE BODY EMPTY ----->";
+                        }
+                        else
+                        {
+                            gmessage.TextBody = System.Net.WebUtility.HtmlEncode(gmessage.HtmlBody);
+                        }
                     }
 
-                    foreach (var a in message.To.Mailboxes)
+                    if (String.IsNullOrWhiteSpace(gmessage.Subject))
                     {
-                        if (!toList.Contains(a.ToString())) toList.Add(a.ToString());
+                        gmessage.Subject = "<----- SUBJECT EMPTY ----->";
                     }
-
-                    gmessage.From = fromaddress.ToString();
 
                     gmessage.Domain = new MailAddress(fromaddress.Address).Host;
 
+                    gmessage.From = String.Join(",", message.From.Mailboxes.ToArray().Distinct());
 
-                    gmessage.To = String.Join(",", toList.ToArray());
+                    gmessage.To = String.Join(",", message.To.Mailboxes.ToArray().Distinct());
 
+                    gmessage.Cc = String.Join(",", message.Cc.Mailboxes.ToArray().Distinct());
 
-                    if (!String.IsNullOrEmpty(gmessage.Domain))
+                    gmessage.References = String.Join(",", message.References.ToArray());
+
+                    int clientId = 0;
+                    int ticketId = 0;
+                    int noteId = 0;
+
+                    #region Check Existing Notes for References
+                    ticketId = new Global(_context).CheckReferences(message.References.ToList());
+                    #endregion
+
+                    if (ticketId > 0)
                     {
-                        gmessage.ClientId = new Global(_context).GetClientIdFromDomain(gmessage.Domain);
+                        #region Add to ticket if references matche existing note
+                        gmessage.ClientTicketId = ticketId;
 
-                        int ticketid = 0;
-
-                        if (gmessage.ClientId > 0)
+                        if (create_ticket)
                         {
-                            try
-                            {
-
-                                ClientTicket ticket = new ClientTicket();
-                                ticket.ClientId = gmessage.ClientId;
-                                ticket.IssueDate = gmessage.Date;
-                                ticket.Name = gmessage.Subject;
-                                ticketid = new Global(_context).TicketCreate(ticket);
-
-                            }
-                            catch
-                            {
-                            }
-
-                            gmessage.ClientTicketId = ticketid;
-
                             ClientTicketNote note = new ClientTicketNote();
-                            note.ClientTicketId = gmessage.ClientTicketId;
+                            note.ClientTicketId = ticketId;
+                            note.MessageId = gmessage.MessageId;
                             note.Date = gmessage.Date;
-                            note.Note = gmessage.TextBody;
                             note.From = gmessage.From;
+                            note.To = gmessage.To;
+                            note.Cc = gmessage.Cc;
                             note.Summary = gmessage.Subject;
-                            int noteid = new Global(_context).TicketNoteCreate(note);
+                            note.Note = gmessage.TextBody;
+                            noteId = new Global(_context).TicketNoteCreate(note);
+
+                            folder.AddFlags(uid, MessageFlags.Seen, true);
+
+                        }
+                        #endregion
+                    }
+                    else
+                    {
+                        if (!String.IsNullOrEmpty(gmessage.Domain))
+                        {
+
+                            clientId = new Global(_context).GetClientIdFromDomain(gmessage.Domain);
+
+                            if (clientId > 0)
+                            {
+                                gmessage.ClientId = clientId;
+
+                                if (create_ticket)
+                                {
+
+                                    ClientTicket ticket = new ClientTicket();
+                                    ticket.ClientId = gmessage.ClientId;
+                                    ticket.IssueDate = gmessage.Date;
+                                    ticket.Name = gmessage.Subject;
+                                    ticketId = new Global(_context).TicketCreate(ticket);
+
+                                    if (ticketId > 0)
+                                    {
+
+                                        gmessage.ClientTicketId = ticketId;
+
+                                        ClientTicketNote note = new ClientTicketNote();
+                                        note.ClientTicketId = ticketId;
+                                        note.MessageId = gmessage.MessageId;
+                                        note.Date = gmessage.Date;
+                                        note.From = gmessage.From;
+                                        note.To = gmessage.To;
+                                        note.Cc = gmessage.Cc;
+                                        note.Summary = gmessage.Subject;
+                                        note.Note = gmessage.TextBody;
+                                        noteId = new Global(_context).TicketNoteCreate(note);
+
+                                        folder.AddFlags(uid, MessageFlags.Seen, true);
+
+
+                                    }
+                                }
+                            }
+
                         }
 
                     }
-                    //folder.AddFlags(uid, MessageFlags.Seen, true);
+
 
 
                     this.Messages.Add(gmessage);
+
 
 
 
