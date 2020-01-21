@@ -1,5 +1,5 @@
 ﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Ticket/{rClientTicketId}/Notes/Index"
-@model iTech.Admin.Pages.Clients.Tickets.Notes.IndexModel
+@model iTech.Admin.Pages.Clients.Tickets.Emails.IndexModel
 
 @{
     ViewData["Title"] = "ClientTicketNote";
@@ -7,24 +7,24 @@
 
 <div class="page-title">@ViewData["Title"]</div>
 
-<p>
+@*<p>
     <a asp-page="Create" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-primary">New ClientTicketNote</a>
-</p>
+</p>*@
 <table class="table table-sm table-striped table-bordered">
     <thead>
         <tr>
-            <th></th>
+            @*<th></th>*@
             <th>Note</th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.ClientTicketNote) {
+@foreach (var item in Model.Email) {
         <tr>
-            <td>
+            @*<td>
                 <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketNoteId="@item.ClientTicketNoteId" class="btn btn-sm btn-primary">Details</a> 
-            </td>
+            </td>*@
             <td>
-                <div class="font-weight-bold">@Html.DisplayFor(modelItem => item.Summary)</div>
+                <div class="font-weight-bold">@Html.DisplayFor(modelItem => item.Subject)</div>
                 <hr />
                 <div class="small">
                     <div>Date: @Html.DisplayFor(modelItem => item.Date)</div>
@@ -35,7 +35,7 @@
                     <div>Privacy: @Html.DisplayFor(modelItem => item.PrivacyType.Name)</div>
                 </div>
                 <hr />
-                <div class="pre-line">@Html.DisplayFor(modelItem => item.Note)</div>
+                <div class="pre-line">@Html.DisplayFor(modelItem => item.TextBody)</div>
             </td>
         </tr>
 }

@@ -46,7 +46,7 @@
             }
             <tr class="@disabled_class">
                 <td>
-                    <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" class="btn btn-sm btn-primary">Details</a>
+                    <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" title="Details"><i class="fas fa-info-circle fa-2x"></i></a>
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.Disabled)

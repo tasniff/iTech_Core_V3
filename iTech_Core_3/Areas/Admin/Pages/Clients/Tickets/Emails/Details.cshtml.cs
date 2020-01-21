@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using iTech.Data;
 
-namespace iTech.Admin.Pages.Clients.Tickets.Notes
+namespace iTech.Admin.Pages.Clients.Tickets.Emails
 {
     public class DetailsModel : PageModel
     {
@@ -18,7 +18,7 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
             _context = context;
         }
 
-        public ClientTicketNote ClientTicketNote { get; set; }
+        public ClientTicketEmail ClientTicketNote { get; set; }
 
         [BindProperty(SupportsGet = true)]
         public int rCompanyId { get; set; }
@@ -39,10 +39,9 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
                 return NotFound();
             }
 
-            ClientTicketNote = await _context.ClientTicketNotes
-                .Include(c => c.ApplicationUser)
+            ClientTicketNote = await _context.ClientTicketEmails
                 .Include(c => c.ClientTicket)
-                .Include(c => c.PrivacyType).FirstOrDefaultAsync(m => m.ClientTicketNoteId == rClientTicketNoteId);
+                .Include(c => c.PrivacyType).FirstOrDefaultAsync(m => m.ClientTicketEmailId == rClientTicketNoteId);
 
             if (ClientTicketNote == null)
             {

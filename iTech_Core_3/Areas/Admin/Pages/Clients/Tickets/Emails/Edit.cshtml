@@ -1,5 +1,5 @@
 ﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Ticket/{rClientTicketId}/Notes/{rClientTicketNoteId}/Edit"
-@model iTech.Admin.Pages.Clients.Tickets.Notes.EditModel
+@model iTech.Admin.Pages.Clients.Tickets.Emails.EditModel
 
 @{
     ViewData["Title"] = "ClientTicketNote (Edit)";
@@ -15,7 +15,6 @@
             </div>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="ClientTicketNote.ClientTicketId" />
-            <input type="hidden" asp-for="ClientTicketNote.CreatorUserId" />
             <input type="hidden" asp-for="ClientTicketNote.ClientTicketNoteId" />
             <div class="form-group">
                 <label asp-for="ClientTicketNote.PrivacyTypeId" class="control-label"></label>
@@ -48,14 +47,9 @@
                 <span asp-validation-for="ClientTicketNote.Cc" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="ClientTicketNote.Summary" class="control-label"></label>
-                <input asp-for="ClientTicketNote.Summary" class="form-control" />
-                <span asp-validation-for="ClientTicketNote.Summary" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ClientTicketNote.Note" class="control-label"></label>
-                <textarea asp-for="ClientTicketNote.Note" class="form-control"></textarea>
-                <span asp-validation-for="ClientTicketNote.Note" class="text-danger"></span>
+                <label asp-for="ClientTicketNote.Subject" class="control-label"></label>
+                <input asp-for="ClientTicketNote.Subject" class="form-control" />
+                <span asp-validation-for="ClientTicketNote.Subject" class="text-danger"></span>
             </div>
             @*<div class="form-group">
                     <label asp-for="ClientTicketNote.RawData" class="control-label"></label>

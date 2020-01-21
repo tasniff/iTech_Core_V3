@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using iTech.Data;
 
-namespace iTech.Admin.Pages.Clients.Tickets.Notes
+namespace iTech.Admin.Pages.Clients.Tickets.Emails
 {
     public class DeleteModel : PageModel
     {
@@ -19,7 +19,7 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
         }
 
         [BindProperty]
-        public ClientTicketNote ClientTicketNote { get; set; }
+        public ClientTicketEmail ClientTicketNote { get; set; }
 
         [BindProperty(SupportsGet = true)]
         public int rCompanyId { get; set; }
@@ -40,8 +40,7 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
                 return NotFound();
             }
 
-            ClientTicketNote = await _context.ClientTicketNotes
-                .Include(c => c.ApplicationUser)
+            ClientTicketNote = await _context.ClientTicketEmails
                 .Include(c => c.ClientTicket)
                 .Include(c => c.PrivacyType).FirstOrDefaultAsync(m => m.ClientTicketNoteId == rClientTicketNoteId);
 
@@ -59,11 +58,11 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
                 return NotFound();
             }
 
-            ClientTicketNote = await _context.ClientTicketNotes.FindAsync(rClientTicketNoteId);
+            ClientTicketNote = await _context.ClientTicketEmails.FindAsync(rClientTicketNoteId);
 
             if (ClientTicketNote != null)
             {
-                _context.ClientTicketNotes.Remove(ClientTicketNote);
+                _context.ClientTicketEmails.Remove(ClientTicketNote);
                 await _context.SaveChangesAsync();
             }
         

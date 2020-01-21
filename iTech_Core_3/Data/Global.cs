@@ -243,39 +243,31 @@ namespace iTech.Data
             //var username = jwtPayload.Email;
         }
 
-        public int GetClientIdFromDomain(string domain)
-        {
-            int id = context.ClientDomains
-                .Where(d => d.Domain.ToLower().Trim() == domain.ToLower().Trim())
-                .Select(d => d.ClientId)
-                .FirstOrDefault();
-            return id;
-        }
 
-        public int TicketCreate(ClientTicket ticket)
-        {
-            context.ClientTickets.Add(ticket);
-            context.SaveChanges();
-            return ticket.ClientTicketId;
-        }
+        //public int TicketCreate(ClientTicket ticket)
+        //{
+        //    context.ClientTickets.Add(ticket);
+        //    context.SaveChanges();
+        //    return ticket.ClientTicketId;
+        //}
 
-        public int TicketNoteCreate(ClientTicketNote note)
-        {
-            context.ClientTicketNotes.Add(note);
-            context.SaveChanges();
-            return note.ClientTicketNoteId;
-        }
+        //public int TicketNoteCreate(ClientTicketNote note)
+        //{
+        //    context.ClientTicketNotes.Add(note);
+        //    context.SaveChanges();
+        //    return note.ClientTicketNoteId;
+        //}
 
-        public int CheckReferences(List<string> references)
-        {
-            int ticketid = context.ClientTicketNotes
-                .Include(n => n.ClientTicket)
-                .Where(n => references.Contains(n.MessageId))
-                .Select(n => n.ClientTicketId)
-                .FirstOrDefault();
+        //public int CheckReferences(List<string> references)
+        //{
+        //    int ticketid = context.ClientTicketNotes
+        //        .Include(n => n.ClientTicket)
+        //        .Where(n => references.Contains(n.MessageId))
+        //        .Select(n => n.ClientTicketId)
+        //        .FirstOrDefault();
 
-            return (ticketid);
-        }
+        //    return (ticketid);
+        //}
 
     }
 }

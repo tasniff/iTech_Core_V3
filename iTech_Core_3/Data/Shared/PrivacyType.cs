@@ -34,6 +34,6 @@ namespace iTech.Data
         [DataType(DataType.DateTime)]
         public DateTime DateModified { get; set; }
 
-        public virtual List<ClientTicketNote> ClientTicketNotes { get; set; }
+        public virtual List<ClientTicketEmail> ClientTicketEmails { get; set; }
     }
 }

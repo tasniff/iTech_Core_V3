@@ -1,5 +1,5 @@
 ﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Ticket/{rClientTicketId}/Notes/{rClientTicketNoteId}/Delete"
-@model iTech.Admin.Pages.Clients.Tickets.Notes.DeleteModel
+@model iTech.Admin.Pages.Clients.Tickets.Emails.DeleteModel
 
 @{
     ViewData["Title"] = "ClientTicketNote (Delete)";
@@ -45,28 +45,22 @@
             @Html.DisplayFor(model => model.ClientTicketNote.Cc)
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicketNote.Summary)
+            @Html.DisplayNameFor(model => model.ClientTicketNote.Subject)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicketNote.Summary)
+            @Html.DisplayFor(model => model.ClientTicketNote.Subject)
         </dd>
-        <dt class="col-sm-2">
+        @*<dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicketNote.Note)
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ClientTicketNote.Note)
-        </dd>
+        </dd>*@
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicketNote.ClientTicket)
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ClientTicketNote.ClientTicket.Name)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientTicketNote.ApplicationUser)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientTicketNote.ApplicationUser.UserName)
         </dd>
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientTicketNote.DateCreated)

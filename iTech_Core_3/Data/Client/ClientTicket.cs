@@ -23,8 +23,8 @@ namespace iTech.Data
         [Display(Name = "Status")]
         public int ClientTicketStatusId { get; set; }
 
-        [DataType(DataType.Date)]
         [Display(Name = "Issue Date")]
+        [DataType(DataType.DateTime)]
         public DateTime IssueDate { get; set; }
 
         [Required]
@@ -36,14 +36,16 @@ namespace iTech.Data
         [DataType(DataType.MultilineText)]
         public string Note { get; set; }
 
-        [DataType(DataType.DateTime)]
         [Display(Name = "Date Closed")]
+        [DataType(DataType.DateTime)]
         public DateTime? DateClosed { get; set; }
 
         [Display(Name = "Date Created")]
+        [DataType(DataType.DateTime)]
         public DateTime DateCreated { get; set; }
 
         [Display(Name = "Date Modified")]
+        [DataType(DataType.DateTime)]
         public DateTime DateModified { get; set; }
 
         public string CreatorUserId { get; set; }
@@ -54,11 +56,12 @@ namespace iTech.Data
         [Display(Name = "Owner")]
         public virtual ApplicationUser Owner { get; set; }
 
+        [Display(Name = "Status")]
         public virtual ClientTicketStatus ClientTicketStatus { get; set; }
 
         public List<ClientTicketWork> ClientTicketWorks { get; set; }
 
-        public List<ClientTicketNote> ClientTicketNotes { get; set; }
+        public List<ClientTicketEmail> ClientTicketEmails { get; set; }
 
     }
 }

@@ -26,6 +26,8 @@ namespace iTech.Data
 
         public string Subject { get; set; }
 
+        public string Body { get; set; }
+
         public string HtmlBody { get; set; }
         public string TextBody { get; set; }
 
@@ -41,6 +43,8 @@ namespace iTech.Data
         public string MimeVersion { get; set; }
 
         public string References { get; set; }
+
+        public string AddResult { get; set; }
 
         public int ClientId { get; set; } = 0;
 

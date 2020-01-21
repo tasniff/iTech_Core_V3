@@ -35,6 +35,8 @@
     <title>@ViewData["Title"] - iTech</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" />
+    <script src="https://kit.fontawesome.com/7e101beea6.js" crossorigin="anonymous"></script>
+    <script defer src="https://friconix.com/cdn/friconix.js"></script>
     <base href="~/" />
 </head>
 <body>
@@ -50,12 +52,6 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
                     <partial name="_LoginPartial" />
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="AppAdmin" asp-page="/Index">AppAdmin</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="Admin" asp-page="/Index">Admin</a>
-                        </li>
                     </ul>
                 </div>
             </div>
@@ -69,47 +65,56 @@
             {
                 <li class="nav-item">
                     <a class="nav-link" asp-area="Admin" asp-page="/Companies/Index">Companies</a>
+                    <hr />
                 </li>
-                @if (ViewData["rCompanyId"] != null)
-                {
-                    <li class="nav-item dropdown">
-                        <hr />
-                        <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@companyName</a>
-                        <div class="dropdown-menu">
-                            <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Details">Details</a>
-                            <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Edit">Edit</a>
+                <li class="nav-item">
+                    <a class="nav-link" asp-area="AppAdmin" asp-page="/Index">AppAdmin</a>
+                    <hr />
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-area="Admin" asp-page="/Index">Admin</a>
+                    <hr />
+                </li>
+                @*@if (ViewData["rCompanyId"] != null)
+                    {
+                        <li class="nav-item dropdown">
                             <hr />
-                            <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Clients/Index">Clients</a>
+                            <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@companyName</a>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Details">Details</a>
+                                <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Edit">Edit</a>
+                                <hr />
+                                <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Clients/Index">Clients</a>
+                                <hr />
+                                <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Addresses/Index">Addresses</a>
+                                <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Rates/Index">Rates</a>
+                            </div>
+                        </li>
+                    }
+                    @if (ViewData["rClientId"] != null)
+                    {
+                        <li class="nav-item dropdown">
                             <hr />
-                            <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Addresses/Index">Addresses</a>
-                            <a class="dropdown-item" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Rates/Index">Rates</a>
-                        </div>
-                    </li>
-                }
-                @if (ViewData["rClientId"] != null)
-                {
-                    <li class="nav-item dropdown">
-                        <hr />
-                        <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@clientName</a>
-                        <div class="dropdown-menu">
-                            <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Details">Details</a>
-                            <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Edit">Edit</a>
-                            <hr />
-                            <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Tickets/Index">Tickets</a>
-                            <hr />
-                            <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Addresses/Index">Addresses</a>
-                            <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Rates/Index">Rates</a>
-                            <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/TicketStatuses/Index">Ticket Statuses</a>
-                        </div>
-                    </li>
-                }
+                            <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@clientName</a>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Details">Details</a>
+                                <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Edit">Edit</a>
+                                <hr />
+                                <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Tickets/Index">Tickets</a>
+                                <hr />
+                                <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Addresses/Index">Addresses</a>
+                                <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Rates/Index">Rates</a>
+                                <a class="dropdown-item" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/TicketStatuses/Index">Ticket Statuses</a>
+                            </div>
+                        </li>
+                    }*@
             }
-            <li class="nav-item">
-                <a class="nav-link" href="#">Link</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
-            </li>
+            @*<li class="nav-item">
+                    <a class="nav-link" href="#">Link</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+                </li>*@
         </ul>
 
     </div>
@@ -126,15 +131,46 @@
                     <li class="breadcrumb-item"><a asp-area="" asp-page="/Index">Home</a></li>
                     if (ViewData["rCompanyId"] != null)
                     {
-                        <li class="breadcrumb-item">@companyName</li>
+                        <li class="breadcrumb-item dropdown">
+                            <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@companyName</a>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Clients/Index">Clients</a>
+                                <hr />
+                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Details">Details</a>
+                                @*<a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Edit">Edit</a>
+                                    <hr />
+                                    <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Addresses/Index">Addresses</a>
+                                    <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Rates/Index">Rates</a>*@
+                            </div>
+                        </li>
                     }
                     if (ViewData["rClientId"] != null)
                     {
-                        <li class="breadcrumb-item">@clientName</li>
+                        <li class="breadcrumb-item dropdown">
+                            <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@clientName</a>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Tickets/Index">Tickets</a>
+                                <hr />
+                                <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Details">Details</a>
+                                @*<a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Edit">Edit</a>
+                                    <hr />
+                                    <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Addresses/Index">Addresses</a>
+                                    <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Rates/Index">Rates</a>
+                                    <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/TicketStatuses/Index">Ticket Statuses</a>*@
+                            </div>
+                        </li>
                     }
                     if (ViewData["rClientTicketId"] != null)
                     {
-                        <li class="breadcrumb-item">@ticketName</li>
+                        <li class="breadcrumb-item dropdown">
+                            <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@ticketName.Substring(0, (ticketName.Length > 20 ? 20 : ticketName.Length))</a>
+                            <div class="dropdown-menu">
+                                <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Tickets/Emails/Index">Emails</a>
+                                <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Tickets/Works/Index">Work</a>
+                                <hr />
+                                <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Tickets/Details">Details</a>
+                            </div>
+                        </li>
                     }
                 }
             </ol>

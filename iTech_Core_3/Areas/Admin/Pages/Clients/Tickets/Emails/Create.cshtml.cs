@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using iTech.Data;
 
-namespace iTech.Admin.Pages.Clients.Tickets.Notes
+namespace iTech.Admin.Pages.Clients.Tickets.Emails
 {
     public class CreateModel : PageModel
     {
@@ -20,15 +20,14 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
 
         public IActionResult OnGet()
         {
-            ClientTicketNote = new ClientTicketNote();
-            ClientTicketNote.CreatorUserId = Global.GetUserId();
+            ClientTicketNote = new ClientTicketEmail();
             ClientTicketNote.ClientTicketId = rClientTicketId;
             ViewData["PrivacyTypeId"] = new Global(_context).GetPrivacyTypes(null);
             return Page();
         }
 
         [BindProperty]
-        public ClientTicketNote ClientTicketNote { get; set; }
+        public ClientTicketEmail ClientTicketNote { get; set; }
 
         [BindProperty(SupportsGet = true)]
         public int rCompanyId { get; set; }
@@ -50,7 +49,7 @@ namespace iTech.Admin.Pages.Clients.Tickets.Notes
                 return Page();
             }
 
-            _context.ClientTicketNotes.Add(ClientTicketNote);
+            _context.ClientTicketEmails.Add(ClientTicketNote);
             await _context.SaveChangesAsync();
 
             Global.Display_Message(DisplayMessageResult.Success, DisplayMessages.RecordCreated);
