@@ -57,7 +57,7 @@ namespace iTech.Data
         public virtual ApplicationUser Owner { get; set; }
 
         [Display(Name = "Status")]
-        public virtual ClientTicketStatus ClientTicketStatus { get; set; }
+        public ClientTicketStatus ClientTicketStatus { get; set; }
 
         public List<ClientTicketWork> ClientTicketWorks { get; set; }
 

@@ -79,9 +79,9 @@ namespace iTech.Data
         [StringLength(255)]
         public string Importance { get; set; }
 
-        public virtual ClientTicket ClientTicket { get; set; }
+        public ClientTicket ClientTicket { get; set; }
 
-        public virtual PrivacyType PrivacyType { get; set; }
+        public PrivacyType PrivacyType { get; set; }
 
 
     }

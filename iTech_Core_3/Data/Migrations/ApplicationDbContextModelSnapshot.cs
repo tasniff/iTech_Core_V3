@@ -15,7 +15,7 @@ namespace iTech.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "3.1.0")
+                .HasAnnotation("ProductVersion", "3.1.1")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
@@ -407,6 +407,84 @@ namespace iTech.Data.Migrations
                     b.HasIndex("ClientId");
 
                     b.ToTable("ClientDomains");
+                });
+
+            modelBuilder.Entity("iTech.Data.ClientInvoice", b =>
+                {
+                    b.Property<int>("ClientInvoiceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<bool>("Billed")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ClientAddressId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ClientId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CompanyAddressId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("Disabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(255)")
+                        .HasMaxLength(255);
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("ClientInvoiceId");
+
+                    b.HasIndex("ClientAddressId");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("CompanyAddressId");
+
+                    b.ToTable("ClientInvoices");
+                });
+
+            modelBuilder.Entity("iTech.Data.ClientInvoiceWork", b =>
+                {
+                    b.Property<int>("ClientInvoiceWorkId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("ClientInvoiceId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ClientTicketWorkId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DateAdded")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("ClientInvoiceWorkId");
+
+                    b.HasIndex("ClientInvoiceId");
+
+                    b.HasIndex("ClientTicketWorkId");
+
+                    b.ToTable("ClientInvoiceWorks");
                 });
 
             modelBuilder.Entity("iTech.Data.ClientRate", b =>
@@ -1025,6 +1103,42 @@ namespace iTech.Data.Migrations
                         .WithMany("ClientDomains")
                         .HasForeignKey("ClientId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("iTech.Data.ClientInvoice", b =>
+                {
+                    b.HasOne("iTech.Data.ClientAddress", "ClientAddress")
+                        .WithMany("ClientInvoices")
+                        .HasForeignKey("ClientAddressId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("iTech.Data.Client", "Client")
+                        .WithMany("ClientInvoices")
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("iTech.Data.CompanyAddress", "CompanyAddress")
+                        .WithMany("ClientInvoices")
+                        .HasForeignKey("CompanyAddressId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("iTech.Data.ClientInvoiceWork", b =>
+                {
+                    b.HasOne("iTech.Data.ClientInvoice", "ClientInvoice")
+                        .WithMany("ClientInvoiceWorks")
+                        .HasForeignKey("ClientInvoiceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("iTech.Data.ClientTicketWork", "ClientTicketWork")
+                        .WithMany("ClientInvoiceWorks")
+                        .HasForeignKey("ClientTicketWorkId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 

@@ -41,8 +41,8 @@ namespace iTech.Data
         [Display(Name = "Date Modified")]
         public DateTime DateModified { get; set; }
 
-        public virtual Client Client { get; set; }
-        public virtual TicketStatusType TicketStatusType { get; set; }
+        public Client Client { get; set; }
+        public TicketStatusType TicketStatusType { get; set; }
 
         public List<ClientTicket> ClientTickets { get; set; }
 

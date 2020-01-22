@@ -5,11 +5,11 @@ using System.Threading.Tasks;
 
 namespace iTech.Data
 {
-    public class ClientTicketDataAccessLayer
+    public class ClientTicketRepo
     {
         ApplicationDbContext _context;
 
-        public ClientTicketDataAccessLayer(ApplicationDbContext context)
+        public ClientTicketRepo(ApplicationDbContext context)
         {
             _context = context;
         }

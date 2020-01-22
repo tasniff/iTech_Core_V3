@@ -21,7 +21,8 @@ namespace iTech_Core_3.Areas.Admin.Pages.Companies.Addresses
         {
             CompanyAddress = await _context.CompanyAddresses
                 .Include(c => c.Company)
-                .Include(c => c.State).ToListAsync();
+                .Include(c => c.State)
+                .ToListAsync();
         }
     }
 }

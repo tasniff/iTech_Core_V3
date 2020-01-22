@@ -44,7 +44,7 @@ namespace iTech.Data
         [Display(Name = "Modified")]
         public DateTime DateModified { get; set; }
 
-        public virtual ApplicationUser ApplicationUser { get; set; }
+        public ApplicationUser ApplicationUser { get; set; }
 
         public List<CompanyAddress> CompanyAddresses { get; set; }
         public List<CompanyRate> CompanyRates { get; set; }

@@ -63,10 +63,4 @@
     <PackageReference Include="MimeKit" Version="2.5.0" />
   </ItemGroup>
 
-
-  <ItemGroup>
-    <Folder Include="Areas\Admin\Pages\Companies\_\" />
-    <Folder Include="Areas\Identity\Pages\" />
-  </ItemGroup>
-
 </Project>

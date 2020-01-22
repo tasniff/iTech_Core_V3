@@ -35,7 +35,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Addresses
             {
                 return NotFound();
             }
-            ViewData["ClientId"] = new Global(_context).GetClientSelectListByClientId(rClientId);
+            ViewData["ClientId"] = new ClientRepo(_context).GetClientSelectListByClientId(rClientId);
             ViewData["StateId"] = new SelectList(_context.States, "StateId", "AlphaCode");
             return Page();
         }

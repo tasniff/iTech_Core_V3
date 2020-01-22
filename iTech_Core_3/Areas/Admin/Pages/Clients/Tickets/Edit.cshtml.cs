@@ -34,7 +34,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets
             {
                 return NotFound();
             }
-            ViewData["ClientId"] = new Global(_context).GetClientSelectListByCompanyId(rCompanyId, rClientId);
+            ViewData["ClientId"] = new ClientRepo(_context).GetClientSelectListByCompanyId(rCompanyId, rClientId);
             ViewData["ClientTicketStatusId"] = new Global(_context).GetClientTicketStatusesSelectListByClientid(rClientId);
             return Page();
         }

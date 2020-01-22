@@ -47,7 +47,7 @@ namespace iTech
             {
                 return NotFound();
             }
-            ViewData["ClientId"] = new Global(_context).GetClientSelectListByClientId(rClientId);
+            ViewData["ClientId"] = new ClientRepo(_context).GetClientSelectListByClientId(rClientId);
             ViewData["CompanyRateId"] = new Global(_context).GetCompanyRatesSelectListByCompanyId(rCompanyId, rate.CompanyRateId);
             return Page();
         }

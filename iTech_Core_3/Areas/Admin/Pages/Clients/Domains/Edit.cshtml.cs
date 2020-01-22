@@ -46,7 +46,7 @@ namespace iTech.Areas.Pages.Clients.Domains
             {
                 return NotFound();
             }
-            ViewData["ClientId"] = new Global(_context).GetClientSelectListByClientId(rClientId);
+            ViewData["ClientId"] = new ClientRepo(_context).GetClientSelectListByClientId(rClientId);
             return Page();
         }
 

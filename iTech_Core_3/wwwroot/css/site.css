@@ -87,7 +87,7 @@ button.accept-policy {
 .open-nav-button {
     font-size: 12px;
     cursor: pointer;
-    background-color: white;
+    background-color: powderblue;
     color: black;
     padding: 5px 10px;
     border: 1px solid black;
@@ -96,12 +96,12 @@ button.accept-policy {
 }
 
     .open-nav-button:hover {
-        background-color: #e5e5e5;
+        background-color: skyblue;
         border: 1px solid black;
     }
 
     .open-nav-button:active {
-        background-color: #e5e5e5;
+        background-color: skyblue;
         border: 1px solid black;
     }
 
@@ -115,21 +115,25 @@ button.accept-policy {
     margin-top: 10px;
 }
 
+.bg-lightskyblue {
+    background-color: lightskyblue;
+}
+
 .navbar-collapse {
 }
 
 #sidebar {
     height: 100%; /* 100% Full-height */
-    width: 250px;
+    width: 200px;
     position: fixed; /* Stay in place */
     z-index: 1; /* Stay on top */
-    top: 48px;
+    top: 49px;
     left: 0;
-    background-color: lightblue;
+    background-color: aliceblue;
     overflow-x: hidden; /* Disable horizontal scroll */
     /*transition: 0.5s;*/ /* 0.5 second transition effect to slide in the sidebar */
     border-right: 1px solid black;
-    border-top: 1px solid black;
+    border-top: 0px solid black;
     padding: 10px 5px;
     /*padding-right: 10px;*/
 }
@@ -137,7 +141,7 @@ button.accept-policy {
 #content {
     /* transition: margin-left .5s;  If you want a transition effect */
     padding: 5px;
-    margin-left: 260px;
+    margin-left: 210px;
 }
 
 .content {
@@ -236,12 +240,12 @@ table {
 }
 
     table th {
-        background-color: burlywood !important;
+        background-color: lightskyblue !important;
     }
 
     table.table-striped > tbody > tr:nth-child(odd) > td,
     table.table-striped > tbody > tr:nth-child(odd) > th {
-        background-color: floralwhite;
+        background-color: aliceblue;
     }
 
     table.table-striped > tbody > tr:nth-child(even) > td,

@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 
 namespace iTech.Data
 {
-    public class ClientTicketEmailDataAccessLayer
+    public class ClientTicketEmailRepo
     {
         private ApplicationDbContext _context;
 
-        public ClientTicketEmailDataAccessLayer(ApplicationDbContext context)
+        public ClientTicketEmailRepo(ApplicationDbContext context)
         {
             _context = context;
         }

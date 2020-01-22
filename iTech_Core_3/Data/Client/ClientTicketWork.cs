@@ -34,7 +34,6 @@ namespace iTech.Data
 
         [Display(Name = "Date Work Done")]
         [DataType(DataType.Date)]
-        [DisplayFormat(ApplyFormatInEditMode = true, DataFormatString = "{0:yyyy-MM-dd}")]
         public DateTime DateWorkDone { get; set; }
 
         public double Hours { get; set; }
@@ -61,6 +60,9 @@ namespace iTech.Data
 
         [Display(Name = "Client Rate")]
         public ClientRate ClientRate { get; set; }
+
+        public List<ClientInvoiceWork> ClientInvoiceWorks { get; set; }
+
 
     }
 }

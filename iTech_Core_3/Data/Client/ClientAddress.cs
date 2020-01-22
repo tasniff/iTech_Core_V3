@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace iTech.Data
@@ -68,8 +69,40 @@ namespace iTech.Data
         [DataType(DataType.DateTime)]
         public DateTime DateModified { get; set; }
 
-        public virtual Client Client { get; set; }
-        public virtual State State { get; set; }
+        public Client Client { get; set; }
+        
+        public State State { get; set; }
+
+        public List<ClientInvoice> ClientInvoices { get; set; }
+
+
+        [Display(Name = "Address")]
+        public string FullAddress
+        {
+            get
+            {
+                return (
+                    Address1 + Environment.NewLine +
+                    (!String.IsNullOrEmpty(Address2) ? Address2 + Environment.NewLine : "") +
+                    (!String.IsNullOrEmpty(Address3) ? Address3 + Environment.NewLine : "") +
+                    City + ", " + (State == null ? "" : State.Name) + " " + Zip
+                    );
+            }
+        }
+
+        [Display(Name = "Contact Info")]
+        public string ContactInfo
+        {
+            get
+            {
+                return (
+                    (!String.IsNullOrEmpty(Phone) ? "Phone: " + Phone + Environment.NewLine : "") +
+                    (!String.IsNullOrEmpty(Fax) ? "Fax: " + Fax + Environment.NewLine : "") +
+                    (!String.IsNullOrEmpty(Email) ? "Email: " + Email + Environment.NewLine : "")
+                    );
+            }
+        }
+
 
     }
 }

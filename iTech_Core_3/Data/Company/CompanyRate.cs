@@ -55,11 +55,19 @@ namespace iTech.Data
         [DataType(DataType.DateTime)]
         public DateTime DateModified { get; set; }
 
-        public virtual Company Company { get; set; }
+        public Company Company { get; set; }
 
-        public virtual BillingType BillingType { get; set; }
+        public BillingType BillingType { get; set; }
 
         public List<ClientRate> ClientRates { get; set; }
+
+        public string NameForSelect
+        {
+            get
+            {
+                return Name + " (" + Amount + (BillingType == null ? "" :  "/" + BillingType.Name) + ")";
+            }
+        }
 
 
     }

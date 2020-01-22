@@ -14,24 +14,24 @@
                 <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to ClientAddress</a>
             </div>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="ClientAddress.ClientId" class="control-label"></label>
-                <select asp-for="ClientAddress.ClientId" class="form-control" asp-items="ViewBag.ClientId"></select>
-            </div>
             <div class="form-group form-check">
                 <label class="form-check-label">
                     <input class="form-check-input" asp-for="ClientAddress.Disabled" /> @Html.DisplayNameFor(model => model.ClientAddress.Disabled)
                 </label>
             </div>
-            <div class="form-group">
-                <label asp-for="ClientAddress.Name" class="control-label"></label>
-                <input asp-for="ClientAddress.Name" class="form-control" />
-                <span asp-validation-for="ClientAddress.Name" class="text-danger"></span>
-            </div>
             <div class="form-group form-check">
                 <label class="form-check-label">
                     <input class="form-check-input" asp-for="ClientAddress.IsBilling" /> @Html.DisplayNameFor(model => model.ClientAddress.IsBilling)
                 </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientAddress.Client" class="control-label"></label>
+                <select asp-for="ClientAddress.ClientId" class="form-control" asp-items="ViewBag.ClientId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientAddress.Name" class="control-label"></label>
+                <input asp-for="ClientAddress.Name" class="form-control" />
+                <span asp-validation-for="ClientAddress.Name" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="ClientAddress.Address1" class="control-label"></label>
@@ -54,7 +54,7 @@
                 <span asp-validation-for="ClientAddress.City" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="ClientAddress.StateId" class="control-label"></label>
+                <label asp-for="ClientAddress.State" class="control-label"></label>
                 <select asp-for="ClientAddress.StateId" class="form-control" asp-items="ViewBag.StateId"></select>
             </div>
             <div class="form-group">

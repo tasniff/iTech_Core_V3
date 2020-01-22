@@ -43,6 +43,17 @@ namespace iTech.Data
             return _httpContextAccessor.HttpContext.User.Identity.IsAuthenticated;
         }
 
+        public static DateTime FirstDayOfMonth(DateTime date)
+        {
+            return new DateTime(date.Year, date.Month, 1, 0, 0, 0);
+        }
+
+        public static DateTime LastDayOfMonth(DateTime date)
+        {
+            DateTime lastday = FirstDayOfMonth(date).AddMonths(1).AddDays(-1);
+            return new DateTime(lastday.Year, lastday.Month, lastday.Day, 23, 59, 59);
+        }
+
         public SelectList GetClientTicketStatusesSelectListByClientid(int clientid)
         {
             IEnumerable<ClientTicketStatus> statuses = new List<ClientTicketStatus>();
@@ -75,41 +86,6 @@ namespace iTech.Data
                 .ToList();
 
             return new SelectList(companies, "CompanyId", "Name");
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="clientid"></param>
-        /// <returns></returns>
-        public SelectList GetClientSelectListByClientId(int clientid)
-        {
-            IEnumerable<Client> clients = new List<Client>();
-
-            clients = context.Clients
-                .Where(c => c.ClientId == clientid)
-                .ToList();
-
-            return new SelectList(clients, "ClientId", "Name");
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="companyid"></param>
-        /// <param name="clientid"></param>
-        /// <returns></returns>
-        public SelectList GetClientSelectListByCompanyId(int companyid, int? clientid)
-        {
-            IEnumerable<Client> clients = new List<Client>();
-
-            clients = context.Clients
-                .Where(c => c.CompanyId == companyid)
-                .Where(c => c.Company.Disabled == false)
-                .Where(c => c.Disabled == false)
-                .ToList();
-
-            return new SelectList(clients, "ClientId", "Name", clientid);
         }
 
         /// <summary>
@@ -153,6 +129,7 @@ namespace iTech.Data
         {
             IEnumerable<CompanyRate> rates = new List<CompanyRate>();
             rates = context.CompanyRate
+                .Include(c => c.BillingType)
                 .Where(c => c.CompanyId == companyid)
                 .Where(c => c.Company.Disabled == false)
                 .Where(c => c.Disabled == false)
@@ -161,7 +138,7 @@ namespace iTech.Data
                 .Where(c => c.EndDate.Value == null || c.EndDate.Value > DateTime.Today)
                 .OrderBy(c => c.Name)
                 .ToList();
-            return new SelectList(rates, "CompanyRateId", "Name", companyRateId);
+            return new SelectList(rates, "CompanyRateId", "NameForSelect", companyRateId);
         }
 
         public SelectList GetClientRatesSelectListByClientId(int clientid)

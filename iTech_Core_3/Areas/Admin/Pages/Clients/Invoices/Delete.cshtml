@@ -1,0 +1,105 @@
+﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Invoices/{rClientInvoiceId}/Delete"
+@model iTech.Areas.Admin.Pages.Clients.Invoices.DeleteModel
+
+@{
+    ViewData["Title"] = "Client Invoice (Delete)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+@if (Model.ClientInvoice.Billed)
+{
+    <div class="row">
+        <h2 class="text-danger text-uppercase text-center">You cannot delete a billed invoice</h2>
+    </div>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+    <div class="row">
+        <a asp-page="./Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to Client Invoices</a>
+    </div>
+
+}
+else
+{
+
+    <h3>Are you sure you want to delete this?</h3>
+    <div>
+        <hr />
+        <div class="text-right">
+            <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to Client Invoices</a>
+        </div>
+        <dl class="row">
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ClientInvoice.Disabled)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ClientInvoice.Disabled)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ClientInvoice.Billed)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ClientInvoice.Billed)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ClientInvoice.Date)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ClientInvoice.Date)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ClientInvoice.Name)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ClientInvoice.Name)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ClientInvoice.StartDate)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ClientInvoice.StartDate)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ClientInvoice.EndDate)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ClientInvoice.EndDate)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ClientInvoice.DateCreated)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ClientInvoice.DateCreated)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ClientInvoice.DateModified)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ClientInvoice.DateModified)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ClientInvoice.Client)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ClientInvoice.Client.Name)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ClientInvoice.ClientAddress)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ClientInvoice.ClientAddress.Address1)
+            </dd>
+            <dt class="col-sm-2">
+                @Html.DisplayNameFor(model => model.ClientInvoice.CompanyAddress)
+            </dt>
+            <dd class="col-sm-10">
+                @Html.DisplayFor(model => model.ClientInvoice.CompanyAddress.Address1)
+            </dd>
+        </dl>
+
+        <form method="post">
+            <input type="hidden" asp-for="ClientInvoice.ClientInvoiceId" />
+            <input type="submit" value="Delete" class="btn btn-sm btn-danger" />
+        </form>
+    </div>
+}

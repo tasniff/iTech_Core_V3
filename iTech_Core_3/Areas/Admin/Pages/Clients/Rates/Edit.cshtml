@@ -15,6 +15,11 @@
             </div>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="rate.ClientRateId" />
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="rate.Disabled" /> @Html.DisplayNameFor(model => model.rate.Disabled)
+                </label>
+            </div>
             <div class="form-group">
                 <label asp-for="rate.ClientId" class="control-label"></label>
                 <select asp-for="rate.ClientId" class="form-control" asp-items="ViewBag.ClientId"></select>
@@ -24,11 +29,6 @@
                 <label asp-for="rate.CompanyRateId" class="control-label"></label>
                 <select asp-for="rate.CompanyRateId" class="form-control" asp-items="ViewBag.CompanyRateId"></select>
                 <span asp-validation-for="rate.CompanyRateId" class="text-danger"></span>
-            </div>
-            <div class="form-group form-check">
-                <label class="form-check-label">
-                    <input class="form-check-input" asp-for="rate.Disabled" /> @Html.DisplayNameFor(model => model.rate.Disabled)
-                </label>
             </div>
             <div class="form-group">
                 <label asp-for="rate.Name" class="control-label"></label>

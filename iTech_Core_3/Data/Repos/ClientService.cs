@@ -9,11 +9,11 @@ namespace iTech.Data
 {
     public class ClientService
     {
-        ClientDataAccessLayer layer;
+        ClientRepo layer;
 
         public ClientService(DbContextOptions<ApplicationDbContext> dbOptions)
         {
-            layer = new ClientDataAccessLayer(new ApplicationDbContext(dbOptions));
+            layer = new ClientRepo(new ApplicationDbContext(dbOptions));
         }
 
         /// <summary>

@@ -21,7 +21,7 @@ namespace iTech.Areas.Pages.Clients.Domains
         public IActionResult OnGet()
         {
             ClientDomain = new ClientDomain();
-            ViewData["ClientId"] = new Global(_context).GetClientSelectListByClientId(rClientId);
+            ViewData["ClientId"] = new ClientRepo(_context).GetClientSelectListByClientId(rClientId);
             return Page();
         }
 

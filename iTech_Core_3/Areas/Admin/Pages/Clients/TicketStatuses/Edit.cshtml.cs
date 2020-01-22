@@ -35,8 +35,8 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.TicketStatuses
             {
                 return NotFound();
             }
-            ViewData["ClientId"] = new Global(_context).GetClientSelectListByClientId(rClientId);
-            ViewData["TicketStatusTypeId"] = new SelectList(_context.TicketStatusTypes, "TicketStatusTypeId", "Name");
+            ViewData["ClientId"] = new ClientRepo(_context).GetClientSelectListByClientId(rClientId);
+            ViewData["TicketStatusTypeId"] = new SelectList(_context.TicketStatusTypes.Where(c => c.Disabled == false), "TicketStatusTypeId", "Name");
             return Page();
         }
 

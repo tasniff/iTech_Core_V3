@@ -1,0 +1,83 @@
+﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Invoices/{rClientInvoiceId}/Details"
+@model iTech.Areas.Admin.Pages.Clients.Invoices.DetailsModel
+
+@{
+    ViewData["Title"] = "ClientInvoice (Details)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<div>
+    <hr />
+    <div class="text-right">
+        <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to Client Invoices</a>
+    </div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoice.Disabled)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoice.Disabled)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoice.Billed)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoice.Billed)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoice.Date)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoice.Date)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoice.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoice.Name)
+        </dd>
+        <dt class="col-sm-2">
+            Period
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoice.StartDate) - @Html.DisplayFor(model => model.ClientInvoice.EndDate)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoice.ClientAddress)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoice.ClientAddress.Address1)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoice.CompanyAddress)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoice.CompanyAddress.Address1)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoice.DateCreated)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoice.DateCreated)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoice.DateModified)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoice.DateModified)
+        </dd>
+    </dl>
+</div>
+@if (Model.ClientInvoice.Billed)
+{
+}
+else
+{
+    <div class=""><a asp-page="./Edit" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientInvoiceId="@Model.ClientInvoice.ClientInvoiceId" class="btn btn-lg btn-success">Edit</a></div>
+    <hr />
+    <div class=""><a asp-page="./Generate" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientInvoiceId="@Model.ClientInvoice.ClientInvoiceId" class="btn btn-lg btn-success">Generate</a></div>
+    <hr />
+    <div class="text-right"><a asp-page="./Delete" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientInvoiceId="@Model.ClientInvoice.ClientInvoiceId" class="btn btn-sm btn-danger">Delete</a></div>
+}

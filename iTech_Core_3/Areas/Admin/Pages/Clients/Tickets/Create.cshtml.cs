@@ -18,7 +18,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets
         {
             ClientTicket = new ClientTicket();
             ClientTicket.CreatorUserId = Global.GetUserId();
-            ViewData["ClientId"] = new Global(_context).GetClientSelectListByClientId(rClientId);
+            ViewData["ClientId"] = new ClientRepo(_context).GetClientSelectListByClientId(rClientId);
             ViewData["ClientTicketStatusId"] = new Global(_context).GetClientTicketStatusesSelectListByClientid(rClientId);
 
             return Page();

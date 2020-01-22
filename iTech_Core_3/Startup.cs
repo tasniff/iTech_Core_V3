@@ -61,7 +61,7 @@ namespace iTech
                      policy => policy.RequireRole("Administrator", "CompanyAdmin", "ClientAdmin"));
             });
 
-            services.AddScoped<ClientService>();
+            //services.AddScoped<ClientService>();
 
         }
 
@@ -101,7 +101,7 @@ namespace iTech
                 app.ApplicationServices.GetRequiredService<ITempDataDictionaryFactory>()
             );
 
-            //CreateRoles(sp);
+            CreateRoles(sp);
         }
 
         private void CreateRoles(IServiceProvider serviceProvider)

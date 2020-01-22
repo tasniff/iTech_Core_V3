@@ -75,8 +75,8 @@ namespace iTech.Areas.AppAdmin.Pages.Email
                 foreach (var uid in uids)
                 {
 
-                    ClientTicketEmailDataAccessLayer emaildal = new ClientTicketEmailDataAccessLayer(_context);
-                    ClientDataAccessLayer clientdal = new ClientDataAccessLayer(_context);
+                    ClientTicketEmailRepo emaildal = new ClientTicketEmailRepo(_context);
+                    ClientRepo clientdal = new ClientRepo(_context);
 
 
                     var message = mailclient.Inbox.GetMessage(uid);
@@ -297,7 +297,7 @@ namespace iTech.Areas.AppAdmin.Pages.Email
 
                     if (create_ticket)
                     {
-                        ClientTicketDataAccessLayer ticketdal = new ClientTicketDataAccessLayer(_context);
+                        ClientTicketRepo ticketdal = new ClientTicketRepo(_context);
 
                         ClientTicket ticket = new ClientTicket();
                         ticket.ClientId = gmessage.ClientId;
@@ -383,7 +383,7 @@ namespace iTech.Areas.AppAdmin.Pages.Email
                 foreach (var uid in uids)
                 {
 
-                    ClientTicketEmailDataAccessLayer emaildal = new ClientTicketEmailDataAccessLayer(_context);
+                    ClientTicketEmailRepo emaildal = new ClientTicketEmailRepo(_context);
                     //ClientDataAccessLayer clientdal = new ClientDataAccessLayer(_context);
 
                     //MailboxAddress fromaddress = null;

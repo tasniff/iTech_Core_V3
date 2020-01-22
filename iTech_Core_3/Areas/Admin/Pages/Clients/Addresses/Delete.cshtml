@@ -21,64 +21,28 @@
             @Html.DisplayFor(model => model.ClientAddress.Disabled)
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientAddress.Name)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientAddress.Name)
-        </dd>
-        <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientAddress.IsBilling)
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ClientAddress.IsBilling)
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientAddress.Address1)
+            @Html.DisplayNameFor(model => model.ClientAddress.Name)
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientAddress.Address1)
+            @Html.DisplayFor(model => model.ClientAddress.Name)
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientAddress.Address2)
+            Address
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientAddress.Address2)
+            <div class="pre-line">@Html.DisplayFor(model => model.ClientAddress.FullAddress)</div>
         </dd>
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientAddress.Address3)
+            Contact Info
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientAddress.Address3)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientAddress.City)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientAddress.City)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientAddress.Zip)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientAddress.Zip)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientAddress.Phone)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientAddress.Phone)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientAddress.Fax)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientAddress.Fax)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientAddress.Email)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientAddress.Email)
+            <div class="pre-line">@Html.DisplayFor(model => model.ClientAddress.ContactInfo)</div>
         </dd>
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.ClientAddress.DateCreated)
@@ -91,18 +55,6 @@
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ClientAddress.DateModified)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientAddress.Client)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientAddress.Client.Name)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.ClientAddress.State)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ClientAddress.State.AlphaCode)
         </dd>
     </dl>
 

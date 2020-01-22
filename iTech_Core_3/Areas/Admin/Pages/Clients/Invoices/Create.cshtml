@@ -1,0 +1,69 @@
+﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Invoices/Create"
+@model iTech.Areas.Admin.Pages.Clients.Invoices.CreateModel
+
+@{
+    ViewData["Title"] = "Client Invoice (Create)";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post" class="form-panel">
+            <div class="text-right">
+                <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to Client Invoices</a>
+            </div>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="ClientInvoice.Disabled" /> @Html.DisplayNameFor(model => model.ClientInvoice.Disabled)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="ClientInvoice.Billed" /> @Html.DisplayNameFor(model => model.ClientInvoice.Billed)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientInvoice.ClientId" class="control-label"></label>
+                <select asp-for="ClientInvoice.ClientId" class="form-control" asp-items="ViewBag.ClientId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientInvoice.Date" class="control-label"></label>
+                <input asp-for="ClientInvoice.Date" class="form-control" />
+                <span asp-validation-for="ClientInvoice.Date" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientInvoice.Name" class="control-label"></label>
+                <input asp-for="ClientInvoice.Name" class="form-control" />
+                <span asp-validation-for="ClientInvoice.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientInvoice.StartDate" class="control-label"></label>
+                <input asp-for="ClientInvoice.StartDate" class="form-control" />
+                <span asp-validation-for="ClientInvoice.StartDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientInvoice.EndDate" class="control-label"></label>
+                <input asp-for="ClientInvoice.EndDate" class="form-control" />
+                <span asp-validation-for="ClientInvoice.EndDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientInvoice.ClientAddress" class="control-label"></label>
+                <select asp-for="ClientInvoice.ClientAddressId" class="form-control" asp-items="ViewBag.ClientAddressId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientInvoice.CompanyAddress" class="control-label"></label>
+                <select asp-for="ClientInvoice.CompanyAddressId" class="form-control" asp-items="ViewBag.CompanyAddressId"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-success" />
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

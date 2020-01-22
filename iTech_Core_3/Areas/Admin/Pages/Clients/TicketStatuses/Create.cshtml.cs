@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace iTech_Core_3.Areas.Admin.Pages.Clients.TicketStatuses
@@ -18,8 +19,8 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.TicketStatuses
         public IActionResult OnGet(int rCompanyId, int rClientId)
         {
             ClientTicketStatus = new ClientTicketStatus();
-            ViewData["ClientId"] = new Global(_context).GetClientSelectListByClientId(rClientId);
-            ViewData["TicketStatusTypeId"] = new SelectList(_context.TicketStatusTypes, "TicketStatusTypeId", "Name");
+            ViewData["ClientId"] = new ClientRepo(_context).GetClientSelectListByClientId(rClientId);
+            ViewData["TicketStatusTypeId"] = new SelectList(_context.TicketStatusTypes.Where(c => c.Disabled == false), "TicketStatusTypeId", "Name");
             return Page();
         }
 

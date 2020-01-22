@@ -38,7 +38,7 @@ namespace iTech.Data
         [Display(Name = "Modified")]
         public DateTime DateModified { get; set; }
 
-        public virtual Company Company { get; set; }
+        public Company Company { get; set; }
 
         public List<ClientAddress> ClientAddresses { get; set; }
 
@@ -47,7 +47,10 @@ namespace iTech.Data
         public List<ClientTicketStatus> ClientTicketStatuses { get; set; }
 
         public List<ClientTicket> ClientTickets { get; set; }
+
         public List<ClientDomain> ClientDomains { get; set; }
+
+        public List<ClientInvoice> ClientInvoices { get; set; }
     }
 
 

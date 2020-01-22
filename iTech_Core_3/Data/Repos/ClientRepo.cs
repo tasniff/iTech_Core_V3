@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,11 +7,11 @@ using System.Threading.Tasks;
 
 namespace iTech.Data
 {
-    public class ClientDataAccessLayer
+    public class ClientRepo
     {
         private ApplicationDbContext _context;
 
-        public ClientDataAccessLayer(ApplicationDbContext context)
+        public ClientRepo(ApplicationDbContext context)
         {
             _context = context;
         }
@@ -25,6 +26,35 @@ namespace iTech.Data
             return id;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="companyid"></param>
+        /// <param name="clientid"></param>
+        /// <returns></returns>
+        public SelectList GetClientSelectListByCompanyId(int companyid, int? clientid)
+        {
+            IEnumerable<Client> clients = new List<Client>();
+
+            clients = _context.Clients
+                .Where(c => c.CompanyId == companyid)
+                .Where(c => c.Company.Disabled == false)
+                .Where(c => c.Disabled == false)
+                .ToList();
+
+            return new SelectList(clients, "ClientId", "Name", clientid);
+        }
+
+        public SelectList GetClientSelectListByClientId(int clientid)
+        {
+            IEnumerable<Client> clients = new List<Client>();
+
+            clients = _context.Clients
+                .Where(c => c.ClientId == clientid)
+                .ToList();
+
+            return new SelectList(clients, "ClientId", "Name");
+        }
 
 
         /// <summary>

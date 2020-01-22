@@ -27,6 +27,9 @@ namespace iTech.Data
 
         public DbSet<ClientDomain> ClientDomains { get; set; }
 
+        public DbSet<ClientInvoice> ClientInvoices { get; set; }
+        public DbSet<ClientInvoiceWork> ClientInvoiceWorks { get; set; }
+
 
         public DbSet<State> States { get; set; }
         public DbSet<BillingType> BillingTypes { get; set; }
@@ -47,6 +50,16 @@ namespace iTech.Data
                 entity.HasMany(e => e.ClientTickets).WithOne(e => e.Owner).HasForeignKey(e => e.CreatorUserId).OnDelete(DeleteBehavior.Restrict);
             });
 
+            builder.Entity<Company>(entity =>
+            {
+                entity.HasKey(e => e.CompanyId);
+                entity.Property(e => e.CompanyId).UseIdentityColumn();
+                entity.HasOne(e => e.ApplicationUser).WithMany(e => e.Companies).HasForeignKey(e => e.UserId);
+                entity.HasMany(e => e.CompanyAddresses).WithOne(e => e.Company).OnDelete(DeleteBehavior.Cascade);
+                entity.HasMany(e => e.CompanyRates).WithOne(e => e.Company).OnDelete(DeleteBehavior.Cascade);
+                entity.HasMany(e => e.Clients).WithOne(e => e.Company).OnDelete(DeleteBehavior.Cascade);
+            });
+
             builder.Entity<CompanyRate>(entity =>
             {
                 entity.HasKey(e => e.CompanyRateId);
@@ -55,17 +68,23 @@ namespace iTech.Data
                 entity.HasMany(e => e.ClientRates).WithOne(e => e.CompanyRate).OnDelete(DeleteBehavior.Restrict);
             });
 
+            builder.Entity<CompanyAddress>(entity =>
+            {
+                entity.HasKey(e => e.CompanyAddressId);
+                entity.HasMany(e => e.ClientInvoices).WithOne(e => e.CompanyAddress).OnDelete(DeleteBehavior.Restrict);
+            });
+
             builder.Entity<Client>(entity =>
             {
                 entity.HasKey(e => e.ClientId);
                 entity.Property(e => e.ClientId).UseIdentityColumn();
                 entity.HasOne(e => e.Company).WithMany(e => e.Clients).HasForeignKey(e => e.CompanyId);
                 entity.HasMany(e => e.ClientAddresses).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
-                //entity.HasMany(e => e.ClientRates).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
                 entity.HasMany(e => e.ClientTicketStatuses).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
                 entity.HasMany(e => e.ClientTickets).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
                 entity.HasMany(e => e.ClientRates).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
                 entity.HasMany(e => e.ClientDomains).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
+                entity.HasMany(e => e.ClientInvoices).WithOne(e => e.Client).OnDelete(DeleteBehavior.Cascade);
             });
 
             builder.Entity<ClientTicket>(entity =>
@@ -85,6 +104,8 @@ namespace iTech.Data
                 entity.HasOne(e => e.ClientTicket).WithMany(e => e.ClientTicketWorks).HasForeignKey(e => e.ClientTicketId);
                 entity.HasOne(e => e.ClientRate).WithMany(e => e.ClientTicketWorks).HasForeignKey(e => e.ClientRateId);
                 entity.HasOne(e => e.ApplicationUser).WithMany(e => e.ClientTicketWorks).HasForeignKey(e => e.UserId);
+                entity.HasMany(e => e.ClientInvoiceWorks).WithOne(e => e.ClientTicketWork).OnDelete(DeleteBehavior.Restrict);
+
             });
             
             builder.Entity<ClientTicketEmail>(entity =>
@@ -100,6 +121,7 @@ namespace iTech.Data
                 entity.HasKey(e => e.ClientAddressId);
                 entity.Property(e => e.ClientAddressId).UseIdentityColumn();
                 entity.HasOne(e => e.Client).WithMany(e => e.ClientAddresses).HasForeignKey(e => e.ClientId);
+                entity.HasMany(e => e.ClientInvoices).WithOne(e => e.ClientAddress).OnDelete(DeleteBehavior.Restrict);
             });
 
             builder.Entity<ClientRate>(entity =>
@@ -126,16 +148,23 @@ namespace iTech.Data
                 entity.HasOne(e => e.Client).WithMany(e => e.ClientDomains).HasForeignKey(e => e.ClientId);
             });
 
-
-            builder.Entity<Company>(entity =>
+            builder.Entity<ClientInvoice>(entity =>
             {
-                entity.HasKey(e => e.CompanyId);
-                entity.Property(e => e.CompanyId).UseIdentityColumn();
-                entity.HasOne(e => e.ApplicationUser).WithMany(e => e.Companies).HasForeignKey(e => e.UserId);
-                entity.HasMany(e => e.CompanyAddresses).WithOne(e => e.Company).OnDelete(DeleteBehavior.Cascade);
-                entity.HasMany(e => e.CompanyRates).WithOne(e => e.Company).OnDelete(DeleteBehavior.Cascade);
-                entity.HasMany(e => e.Clients).WithOne(e => e.Company).OnDelete(DeleteBehavior.Cascade);
+                entity.HasKey(e => e.ClientInvoiceId);
+                entity.HasOne(e => e.Client).WithMany(e => e.ClientInvoices).HasForeignKey(e => e.ClientId);
+                entity.HasOne(e => e.CompanyAddress).WithMany(e => e.ClientInvoices).HasForeignKey(e => e.CompanyAddressId);
+                entity.HasOne(e => e.ClientAddress).WithMany(e => e.ClientInvoices).HasForeignKey(e => e.ClientAddressId);
+                entity.HasMany(e => e.ClientInvoiceWorks).WithOne(e => e.ClientInvoice).OnDelete(DeleteBehavior.Restrict);
             });
+
+            builder.Entity<ClientInvoiceWork>(entity =>
+            {
+                entity.HasKey(e => e.ClientInvoiceWorkId);
+                entity.HasOne(e => e.ClientInvoice).WithMany(e => e.ClientInvoiceWorks).HasForeignKey(e => e.ClientInvoiceId);
+                entity.HasOne(e => e.ClientTicketWork).WithMany(e => e.ClientInvoiceWorks).HasForeignKey(e => e.ClientTicketWorkId);
+            });
+
+
 
             builder.Entity<State>(entity =>
             {
