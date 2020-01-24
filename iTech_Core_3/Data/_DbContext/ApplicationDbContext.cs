@@ -30,6 +30,7 @@ namespace iTech.Data
         public DbSet<ClientInvoice> ClientInvoices { get; set; }
         public DbSet<ClientInvoiceWork> ClientInvoiceWorks { get; set; }
 
+        public DbSet<ClientInvoiceTotal> ClientInvoiceTotals { get; set; }
 
         public DbSet<State> States { get; set; }
         public DbSet<BillingType> BillingTypes { get; set; }
@@ -130,6 +131,7 @@ namespace iTech.Data
                 entity.HasOne(e => e.Client).WithMany(e => e.ClientRates).HasForeignKey(e => e.ClientId);
                 entity.HasOne(e => e.CompanyRate).WithMany(e => e.ClientRates).HasForeignKey(e => e.CompanyRateId);
                 entity.HasMany(e => e.ClientTicketWorks).WithOne(e => e.ClientRate).OnDelete(DeleteBehavior.Restrict);
+                entity.HasMany(e => e.ClientInvoiceTotals).WithOne(e => e.ClientRate).OnDelete(DeleteBehavior.Restrict);
 
             });
 
@@ -155,6 +157,7 @@ namespace iTech.Data
                 entity.HasOne(e => e.CompanyAddress).WithMany(e => e.ClientInvoices).HasForeignKey(e => e.CompanyAddressId);
                 entity.HasOne(e => e.ClientAddress).WithMany(e => e.ClientInvoices).HasForeignKey(e => e.ClientAddressId);
                 entity.HasMany(e => e.ClientInvoiceWorks).WithOne(e => e.ClientInvoice).OnDelete(DeleteBehavior.Restrict);
+                entity.HasMany(e => e.ClientInvoiceTotals).WithOne(e => e.ClientInvoice).OnDelete(DeleteBehavior.Restrict);
             });
 
             builder.Entity<ClientInvoiceWork>(entity =>
@@ -165,6 +168,13 @@ namespace iTech.Data
             });
 
 
+            builder.Entity<ClientInvoiceTotal>(entity =>
+            {
+                entity.HasKey(e => new { e.ClientInvoiceId, e.ClientRateId });
+                entity.Property(e => e.Quantity).HasColumnType("decimal(18, 4)");
+                entity.HasOne(e => e.ClientInvoice).WithMany(e => e.ClientInvoiceTotals).HasForeignKey(e => e.ClientInvoiceId);
+                entity.HasOne(e => e.ClientRate).WithMany(e => e.ClientInvoiceTotals).HasForeignKey(e => e.ClientRateId);
+            });
 
             builder.Entity<State>(entity =>
             {

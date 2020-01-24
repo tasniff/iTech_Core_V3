@@ -61,6 +61,8 @@ namespace iTech.Data
 
         public List<ClientRate> ClientRates { get; set; }
 
+
+
         public string NameForSelect
         {
             get

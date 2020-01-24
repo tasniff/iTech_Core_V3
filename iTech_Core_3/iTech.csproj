@@ -18,8 +18,13 @@
     <Compile Remove="Areas\Admin\Pages\Clients\Tickets\Emails\Delete.cshtml.cs" />
     <Compile Remove="Areas\Admin\Pages\Clients\Tickets\Emails\Edit.cshtml.cs" />
     <Compile Remove="Data\ClientTicket.cs" />
+    <Compile Remove="Data\Client\ClientInvoiceRate.cs" />
     <Compile Remove="Data\Migrations\20200120190338_ClientTicketNote2.cs" />
     <Compile Remove="Data\Migrations\20200120190338_ClientTicketNote2.Designer.cs" />
+    <Compile Remove="Data\Migrations\20200123000645_ClientInvoiceRates.cs" />
+    <Compile Remove="Data\Migrations\20200123000645_ClientInvoiceRates.Designer.cs" />
+    <Compile Remove="Data\Migrations\20200123012601_ClientInvoiceRates2.cs" />
+    <Compile Remove="Data\Migrations\20200123012601_ClientInvoiceRates2.Designer.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -61,6 +66,11 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="3.1.1" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.0" />
     <PackageReference Include="MimeKit" Version="2.5.0" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <Folder Include="Areas\Admin\Pages\Clients\Invoices\Totals\" />
   </ItemGroup>
 
 </Project>

@@ -22,9 +22,10 @@ namespace iTech.Data
         [Display(Name = "Invoice")]
         public ClientInvoice ClientInvoice { get; set; }
 
-        [Display(Name = "Work")]
+        [Display(Name = "Details")]
         public ClientTicketWork ClientTicketWork { get; set; }
 
+        [Display(Name = "Date Generated")]
         public DateTime DateAdded { get; set; }
     }
 }

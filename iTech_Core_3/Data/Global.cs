@@ -43,17 +43,6 @@ namespace iTech.Data
             return _httpContextAccessor.HttpContext.User.Identity.IsAuthenticated;
         }
 
-        public static DateTime FirstDayOfMonth(DateTime date)
-        {
-            return new DateTime(date.Year, date.Month, 1, 0, 0, 0);
-        }
-
-        public static DateTime LastDayOfMonth(DateTime date)
-        {
-            DateTime lastday = FirstDayOfMonth(date).AddMonths(1).AddDays(-1);
-            return new DateTime(lastday.Year, lastday.Month, lastday.Day, 23, 59, 59);
-        }
-
         public SelectList GetClientTicketStatusesSelectListByClientid(int clientid)
         {
             IEnumerable<ClientTicketStatus> statuses = new List<ClientTicketStatus>();
@@ -257,7 +246,8 @@ namespace iTech.Helpers.RouteDataHelper
         public static List<string> RouteDataKeys = new List<string> {
             "rCompanyId",
             "rClientId",
-            "rClientTicketId"
+            "rClientTicketId",
+            "rClientInvoiceId"
             };
 
         public MyRouteDataHelper()

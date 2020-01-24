@@ -1,0 +1,52 @@
+﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Invoices/{rClientInvoiceId}/Work/Index"
+@model iTech.Areas.Admin.Pages.Clients.Invoices.Works.IndexModel
+
+@{
+    ViewData["Title"] = "ClientInvoiceWork";
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+@*<p>
+        <a asp-page="Create" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-primary">New ClientInvoiceWork</a>
+    </p>*@
+<table class="table table-sm table-striped table-bordered">
+    <thead>
+        <tr>
+            @*<th></th>*@
+            <th>
+            </th>
+            <th style="width: 70%">
+                @Html.DisplayNameFor(model => model.ClientInvoiceWork[0].ClientTicketWork)
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ClientInvoiceWork)
+        {
+            <tr>
+                @*<td>
+                        <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientInvoiceWorkId="@item.ClientInvoiceWorkId" class="btn btn-sm btn-primary">Details</a>
+                    </td>*@
+                <td class="small">
+                    <div>Id: @Html.DisplayFor(modelItem => item.ClientInvoiceWorkId)</div>
+                    <div>Ticket: @Html.DisplayFor(modelItem => item.ClientTicketWork.ClientTicket.Name)</div>
+                    <div>Ticket Date: @Html.DisplayFor(modelItem => item.ClientTicketWork.ClientTicket.IssueDate)</div>
+                    <div>Client Rate Name: @Html.DisplayFor(modelItem => item.ClientTicketWork.ClientRate.Name)</div>
+                    <div>Company Rate Name: @Html.DisplayFor(modelItem => item.ClientTicketWork.ClientRate.CompanyRate.Name)</div>
+                    <div>
+                        Company Rate: @Html.DisplayFor(modelItem => item.ClientTicketWork.ClientRate.CompanyRate.Amount)
+                        /
+                        @Html.DisplayFor(modelItem => item.ClientTicketWork.ClientRate.CompanyRate.BillingType.Name)
+                    </div>
+                    <div>Date Generated: @Html.DisplayFor(modelItem => item.DateAdded)</div>
+                </td>
+                <td>
+                    <div class="small">@Html.DisplayFor(modelItem => item.ClientTicketWork.DateWorkDone)</div>
+                    <div class="font-weight-bold">@Html.DisplayFor(modelItem => item.ClientTicketWork.Summary)</div>
+                    <div class="pre-line small">@Html.DisplayFor(modelItem => item.ClientTicketWork.Notes)</div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

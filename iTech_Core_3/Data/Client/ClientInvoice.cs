@@ -63,6 +63,10 @@ namespace iTech.Data
 
         public List<ClientInvoiceWork> ClientInvoiceWorks { get; set; }
 
+        public List<ClientInvoiceTotal> ClientInvoiceTotals { get; set; }
+
+
+
 
 
     }

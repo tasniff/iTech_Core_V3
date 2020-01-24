@@ -12,40 +12,38 @@ namespace iTech.Areas.Admin.Pages.Clients.Invoices
     public class GenerateModel : PageModel
     {
         private readonly iTech.Data.ApplicationDbContext _context;
+        ClientInvoiceWorksRepo ciwrepo;
 
         public GenerateModel(iTech.Data.ApplicationDbContext context)
         {
             _context = context;
+            ciwrepo = new ClientInvoiceWorksRepo(_context);
         }
 
         public async Task<IActionResult> OnGetAsync()
         {
-            ClearInvoiceWork();
+            bool completed = false;
+
+            completed = await ciwrepo.ClearInvoiceWork(rClientInvoiceId);
+
+            if (!completed)
+            {
+                Global.Display_Message(DisplayMessageResult.Error, "Could not clear invoice work");
+                return RedirectToPage("./Details", new { rCompanyId = rCompanyId, rClientId = rClientId, rClientInvoiceId = rClientInvoiceId });
+            }
 
             ClientInvoice invoice = await _context.ClientInvoices.FindAsync(rClientInvoiceId);
 
-            DateTime startDate = Global.FirstDayOfMonth(invoice.StartDate);
-            DateTime endDate = Global.LastDayOfMonth(invoice.EndDate);
+            completed = await ciwrepo.AddClientInvoiceWorks(invoice);
 
-            List<int> workIds = await _context.ClientTicketWorks
-                .Include(w => w.ClientTicket)
-                .Where(w => w.DateWorkDone >= startDate)
-                .Where(w => w.DateWorkDone < endDate)
-                .Where(w => w.ClientTicket.ClientId == invoice.ClientId)
-                .Select(w => w.ClientTicketWorkId)
-                .ToListAsync();
-
-
-            List<ClientInvoiceWork> entries = new List<ClientInvoiceWork>();
-
-            foreach (var workId in workIds)
+            if (!completed)
             {
-                var entry = new ClientInvoiceWork { ClientInvoiceId = rClientInvoiceId, ClientTicketWorkId = workId };
-                entries.Add(entry);
+                Global.Display_Message(DisplayMessageResult.Error, "Could not add client invoice works");
+                return RedirectToPage("./Details", new { rCompanyId = rCompanyId, rClientId = rClientId, rClientInvoiceId = rClientInvoiceId });
             }
 
-            await _context.ClientInvoiceWorks.AddRangeAsync(entries);
-            await _context.SaveChangesAsync();
+            List<int> rateids = await ciwrepo.GetClientInvoiceWorkRates(rClientInvoiceId);
+
 
             Global.Display_Message(DisplayMessageResult.Success, DisplayMessages.InvoiceGenerated);
 
@@ -62,13 +60,7 @@ namespace iTech.Areas.Admin.Pages.Clients.Invoices
         [BindProperty(SupportsGet = true)]
         public int rClientInvoiceId { get; set; }
 
-        private void ClearInvoiceWork()
-        {
-            _context.ClientInvoiceWorks.RemoveRange(
-                _context.ClientInvoiceWorks.Where(c => c.ClientInvoiceId == rClientInvoiceId).ToList()
-                );
-            _context.SaveChangesAsync();
-        }
+
 
     }
 

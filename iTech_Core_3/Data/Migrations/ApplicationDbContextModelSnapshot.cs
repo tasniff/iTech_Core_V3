@@ -462,6 +462,46 @@ namespace iTech.Data.Migrations
                     b.ToTable("ClientInvoices");
                 });
 
+            modelBuilder.Entity("iTech.Data.ClientInvoiceTotal", b =>
+                {
+                    b.Property<int>("ClientInvoiceId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ClientRateId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ClientRateName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(250)")
+                        .HasMaxLength(250);
+
+                    b.Property<decimal>("CompanyRate")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("CompanyRateId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CompanyRateName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(250)")
+                        .HasMaxLength(250);
+
+                    b.Property<DateTime>("DateGenerated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(18, 4)");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("ClientInvoiceId", "ClientRateId");
+
+                    b.HasIndex("ClientRateId");
+
+                    b.ToTable("ClientInvoiceTotals");
+                });
+
             modelBuilder.Entity("iTech.Data.ClientInvoiceWork", b =>
                 {
                     b.Property<int>("ClientInvoiceWorkId")
@@ -1123,6 +1163,21 @@ namespace iTech.Data.Migrations
                     b.HasOne("iTech.Data.CompanyAddress", "CompanyAddress")
                         .WithMany("ClientInvoices")
                         .HasForeignKey("CompanyAddressId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("iTech.Data.ClientInvoiceTotal", b =>
+                {
+                    b.HasOne("iTech.Data.ClientInvoice", "ClientInvoice")
+                        .WithMany("ClientInvoiceTotals")
+                        .HasForeignKey("ClientInvoiceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("iTech.Data.ClientRate", "ClientRate")
+                        .WithMany("ClientInvoiceTotals")
+                        .HasForeignKey("ClientRateId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });

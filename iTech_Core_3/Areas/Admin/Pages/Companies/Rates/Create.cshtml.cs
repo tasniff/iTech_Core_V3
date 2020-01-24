@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System;
 using System.Threading.Tasks;
 
 namespace iTech_Core_3.Areas.Admin.Pages.Companies.Rates
@@ -34,6 +35,12 @@ namespace iTech_Core_3.Areas.Admin.Pages.Companies.Rates
             {
                 return Page();
             }
+
+            //if (CompanyRate.EndDate != null)
+            //{
+            //    DateTime enddate = Convert.ToDateTime(CompanyRate.EndDate).AddDays(1).AddMilliseconds(-1);
+            //    CompanyRate.EndDate = enddate;
+            //}
 
             _context.CompanyRate.Add(CompanyRate);
             await _context.SaveChangesAsync();

@@ -83,6 +83,12 @@ button.accept-policy {
     line-height: inherit;
 }
 
+.nav .nav-link {
+    background: white !important;
+    border: 1px solid navy;
+    padding: 3px 6px;
+    font-size: 12px;
+}
 
 .open-nav-button {
     font-size: 12px;
@@ -119,6 +125,10 @@ button.accept-policy {
     background-color: lightskyblue;
 }
 
+.bg-nav-top {
+    background-color: lightskyblue;
+}
+
 .navbar-collapse {
 }
 
@@ -136,6 +146,10 @@ button.accept-policy {
     border-top: 0px solid black;
     padding: 10px 5px;
     /*padding-right: 10px;*/
+}
+
+.bg-sidebar {
+    background-color: aliceblue !important;
 }
 
 #content {
@@ -227,9 +241,11 @@ li:empty {
 }
 
 .breadcrumb {
-    background: none !important;
-    padding: 0;
+    background: aliceblue !important;
+    padding: 8px 10px;
     margin: 0;
+    margin-right: 10px;
+    border: 1px solid lightskyblue;
 }
 
 .main {
@@ -245,16 +261,17 @@ table {
 
     table.table-striped > tbody > tr:nth-child(odd) > td,
     table.table-striped > tbody > tr:nth-child(odd) > th {
-        background-color: aliceblue;
+        background-color: white;
     }
 
     table.table-striped > tbody > tr:nth-child(even) > td,
     table.table-striped > tbody > tr:nth-child(even) > th {
-        background-color: white;
+        background-color: aliceblue;
     }
 
     table tr.disabled-row td {
-        background-color: lightgray !important;
+        /*background-color: #ddd !important;*/
+        color: darkgrey;
     }
 
 
@@ -269,7 +286,15 @@ table {
         background-color: #efefef !important;
     }
 
+    table td {
+        /*white-space: nowrap;*/
+    }
 
+.table-bordered td,
+    .table-bordered th
+{
+    border: 0px solid lightskyblue;
+}
 
 .text-large {
     font-size: 2.5em;
@@ -282,4 +307,9 @@ a:hover {
 .btn {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-weight: bold;
+}
+
+
+textarea {
+    min-height: 150px;
 }
