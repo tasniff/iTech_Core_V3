@@ -18,9 +18,33 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
             _context = context;
         }
 
-        public IActionResult OnGet(int rCompanyId, int rClientId, int rClientTicketId)
+        [BindProperty(SupportsGet = true)]
+        public int rCompanyId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientTicketId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int? rClientTicketEmailId { get; set; }
+
+        public IActionResult OnGet()
         {
             ClientTicketWork = new ClientTicketWork();
+
+            if (rClientTicketEmailId > 0)
+            {
+                ClientTicketEmail email = _context.ClientTicketEmails.Find(rClientTicketEmailId);
+                if (email != null)
+                {
+                    ClientTicketWork.Notes = email.TextBody;
+                    ClientTicketWork.DateWorkDone = email.Date;
+                }
+            }
+
+
             ClientTicketWork.ClientTicketId = rClientTicketId;
             ViewData["ClientRateId"] = new Global(_context).GetClientRatesSelectListByClientId(rClientId);
             return Page();
@@ -31,7 +55,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
 
         // To protect from overposting attacks, please enable the specific properties you want to bind to, for
         // more details see https://aka.ms/RazorPagesCRUD.
-        public async Task<IActionResult> OnPostAsync(int rCompanyId, int rClientId, int rClientTicketId)
+        public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
             {
