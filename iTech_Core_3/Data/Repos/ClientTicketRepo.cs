@@ -14,6 +14,13 @@ namespace iTech.Data
             _context = context;
         }
 
+        //public async Task<int> AddTicket(ClientTicket ticket)
+        //{
+        //    _context.ClientTickets.Add(ticket);
+        //    await _context.SaveChangesAsync();
+        //    return ticket.ClientTicketId;
+        //}
+
         public int AddTicket(ClientTicket ticket)
         {
             _context.ClientTickets.Add(ticket);

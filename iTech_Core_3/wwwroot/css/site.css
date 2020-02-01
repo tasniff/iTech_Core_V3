@@ -316,3 +316,11 @@ a:hover {
 textarea {
     min-height: 150px;
 }
+
+
+.panel-info {
+    border: 1px solid black;
+    padding: 10px;
+    background-color: lightyellow;
+    border-radius: 5px;
+}

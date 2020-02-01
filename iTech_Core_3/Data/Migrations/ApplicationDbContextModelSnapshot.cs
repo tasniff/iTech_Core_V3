@@ -598,8 +598,8 @@ namespace iTech.Data.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(78)")
-                        .HasMaxLength(78);
+                        .HasColumnType("nvarchar(1000)")
+                        .HasMaxLength(1000);
 
                     b.Property<string>("Note")
                         .HasColumnType("nvarchar(max)");

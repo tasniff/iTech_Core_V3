@@ -28,7 +28,7 @@ namespace iTech.Data
         public DateTime IssueDate { get; set; }
 
         [Required]
-        [StringLength(78)]
+        [StringLength(1000)]
         [Display(Name = "Ticket")]
         public string Name { get; set; }
 

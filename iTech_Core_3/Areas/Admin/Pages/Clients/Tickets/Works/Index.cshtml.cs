@@ -27,6 +27,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
                 .Include(c => c.ClientTicket)
                 .Include(c => c.ClientRate)
                 .Include(c => c.ClientRate.CompanyRate)
+                .Where(c => c.ClientTicketId == rClientTicketId)
                 .ToListAsync();
         }
     }

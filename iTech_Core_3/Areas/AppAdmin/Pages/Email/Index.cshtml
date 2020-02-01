@@ -2,70 +2,263 @@
 @model iTech.Areas.AppAdmin.Pages.Email.IndexModel
 @{
 }
+<div id="Top"></div>
 
-<h2>Inbox Messages</h2>
+<div class="container-fluid panel-info">
+    <div class="row">
+        <div class="col-md-7">
+            @if (Model.Preview)
+            {
+            <h3 class="text-danger">Preview Mode Only</h3>
+            }
+            else
+            {
+            <h3 class="text-success">Processed</h3>
+            }
+            <div class="small">
+                <div>Inbox Messages: @Model.CountInbox</div>
+                <div>Sent Messages: @Model.CountSent</div>
+                <div>New Tickets: @Model.NewTickets.Count</div>
+                <div>New Messages: @Model.NewMessages.Count</div>
+                <div>Skipped - Error: @Model.SkippedError.Count</div>
+                <div>Skipped - Existed: @Model.SkippedAlreadyExisted.Count</div>
+                <div>Skipped - Not Client: @Model.SkippedNotClient.Count</div>
+            </div>
+
+            @*<div><a href="#NewTickets" onclick="return false">New Tickets:</a> @Model.NewTickets.Count</div>
+                <div><a href="#NewMessages" onclick="return false">New Messages:</a> @Model.NewMessages.Count</div>
+                <div><a href="#SkippedError" onclick="return false">Skipped - Error:</a> @Model.SkippedError.Count</div>
+                <div><a href="#SkippedExisted" onclick="return false">Skipped - Existed:</a> @Model.SkippedAlreadyExisted.Count</div>
+                <div><a href="#SkippedNotClient" onclick="return false">Skipped - Not Client:</a> @Model.SkippedNotClient.Count</div>*@
+        </div>
+        <div class="col-md-5">
+            <form class="form-inline" method="post">
+                <label class="my-1 mr-2" for="inlineFormCustomSelectPref">Days</label>
+                <input class="my-1 mr-sm-2" id="inlineFormCustomSelectPref" asp-for="Days" />
+                <div class="custom-control custom-checkbox my-1 mr-sm-2">
+                    <input type="checkbox" class="custom-control-input" id="customControlInline" asp-for="Preview">
+                    <label class="custom-control-label" for="customControlInline">Preview</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary my-1">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+<h2 id="NewTickets">New Tickets</h2>
+@*<a href="#Top">Top</a>*@
 
 
 <table class="table table-striped table-bordered table-striped">
     <tr>
         <th></th>
     </tr>
-    @foreach (var message in Model.InBoxMessages)
+    @foreach (var message in Model.NewTickets)
     {
-        <tr>
-            <td valign="top">
-                <div class="font-weight-bold text-danger">@message.AddResult</div>
-                <div class="font-weight-bold text-success">@message.Subject</div>
-                <div class="small">
-                    <div>Date: @message.Date</div>
-                    <hr />
-                    <div>MessageId: @message.MessageId</div>
-                    <div>References: @message.References</div>
-                    <div>Domain: @message.Domain</div>
-                    <div>ClientId: @message.ClientId</div>
-                    <div>ClientTicketId: @message.ClientTicketId</div>
-                    <div>From: @message.From</div>
-                    <div>To: @message.To</div>
-                    <div>Cc: @message.Cc</div>
-                </div>
+        if (message.TextBody != null)
+        {
+            if (Model.Preview)
+            {
+                int length = message.TextBody.Length;
+                message.TextBody = message.TextBody.Substring(0, (length > 300 ? 300 : length));
+            }
+        }
+    <tr>
+        <td valign="top">
+            <div class="font-weight-bold text-danger">@message.AddResult</div>
+            <div class="font-weight-bold text-success">@message.Subject</div>
+            <div class="small">
+                <div>Date: @message.Date</div>
                 <hr />
-                <div class="pre-line">@message.TextBody</div>
-            </td>
-        </tr>
+                <div>MessageId: @message.MessageId</div>
+                <div>References: @message.References</div>
+                <div>Domain: @message.Domain</div>
+                <div>ClientId: @message.ClientId</div>
+                <div>ClientTicketId: @message.ClientTicketId</div>
+                <div>From: @message.From</div>
+                <div>To: @message.To</div>
+                <div>Cc: @message.Cc</div>
+            </div>
+            <hr />
+            <div class="pre-line">@message.TextBody</div>
+        </td>
+    </tr>
 
     }
 </table>
 
-<h2>Sent Messages</h2>
-
+<h2 id="NewMessages">New Messages</h2>
+@*<a href="#Top">Top</a>*@
 
 <table class="table table-striped table-bordered table-striped">
     <tr>
         <th></th>
     </tr>
-    @foreach (var message in Model.SentMessages)
+    @foreach (var message in Model.NewMessages)
     {
-        <tr>
-            <td valign="top">
-                <div class="font-weight-bold text-danger">@message.AddResult</div>
-                <div class="font-weight-bold text-success">@message.Subject</div>
-                <div class="small">
-                    <div>Date: @message.Date</div>
-                    <hr />
-                    <div>MessageId: @message.MessageId</div>
-                    <div>References: @message.References</div>
-                    <div>Domain: @message.Domain</div>
-                    <div>ClientId: @message.ClientId</div>
-                    <div>ClientTicketId: @message.ClientTicketId</div>
-                    <div>From: @message.From</div>
-                    <div>To: @message.To</div>
-                    <div>Cc: @message.Cc</div>
-                </div>
+        if (message.TextBody != null)
+        {
+            if (Model.Preview)
+            {
+                int length = message.TextBody.Length;
+                message.TextBody = message.TextBody.Substring(0, (length > 300 ? 300 : length));
+            }
+        }
+
+    <tr>
+        <td valign="top">
+            <div class="font-weight-bold text-danger">@message.AddResult</div>
+            <div class="font-weight-bold text-success">@message.Subject</div>
+            <div class="small">
+                <div>Date: @message.Date</div>
                 <hr />
-                <div class="pre-line">@message.TextBody</div>
-            </td>
-        </tr>
+                <div>MessageId: @message.MessageId</div>
+                <div>References: @message.References</div>
+                <div>Domain: @message.Domain</div>
+                <div>ClientId: @message.ClientId</div>
+                <div>ClientTicketId: @message.ClientTicketId</div>
+                <div>From: @message.From</div>
+                <div>To: @message.To</div>
+                <div>Cc: @message.Cc</div>
+            </div>
+            <hr />
+            <div class="pre-line">@message.TextBody</div>
+        </td>
+    </tr>
 
     }
 </table>
+
+<h2 is="SkippedError">Skipped Error</h2>
+@*<a href="#Top">Top</a>*@
+
+<table class="table table-striped table-bordered table-striped">
+    <tr>
+        <th></th>
+    </tr>
+    @foreach (var message in Model.SkippedError)
+    {
+        if (message.TextBody != null)
+        {
+            if (Model.Preview)
+            {
+                int length = message.TextBody.Length;
+                message.TextBody = message.TextBody.Substring(0, (length > 300 ? 300 : length));
+            }
+        }
+
+    <tr>
+        <td valign="top">
+            <div class="font-weight-bold text-danger">@message.AddResult</div>
+            <div class="font-weight-bold text-success">@message.Subject</div>
+            <div class="small">
+                <div>Date: @message.Date</div>
+                <hr />
+                <div>MessageId: @message.MessageId</div>
+                <div>References: @message.References</div>
+                <div>Domain: @message.Domain</div>
+                <div>ClientId: @message.ClientId</div>
+                <div>ClientTicketId: @message.ClientTicketId</div>
+                <div>From: @message.From</div>
+                <div>To: @message.To</div>
+                <div>Cc: @message.Cc</div>
+            </div>
+            <hr />
+            <div class="pre-line">@message.TextBody</div>
+        </td>
+    </tr>
+
+    }
+</table>
+
+
+<h2 id="SkippedExisted">Skipped - Already Existed</h2>
+@*<a href="#Top">Top</a>*@
+
+<table class="table table-striped table-bordered table-striped">
+    <tr>
+        <th></th>
+    </tr>
+    @foreach (var message in Model.SkippedAlreadyExisted)
+    {
+        if (message.TextBody != null)
+        {
+            if (Model.Preview)
+            {
+                int length = message.TextBody.Length;
+                message.TextBody = message.TextBody.Substring(0, (length > 300 ? 300 : length));
+            }
+        }
+
+    <tr>
+        <td valign="top">
+            <div class="font-weight-bold text-danger">@message.AddResult</div>
+            <div class="font-weight-bold text-success">@message.Subject</div>
+            <div class="small">
+                <div>Date: @message.Date</div>
+                <hr />
+                <div>MessageId: @message.MessageId</div>
+                <div>References: @message.References</div>
+                <div>Domain: @message.Domain</div>
+                <div>ClientId: @message.ClientId</div>
+                <div>ClientTicketId: @message.ClientTicketId</div>
+                <div>From: @message.From</div>
+                <div>To: @message.To</div>
+                <div>Cc: @message.Cc</div>
+            </div>
+            <hr />
+            <div class="pre-line">@message.TextBody</div>
+        </td>
+    </tr>
+
+    }
+</table>
+
+
+<h2 id="SkippedNotClient">Skipped - Not A Client</h2>
+@*<a href="/AppAdmin/EMail/Index#Top">Top</a>*@
+
+<table class="table table-striped table-bordered table-striped">
+    <tr>
+        <th></th>
+    </tr>
+    @foreach (var message in Model.SkippedNotClient)
+    {
+        if (message.TextBody != null)
+        {
+            if (Model.Preview)
+            {
+                int length = message.TextBody.Length;
+                message.TextBody = message.TextBody.Substring(0, (length > 300 ? 300 : length));
+            }
+        }
+
+    <tr>
+        <td valign="top">
+            <div class="font-weight-bold text-danger">@message.AddResult</div>
+            <div class="font-weight-bold text-success">@message.Subject</div>
+            <div class="small">
+                <div>Date: @message.Date</div>
+                <hr />
+                <div>MessageId: @message.MessageId</div>
+                <div>References: @message.References</div>
+                <div>Domain: @message.Domain</div>
+                <div>ClientId: @message.ClientId</div>
+                <div>ClientTicketId: @message.ClientTicketId</div>
+                <div>From: @message.From</div>
+                <div>To: @message.To</div>
+                <div>Cc: @message.Cc</div>
+            </div>
+            <hr />
+            <div class="pre-line">@message.TextBody</div>
+        </td>
+    </tr>
+
+    }
+</table>
+
 
