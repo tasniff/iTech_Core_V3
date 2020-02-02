@@ -10,7 +10,10 @@
 <p class="container-fluid">
     <div class="row">
         <div class="col-3">
-            <a asp-page="Create" asp-all-route-data="@MyRouteDataHelper.RouteData" title="New Ticket" class="btn btn-sm btn-success"><i class="fa fa-ticket-alt"></i> New Ticket</a>
+            @if (Model.rClientId != 0)
+            {
+                <a asp-page="Create" asp-all-route-data="@MyRouteDataHelper.RouteData" title="New Ticket" class="btn btn-sm btn-success"><i class="fa fa-ticket-alt"></i> New Ticket</a>
+            }
         </div>
         <div class="col-9 text-right">
             <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="">All</a> |
@@ -75,5 +78,9 @@
     </tbody>
 </table>
 
-<partial name="Pager" model="new iTech.Pages.Shared.PagerModel(Model.Pager) { PagePath = HttpContext.Request.Path }" />
+@await Component.InvokeAsync("Pager", new iTech.ViewComponents.PagerViewModel() { Pager = Model.Pager, PagePath = HttpContext.Request.Path, PageQueryString = HttpContext.Request.QueryString.ToString() })
+
+@*<partial name="Pager" model="new iTech.Pages.Shared.PagerModel(Model.Pager) { PagePath = (HttpContext.Request.Path + HttpContext.Request.QueryString) }" />*@
+
+@*@(await Html.RenderComponentAsync<iTech.Components.Pager>(RenderMode.Static, new { myPager = Model.Pager }))*@
 

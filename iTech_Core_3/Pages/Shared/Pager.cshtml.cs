@@ -13,15 +13,11 @@ namespace iTech.Pages.Shared
     {
         public PagerModel(Pager _pager)
         {
+            //PagePath = HttpContext.Request.Path + HttpContext.Request.QueryString;
+
             Pager = _pager;
-            TotalItems = Pager.TotalItems;
-            CurrentPage = Pager.CurrentPage;
-            //RouteData.Clear();
-            //GetDefaults();
-            //Pager = new Pager(TotalItems, CurrentPage, PageSize, MaxPages);
-            //Pager = (Pager)ViewData["Pager"];
-            //Pager = new Pager(100, 1, 10, 10);
-            //TotalItems = 100;
+
+
         }
 
         [BindProperty]
@@ -50,16 +46,30 @@ namespace iTech.Pages.Shared
         {
             GetDefaults();
 
-            Pager = new Pager(Pager.TotalItems, Pager.CurrentPage, PageSize, MaxPages);
+            Pager = new Pager(Pager.TotalItems, Pager.CurrentPage, PageSize, 15);
 
 
         }
 
         public void GetDefaults()
         {
+            TotalItems = Pager.TotalItems;
+            CurrentPage = Pager.CurrentPage;
+
+
+
             int totalPages = TotalItems / PageSize;
-            if (MaxPages > totalPages) MaxPages = totalPages;
+            //if (MaxPages > totalPages) MaxPages = totalPages;
             if (String.IsNullOrEmpty(PageQueryString)) PageQueryString = "?";
+
+            if (PagePath.Contains("?"))
+            {
+                PagePath = PagePath + "&rPage=";
+            }
+            else
+            {
+                PagePath = PagePath + "?rPage=";
+            }
             //Pager = (Pager)ViewData["Pager"];
             //PagePath = HttpContext.Request.Path;
 

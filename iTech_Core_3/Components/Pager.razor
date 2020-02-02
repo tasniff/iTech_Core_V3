@@ -1,0 +1,93 @@
+﻿@inject NavigationManager navManager
+
+<h3>Component</h3>
+
+@code {
+
+    [Parameter]
+    public JW.Pager myPager { get; set; }
+
+
+    public string PagePath { get; set; }
+
+
+    [Parameter]
+    public int TotalItems { get; set; } = 100;
+
+    [Parameter]
+    public int CurrentPage { get; set; } = 1;
+
+    [Parameter]
+    public int PageSize { get; set; } = 15;
+
+    [Parameter]
+    public int MaxPages { get; set; } = 10;
+
+    //private bool HasQueryString = false;
+
+    protected override void OnInitialized()
+    {
+
+        PagePath = navManager.Uri;
+
+        int totalPages = TotalItems / PageSize;
+        if (MaxPages > totalPages) MaxPages = totalPages;
+
+        if (PagePath.Contains("?"))
+        {
+            PagePath = PagePath + "&rPage=";
+        }
+        else
+        {
+            PagePath = PagePath + "?rPage=";
+        }
+
+
+        myPager = new JW.Pager(TotalItems, CurrentPage, PageSize, MaxPages);
+
+    }
+
+    private void SetDefaults()
+    {
+    }
+
+}
+
+
+
+
+
+@*@if (myPager.Pages.Any())
+{
+    var path = string.Empty;
+    <nav class="table-responsive">
+        <ul class="pagination justify-content-center d-flex flex-wrap">
+            @if (myPager.CurrentPage > 1)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@(PagePath)">First</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="@PagePath @(myPager.CurrentPage - 1))">Previous</a>
+                </li>
+            }
+
+            @foreach (var p in myPager.Pages)
+            {
+                <li class="page-item @(p == myPager.CurrentPage ? "active" : "")">
+                    <a class="page-link" href="@PagePath @(p)">@p</a>
+                </li>
+            }
+
+            @if (myPager.CurrentPage < myPager.TotalPages)
+            {
+                <li class="page-item">
+                    <a class="page-link" href="@PagePath @(myPager.CurrentPage + 1)">Next</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="@PagePath @(myPager.TotalPages)">Last</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}*@

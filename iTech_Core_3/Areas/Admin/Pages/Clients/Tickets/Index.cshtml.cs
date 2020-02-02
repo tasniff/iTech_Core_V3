@@ -20,6 +20,12 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets
 
         public IList<ClientTicket> ClientTicket { get; set; }
 
+        [BindProperty(SupportsGet = true)]
+        public int rCompanyId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+
+        public int rClientId { get; set; }
         public Pager Pager { get; set; }
 
         [BindProperty(SupportsGet = true)]
@@ -28,12 +34,6 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets
         [BindProperty(SupportsGet = true)]
         public int rPage { get; set; } = 1;
 
-
-        //public iTech.Pages.Shared._Pages_Shared_Pager PagerModel = new iTech.Pages.Shared._Pages_Shared_Pager();
-
-        //public iTech.Pages.Shared.PagerModel PagerModel = new iTech.Pages.Shared.PagerModel();
-
-        //public Page<ClientTicket> ClientTicket { get; set; }
 
         public async Task OnGetAsync(int rCompanyId, int rClientId)
         {
@@ -60,6 +60,8 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets
                     .ThenByDescending(c => c.IssueDate)
                     .ToListAsync();
             }
+
+            
 
             if (rStatus > 0)
             {

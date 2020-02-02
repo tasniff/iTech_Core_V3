@@ -1,0 +1,52 @@
+﻿@model iTech.ViewComponents.PagerViewModel
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-3">
+            <div>Total: @Model.TotalItems</div>
+        </div>
+        <div class="col-9">
+            <div class="float-right">
+                @if (Model.Pager.Pages.Any())
+                {
+                    <nav class="table-responsive">
+                        <ul class="pagination justify-content-center d-flex flex-wrap">
+                            @if (Model.Pager.CurrentPage > 1)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" href="@(Model.PagePath)">First</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="@(Model.PagePath)@(Model.Pager.CurrentPage - 1)">Previous</a>
+                                </li>
+                            }
+
+                            @foreach (var p in Model.Pager.Pages)
+                            {
+                                <li class="page-item @(p == Model.Pager.CurrentPage ? "active" : "")">
+                                    <a class="page-link" href="@(Model.PagePath)@(p)">@p</a>
+                                </li>
+                            }
+
+                            @if (Model.Pager.CurrentPage < Model.Pager.TotalPages)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" href="@(Model.PagePath)@(Model.Pager.CurrentPage + 1)">Next</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link" href="@(Model.PagePath)@(Model.Pager.TotalPages)">Last</a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@*<div>Path: @Model.PagePath.ToString()</div>
+<div>QS: @Model.PageQueryString.ToString()</div>
+<div>Path: @Model.PageQueryString.ToString()</div>*@
+

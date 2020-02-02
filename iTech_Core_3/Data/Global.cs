@@ -253,9 +253,7 @@ namespace iTech.Helpers.RouteDataHelper
             "rCompanyId",
             "rClientId",
             "rClientTicketId",
-            "rClientInvoiceId",
-            "rStatus",
-            "rPage"
+            "rClientInvoiceId"
             };
 
         public MyRouteDataHelper()
@@ -295,8 +293,7 @@ namespace iTech.PageFilters.Filters
         {
             PageModel page = (PageModel)context.HandlerInstance;
 
-                MyRouteDataHelper.RouteData.Clear();
-
+            MyRouteDataHelper.RouteData.Clear();
 
             foreach (string key in MyRouteDataHelper.RouteDataKeys)
             {
@@ -306,13 +303,13 @@ namespace iTech.PageFilters.Filters
                     if (!String.IsNullOrEmpty(value))
                     {
                         MyRouteDataHelper.RouteData.TryAdd(key, value);
-                        page.ViewData[key] = outValue;
+                        page.ViewData[key] = value;
                     }
                 }
             }
 
-            page.ViewData["RouteDataSet"] = true;
-            page.ViewData["PagePath"] = page.HttpContext.Request.Path.ToString();
+            //page.ViewData["RouteDataSet"] = true;
+            //page.ViewData["PagePath"] = page.HttpContext.Request.Path.ToString();
 
             await next.Invoke();
         }

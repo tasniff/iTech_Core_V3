@@ -73,6 +73,7 @@
 
   <ItemGroup>
     <Folder Include="Areas\Admin\Pages\Clients\Invoices\Totals\" />
+    <Folder Include="Services\" />
   </ItemGroup>
 
 </Project>
