@@ -324,3 +324,28 @@ textarea {
     background-color: lightyellow;
     border-radius: 5px;
 }
+
+.badge {
+    padding: 2px 5px;
+}
+
+.badge-new {
+    background-color: lightgreen !important;
+}
+
+.badge-open {
+    background-color: yellow;
+}
+
+.badge-closed {
+    background-color: lightgray;
+}
+
+.badge-ticket-status {
+    padding: 4px 8px !important;
+    border: 1px black solid;
+}
+
+.nav-link-profile {
+    color: white !important;
+}

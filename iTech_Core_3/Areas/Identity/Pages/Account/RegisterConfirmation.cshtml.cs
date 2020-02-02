@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace iTech.Areas.Identity.Pages.Account
 {
-    [AllowAnonymous]
+    //[AllowAnonymous]
     public class RegisterConfirmationModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;

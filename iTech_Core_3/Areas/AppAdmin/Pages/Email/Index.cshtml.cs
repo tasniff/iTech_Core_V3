@@ -17,7 +17,7 @@ namespace iTech.Areas.AppAdmin.Pages.Email
         private GmailHelper gmailHelper;
 
         [BindProperty(SupportsGet = true)]
-        public int Days { get; set; } = 1;
+        public int Days { get; set; } = 3;
 
         [BindProperty(SupportsGet = true)]
         public bool Preview { get; set; } = true;
@@ -47,7 +47,7 @@ namespace iTech.Areas.AppAdmin.Pages.Email
         public IActionResult OnGet()
         {
 
-            DoIt();
+            //DoIt();
 
             return Page();
         }

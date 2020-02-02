@@ -43,6 +43,12 @@ namespace iTech.Data
             return _httpContextAccessor.HttpContext.User.Identity.IsAuthenticated;
         }
 
+        public static bool RoleIsAdministrator()
+        {
+            return _httpContextAccessor.HttpContext.User.IsInRole("Administrator");
+        }
+
+
         public SelectList GetClientTicketStatusesSelectListByClientid(int clientid)
         {
             IEnumerable<ClientTicketStatus> statuses = new List<ClientTicketStatus>();
@@ -247,15 +253,26 @@ namespace iTech.Helpers.RouteDataHelper
             "rCompanyId",
             "rClientId",
             "rClientTicketId",
-            "rClientInvoiceId"
+            "rClientInvoiceId",
+            "rStatus",
+            "rPage"
             };
 
         public MyRouteDataHelper()
         {
             RouteData.Clear();
         }
+
+        public static void Add(string key, string value)
+        {
+            RouteData.Add(key, value);
+        }
+
     }
 }
+
+
+
 
 namespace iTech.PageFilters.Filters
 {
@@ -278,7 +295,8 @@ namespace iTech.PageFilters.Filters
         {
             PageModel page = (PageModel)context.HandlerInstance;
 
-            MyRouteDataHelper.RouteData.Clear();
+                MyRouteDataHelper.RouteData.Clear();
+
 
             foreach (string key in MyRouteDataHelper.RouteDataKeys)
             {
@@ -293,9 +311,8 @@ namespace iTech.PageFilters.Filters
                 }
             }
 
-
-
-            //page.ViewData["rCompanyId2"] = context.RouteData.Values.Where(c => c.Key == "rCompanyId").FirstOrDefault().ToString();
+            page.ViewData["RouteDataSet"] = true;
+            page.ViewData["PagePath"] = page.HttpContext.Request.Path.ToString();
 
             await next.Invoke();
         }

@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging;
 
 namespace iTech.Areas.Identity.Pages.Account
 {
-    [AllowAnonymous]
+    //[AllowAnonymous]
     public class LogoutModel : PageModel
     {
         private readonly SignInManager<ApplicationUser> _signInManager;
@@ -23,8 +23,12 @@ namespace iTech.Areas.Identity.Pages.Account
             _logger = logger;
         }
 
-        public void OnGet()
+        public async Task<IActionResult> OnGet(string returnUrl = null)
         {
+            await _signInManager.SignOutAsync();
+            _logger.LogInformation("User logged out.");
+            return RedirectToPage("/Index");
+
         }
 
         public async Task<IActionResult> OnPost(string returnUrl = null)

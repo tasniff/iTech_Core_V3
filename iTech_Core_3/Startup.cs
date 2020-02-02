@@ -44,9 +44,11 @@ namespace iTech
                 {
                     options.Conventions.AuthorizeFolder("/", "AppAdmin");
                     options.Conventions.AllowAnonymousToPage("/Index");
-                    options.Conventions.AuthorizeAreaPage("Identity", "/Account/Register", "AppAdmin");
+                    options.Conventions.AuthorizeAreaFolder("Identity", "/Account");
                     options.Conventions.AuthorizeAreaFolder("AppAdmin", "/", "AppAdmin");
-                    options.Conventions.AuthorizeAreaFolder("Admin", "/Companies", "CompanyAdmin");
+                    options.Conventions.AuthorizeAreaFolder("Admin", "/", "AppAdmin");
+                    //options.Conventions.AuthorizeAreaFolder("Admin", "/Companies", "CompanyAdmin");
+                    //options.Conventions.AuthorizeAreaFolder("Admin", "/Clients", "ClientAdmin");
                 });
 
             services.AddServerSideBlazor();
@@ -100,6 +102,8 @@ namespace iTech
                 app.ApplicationServices.GetRequiredService<IHttpContextAccessor>(),
                 app.ApplicationServices.GetRequiredService<ITempDataDictionaryFactory>()
             );
+
+            //app.UseSession();
 
             CreateRoles(sp);
         }

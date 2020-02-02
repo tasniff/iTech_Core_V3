@@ -5,7 +5,7 @@ VisualStudioVersion = 16.0.29424.173
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "iTech", "iTech_Core_3\iTech.csproj", "{EB6BB4FA-8DF2-46CF-AAFF-92BE576FA5BD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Console_Email", "Console_Email\Console_Email.csproj", "{726BDDD9-E6D6-42F4-A2D2-D2C761A6F336}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Console_Email", "Console_Email\Console_Email.csproj", "{726BDDD9-E6D6-42F4-A2D2-D2C761A6F336}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

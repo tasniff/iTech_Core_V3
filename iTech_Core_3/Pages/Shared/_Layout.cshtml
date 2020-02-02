@@ -1,36 +1,43 @@
 ﻿@inject ApplicationDbContext DbContext
 
 @{
-    string companyName = string.Empty;
-    string clientName = string.Empty;
-    string ticketName = string.Empty;
-    string invoiceName = String.Empty;
-    int? companyId = null;
-    int? clientId = null;
-    int? ticketId = null;
+    string companyName = "", clientName = "", ticketName = "", invoiceName = "";
+    int companyId = 0, clientId = 0, ticketId = 0, invoiceId = 0;
 
     if (ViewData["rCompanyId"] != null)
     {
         companyId = Convert.ToInt32(ViewData["rCompanyid"].ToString());
-        companyName = DbContext.Companies.Find(companyId).Name.ToString();
+        if (companyId > 0)
+        {
+            companyName = DbContext.Companies.Find(companyId).Name.ToString();
+        }
     }
 
     if (ViewData["rClientId"] != null)
     {
         clientId = Convert.ToInt32(ViewData["rClientId"].ToString());
-        clientName = DbContext.Clients.Find(clientId).Name.ToString();
+        if (clientId > 0)
+        {
+            clientName = DbContext.Clients.Find(clientId).Name.ToString();
+        }
     }
 
     if (ViewData["rClientTicketId"] != null)
     {
         ticketId = Convert.ToInt32(ViewData["rClientTicketId"].ToString());
-        ticketName = DbContext.ClientTickets.Find(ticketId).Name.ToString();
+        if (ticketId > 0)
+        {
+            ticketName = DbContext.ClientTickets.Find(ticketId).Name.ToString();
+        }
     }
 
     if (ViewData["rClientInvoiceId"] != null)
     {
-        int invoiceId = Convert.ToInt32(ViewData["rClientInvoiceId"].ToString());
-        invoiceName = DbContext.ClientInvoices.Find(invoiceId).Name.ToString();
+        invoiceId = Convert.ToInt32(ViewData["rClientInvoiceId"].ToString());
+        if (invoiceId > 0)
+        {
+            invoiceName = DbContext.ClientInvoices.Find(invoiceId).Name.ToString();
+        }
     }
 }
 
@@ -133,25 +140,25 @@
 
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb small">
+                <li class="breadcrumb-item"><a asp-area="" asp-page="/Index">Home</a></li>
                 @if (Global.IsAuthenticated())
                 {
-                    <li class="breadcrumb-item"><a asp-area="" asp-page="/Index">Home</a></li>
-                    if (ViewData["rCompanyId"] != null)
+                    if (companyId > 0)
                     {
                         <li class="breadcrumb-item dropdown">
                             <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@companyName</a>
                             <div class="dropdown-menu">
-                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Clients/Index">Clients</a>
+                                <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Index">Clients</a>
                                 <hr />
-                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Details">Details</a>
+                                <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Companies/Details">Details</a>
                                 @*<a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Edit">Edit</a>
-                        <hr />
-                        <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Addresses/Index">Addresses</a>
-                        <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Rates/Index">Rates</a>*@
+                                    <hr />
+                                    <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Addresses/Index">Addresses</a>
+                                    <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Rates/Index">Rates</a>*@
                             </div>
                         </li>
                     }
-                    if (ViewData["rClientId"] != null)
+                    if (clientId > 0)
                     {
                         <li class="breadcrumb-item dropdown">
                             <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@clientName</a>
@@ -160,14 +167,14 @@
                                 <hr />
                                 <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Details">Details</a>
                                 @*<a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Edit">Edit</a>
-                        <hr />
-                        <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Addresses/Index">Addresses</a>
-                        <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Rates/Index">Rates</a>
-                        <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/TicketStatuses/Index">Ticket Statuses</a>*@
+                                    <hr />
+                                    <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Addresses/Index">Addresses</a>
+                                    <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Rates/Index">Rates</a>
+                                    <a class="dropdown-item small" asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/TicketStatuses/Index">Ticket Statuses</a>*@
                             </div>
                         </li>
                     }
-                    if (ViewData["rClientTicketId"] != null)
+                    if (ticketId > 0)
                     {
                         <li class="breadcrumb-item dropdown">
                             <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@ticketName.Substring(0, (ticketName.Length > 20 ? 20 : ticketName.Length))</a>
@@ -179,7 +186,7 @@
                             </div>
                         </li>
                     }
-                    if (ViewData["rClientInvoiceId"] != null)
+                    if (invoiceId > 0)
                     {
                         <li class="breadcrumb-item dropdown">
                             <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@invoiceName</a>
@@ -192,6 +199,12 @@
             </ol>
         </nav>
         <hr />
+        @if (Global.IsAuthenticated())
+        {
+            <div class="container-fluid">
+                <div class="float-right"><button onclick="window.history.back()" class="btn btn-sm btn-primary">Back</button></div>
+            </div>
+        }
 
         <partial name="_ResultMessage" />
 
@@ -204,7 +217,7 @@
 
     <footer class="border-top footer text-muted" id="footer">
         <div class="container-fluid text-center">
-            &copy; 2019 - iTech - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            &copy; 2019 - <a asp-area="Identity" asp-page="/Account/Login">iTech</a> - <a asp-area="" asp-page="/Privacy">Privacy</a>
         </div>
     </footer>
 
