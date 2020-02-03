@@ -256,7 +256,8 @@ table {
 }
 
     table.table {
-        border: 1px solid lightskyblue;
+        border: 5px solid lightskyblue;
+        border-top: 1px solid lightskyblue;
     }
 
     table th {
@@ -296,8 +297,22 @@ table {
 
     table.table-bordered td,
     .table-bordered th {
-        border: 0px solid lightskyblue;
+        border: 1px solid lightskyblue;
     }
+
+    table.table td.fit,
+    table.table th.fit {
+        white-space: nowrap;
+        width: 1%;
+        padding-right: 10px;
+    }
+
+div.table-container {
+    background-color: lightskyblue;
+    border-radius: 5%;
+    padding: 20px;
+}
+
 
 .text-large {
     font-size: 2.5em;
@@ -330,7 +345,7 @@ textarea {
 }
 
 .badge-new {
-    background-color: lightgreen !important;
+    background-color: lightgreen;
 }
 
 .badge-open {

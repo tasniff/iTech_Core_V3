@@ -127,7 +127,7 @@
                             <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@clientName</a>
                             <div class="dropdown-menu">
                                 <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-page="/Clients/Tickets/Index">Tickets</a>
-                                <hr />
+                                <div class="dropdown-divider"></div>
                                 <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-page="/Clients/Details">Details</a>
                                 @*<a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Edit">Edit</a>
                                     <hr />
@@ -142,10 +142,10 @@
                         <li class="breadcrumb-item dropdown">
                             <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@ticketName.Substring(0, (ticketName.Length > 20 ? 20 : ticketName.Length))</a>
                             <div class="dropdown-menu">
-                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rTicketId="@ticketId" asp-page="/Clients/Tickets/Emails/Index">Emails</a>
-                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rTicketId="@ticketId" asp-page="/Clients/Tickets/Works/Index">Work</a>
+                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientTicketId="@ticketId" asp-page="/Clients/Tickets/Emails/Index">Emails</a>
+                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientTicketId="@ticketId" asp-page="/Clients/Tickets/Works/Index">Work</a>
                                 <hr />
-                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rTicketId="@ticketId" asp-page="/Clients/Tickets/Details">Details</a>
+                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientTicketId="@ticketId" asp-page="/Clients/Tickets/Details">Details</a>
                             </div>
                         </li>
                     }
