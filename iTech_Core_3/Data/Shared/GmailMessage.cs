@@ -12,6 +12,9 @@ namespace iTech.Data
 
         public DateTime Date { get; set; }
 
+
+        public string Offset { get; set; }
+
         public string From { get; set; }
 
         public string Domain { get; set; }
@@ -21,6 +24,8 @@ namespace iTech.Data
         public string ReplyTo { get; set; }
 
         public string Cc { get; set; }
+
+        public string Folder { get; set; }
 
         public string Bcc { get; set; }
 

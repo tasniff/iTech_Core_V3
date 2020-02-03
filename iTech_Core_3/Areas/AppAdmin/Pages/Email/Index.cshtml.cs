@@ -22,21 +22,29 @@ namespace iTech.Areas.AppAdmin.Pages.Email
         [BindProperty(SupportsGet = true)]
         public bool Preview { get; set; } = true;
 
-        private bool Doit = true;
+        //private bool Doit = true;
 
-        public int CountInbox = 0;
+        //public int CountInbox = 0;
 
-        public int CountSent = 0;
+        //public int CountSent = 0;
 
-        public List<GmailMessage> SkippedAlreadyExisted = new List<GmailMessage>();
+        //public List<GmailMessage> SkippedAlreadyExisted = new List<GmailMessage>();
 
-        public List<GmailMessage> NewTickets = new List<GmailMessage>();
+        //public List<GmailMessage> NewTickets = new List<GmailMessage>();
 
-        public List<GmailMessage> NewMessages = new List<GmailMessage>();
+        //public List<GmailMessage> NewMessages = new List<GmailMessage>();
 
-        public List<GmailMessage> SkippedNotClient = new List<GmailMessage>();
+        //public List<GmailMessage> SkippedNotClient = new List<GmailMessage>();
 
-        public List<GmailMessage> SkippedError = new List<GmailMessage>();
+        //public List<GmailMessage> SkippedError = new List<GmailMessage>();
+
+        public List<GmailMessage> ProcessList = new List<GmailMessage>();
+
+        public int InboxCount = 0;
+        public int SentCount = 0;
+        public int NewTicketCount = 0;
+        public int NewMessageCount = 0;
+        public int SkippedCount = 0;
 
         public IndexModel(iTech.Data.ApplicationDbContext context)
         {
@@ -70,18 +78,32 @@ namespace iTech.Areas.AppAdmin.Pages.Email
             gmailHelper.CreateTicket = !Preview;
             gmailHelper.DaysToCheck = DateTime.Now.AddDays(-(Days));
 
-            if (Doit)
-            {
-                CountInbox = gmailHelper.ReadMailBox(GmailFolderTypes.Inbox);
-                CountSent = gmailHelper.ReadMailBox(GmailFolderTypes.Sent);
 
-                SkippedNotClient = gmailHelper.SkippedNotClient;
-                SkippedAlreadyExisted = gmailHelper.SkippedAlreadyExisted;
-                SkippedError = gmailHelper.SkippedError;
-                NewMessages = gmailHelper.NewMessages;
-                NewTickets = gmailHelper.NewTickets;
+            gmailHelper.FullProcess();
 
-            }
+
+            InboxCount = gmailHelper.InboxCount;
+            SentCount = gmailHelper.SentCount;
+
+            NewTicketCount = gmailHelper.NewTicketCount;
+            NewMessageCount = gmailHelper.NewMessageCount;
+            SkippedCount = gmailHelper.SkippedCount;
+
+            ProcessList = gmailHelper.ProcessList.OrderByDescending(l => l.Date).ToList();
+
+            //ProcessList.AddRange(gmailHelper.ProcessFolder(GmailFolderTypes.Inbox));
+            //ProcessList.AddRange(gmailHelper.ProcessFolder(GmailFolderTypes.Sent));
+
+
+            //CountInbox = gmailHelper.ReadMailBox(GmailFolderTypes.Inbox);
+            //CountSent = gmailHelper.ReadMailBox(GmailFolderTypes.Sent);
+
+            //SkippedNotClient = gmailHelper.SkippedNotClient;
+            //SkippedAlreadyExisted = gmailHelper.SkippedAlreadyExisted;
+            //SkippedError = gmailHelper.SkippedError;
+            //NewMessages = gmailHelper.NewMessages;
+            //NewTickets = gmailHelper.NewTickets;
+
         }
 
 

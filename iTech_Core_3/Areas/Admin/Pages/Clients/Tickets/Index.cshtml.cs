@@ -67,6 +67,10 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets
             {
                 ClientTicket = ClientTicket.Where(c => c.ClientTicketStatus.TicketStatusTypeId == rStatus).ToList();
             }
+            else
+            {
+                ClientTicket = ClientTicket.Where(c => c.ClientTicketStatus.TicketStatusTypeId != 3).ToList();
+            }
 
             Pager = new Pager(ClientTicket.Count(), rPage);
 

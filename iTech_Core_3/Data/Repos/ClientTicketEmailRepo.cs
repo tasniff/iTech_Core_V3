@@ -98,8 +98,9 @@ namespace iTech.Data
         //    return (ticketid);
         //}
 
-        public int CheckReferences(List<string> references)
+        public int CheckReferences(string refstring)
         {
+            List<string> references = refstring.Split(',').ToList();
             int ticketid = _context.ClientTicketEmails
                 .Where(n => references.Contains(n.MessageId))
                 .Select(n => n.ClientTicketId)
