@@ -33,7 +33,7 @@ namespace iTech.Data
         public int ClientRateId { get; set; }
 
         [Display(Name = "Date Work Done")]
-        [DataType(DataType.Date)]
+        [DataType(DataType.DateTime)]
         public DateTime DateWorkDone { get; set; }
 
         public double Hours { get; set; }

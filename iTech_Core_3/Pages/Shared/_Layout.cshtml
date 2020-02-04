@@ -140,7 +140,7 @@
                     if (ticketId > 0)
                     {
                         <li class="breadcrumb-item dropdown">
-                            <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@ticketName.Substring(0, (ticketName.Length > 20 ? 20 : ticketName.Length))</a>
+                            <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false" title="@ticketName">@ticketName.Substring(0, (ticketName.Length > 20 ? 20 : ticketName.Length))</a>
                             <div class="dropdown-menu">
                                 <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientTicketId="@ticketId" asp-page="/Clients/Tickets/Emails/Index">Emails</a>
                                 <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientTicketId="@ticketId" asp-page="/Clients/Tickets/Works/Index">Work</a>

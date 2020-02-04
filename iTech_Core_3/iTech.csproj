@@ -25,6 +25,8 @@
     <Compile Remove="Data\Migrations\20200123000645_ClientInvoiceRates.Designer.cs" />
     <Compile Remove="Data\Migrations\20200123012601_ClientInvoiceRates2.cs" />
     <Compile Remove="Data\Migrations\20200123012601_ClientInvoiceRates2.Designer.cs" />
+    <Compile Remove="Data\Migrations\20200204121653_ClientTicketWorkDateWorkDoneToIncludeTime.cs" />
+    <Compile Remove="Data\Migrations\20200204121653_ClientTicketWorkDateWorkDoneToIncludeTime.Designer.cs" />
   </ItemGroup>
 
   <ItemGroup>

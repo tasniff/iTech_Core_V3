@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Google.Apis.Auth.OAuth2;
 using System.Threading;
-using iTech.Helpers.Email;
+//using iTech.Helpers.Email;
 
 namespace Console_Email
 {
@@ -15,14 +15,14 @@ namespace Console_Email
     {
 
         static  ApplicationDbContext _context;
-        static GmailHelper gmailHelper;
+        //static GmailHelper gmailHelper;
 
 
 
         public Program(ApplicationDbContext context)
         {
             _context = context;
-            gmailHelper = new GmailHelper(context);
+            //gmailHelper = new GmailHelper(context);
 
         }
 
