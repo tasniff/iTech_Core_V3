@@ -23,9 +23,11 @@ namespace iTech_Core_3.Areas.Admin.Pages.Companies.Rates
             CompanyRate = await _context.CompanyRate
                 .Include(c => c.BillingType)
                 .Include(c => c.Company)
+                .Include(c => c.Company.CompanyRates)
                 .OrderBy(c => c.Disabled)
-                .ThenBy(c => c.Name)
                 .ThenBy(c => c.BillingType.Name)
+                .ThenBy(c => c.Name)
+                .ThenBy(c => c.Amount)
                 .ToListAsync();
         }
     }
