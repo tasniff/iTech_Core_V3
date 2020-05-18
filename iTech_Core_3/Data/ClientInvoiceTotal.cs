@@ -8,6 +8,10 @@ namespace iTech.Data
 {
     public class ClientInvoiceTotal
     {
+        public ClientInvoiceTotal()
+        {
+            NoCharge = false;
+        }
         public int ClientInvoiceId { get; set; }
 
         public int ClientRateId { get; set; }
@@ -28,6 +32,8 @@ namespace iTech.Data
         public decimal CompanyRate { get; set; }
 
         public decimal Total { get; set; }
+
+        public bool NoCharge { get; set; }
 
         public DateTime DateGenerated { get; set; }
 

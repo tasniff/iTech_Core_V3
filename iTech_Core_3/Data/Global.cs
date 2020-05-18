@@ -100,7 +100,7 @@ namespace iTech.Data
 
             IEnumerable<CompanyRate> rates = new List<CompanyRate>();
 
-            rates = context.CompanyRate
+            rates = context.CompanyRates
                 .Where(c => c.CompanyId == companyid)
                 .Where(c => c.Company.Disabled == false)
                 .Where(c => c.Disabled == false)
@@ -114,7 +114,7 @@ namespace iTech.Data
         public SelectList GetCompanyRatesSelectListByCompanyRateId(int companyRateId)
         {
             IEnumerable<CompanyRate> rates = new List<CompanyRate>();
-            rates = context.CompanyRate
+            rates = context.CompanyRates
                 .Where(c => c.CompanyRateId == companyRateId)
                 .ToList();
             return new SelectList(rates, "CompanyRateId", "Name", companyRateId);
@@ -123,7 +123,7 @@ namespace iTech.Data
         public SelectList GetCompanyRatesSelectListByCompanyId(int companyid, int? companyRateId)
         {
             IEnumerable<CompanyRate> rates = new List<CompanyRate>();
-            rates = context.CompanyRate
+            rates = context.CompanyRates
                 .Include(c => c.BillingType)
                 .Where(c => c.CompanyId == companyid)
                 .Where(c => c.Company.Disabled == false)

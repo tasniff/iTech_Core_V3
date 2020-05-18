@@ -33,6 +33,7 @@
                 <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientInvoiceId="@item.ClientInvoiceId" class="btn btn-sm btn-primary">Details</a>
             </td>
             <td>
+                <div>@Html.DisplayFor(modelItem => item.Locked) Locked</div>
                 <div>@Html.DisplayFor(modelItem => item.Disabled) Disabled</div>
                 <div>@Html.DisplayFor(modelItem => item.Billed) Billed</div>
             </td>

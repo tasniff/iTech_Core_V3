@@ -105,7 +105,7 @@ namespace iTech
 
             //app.UseSession();
 
-            CreateRoles(sp);
+            //CreateRoles(sp);
         }
 
         private void CreateRoles(IServiceProvider serviceProvider)

@@ -1,0 +1,16 @@
+﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Invoices/{rClientInvoiceId}/Unlock"
+@model iTech.Areas.Admin.Pages.Clients.Invoices.UnlockModel
+
+@{
+    ViewData["Title"] = "Client Invoice (Unlock)";
+
+
+}
+
+<div class="page-title">@ViewData["Title"]</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

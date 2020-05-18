@@ -15,10 +15,7 @@
         <tr>
             <th></th>
             <th>
-                @Html.DisplayNameFor(model => model.ClientTicketWork[0].DateWorkDone)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicketWork[0].Summary)
+                @Html.DisplayNameFor(model => model.ClientTicketWork[0].Hours)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.ClientTicketWork[0].Hours)
@@ -26,23 +23,23 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.ClientTicketWork) {
+        @foreach (var item in Model.ClientTicketWork) {
         <tr>
             <td>
                 <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketWorkId="@item.ClientTicketWorkId" class="btn btn-sm btn-primary">Details</a>
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.DateWorkDone)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Summary)
+                <div class="font-weight-bold">@Html.DisplayFor(modelItem => item.Summary)</div>
+                <hr />
+                <div><span class="pre-line">@Html.DisplayFor(modelItem => item.Notes)</span></div>
             </td>
             <td>
                 <div>@Html.DisplayFor(modelItem => item.Hours)</div>
+                <div class="small">@Html.DisplayFor(modelItem => item.DateWorkDone)</div>
                 <div class="small">@Html.DisplayFor(modelItem => item.ClientRate.Name)</div>
                 <div class="small">@Html.DisplayFor(modelItem => item.ApplicationUser.UserName)</div>
             </td>
         </tr>
-}
+    }
     </tbody>
 </table>

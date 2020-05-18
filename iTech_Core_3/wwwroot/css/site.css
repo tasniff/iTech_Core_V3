@@ -234,6 +234,7 @@ input.btn {
 
 .pre-line {
     white-space: pre-line;
+    word-break:break-word;
 }
 
 li:empty {
@@ -364,3 +365,11 @@ textarea {
 .nav-link-profile {
     color: white !important;
 }
+
+
+.invoice-work-summary-ticket-name {
+    background-color: rgba(0, 0, 0, 0.05);
+    padding: 5px;
+}
+
+

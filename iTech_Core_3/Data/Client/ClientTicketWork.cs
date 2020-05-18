@@ -20,6 +20,7 @@ namespace iTech.Data
             DateCreated = DateTime.Now;
             DateModified = DateTime.Now;
             DateWorkDone = DateTime.Now;
+
         }
 
         public int ClientTicketWorkId { get; set; }

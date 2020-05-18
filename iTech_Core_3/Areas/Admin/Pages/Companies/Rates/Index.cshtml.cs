@@ -20,7 +20,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Companies.Rates
 
         public async Task OnGetAsync(int rCompanyId)
         {
-            CompanyRate = await _context.CompanyRate
+            CompanyRate = await _context.CompanyRates
                 .Include(c => c.BillingType)
                 .Include(c => c.Company)
                 .Include(c => c.Company.CompanyRates)

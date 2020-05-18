@@ -40,6 +40,7 @@
                         @Html.DisplayFor(modelItem => item.ClientTicketWork.ClientRate.CompanyRate.BillingType.Name)
                     </div>
                     <div>Date Generated: @Html.DisplayFor(modelItem => item.DateAdded)</div>
+                    <div><a asp-page="/Clients/Tickets/Works/Edit" asp-route-rClientId="@Model.rClientId" asp-route-rCompanyId="@Model.rCompanyId" asp-route-rClientTicketId="@item.ClientTicketWork.ClientTicketId" asp-route-rClientTicketWorkId="@item.ClientTicketWorkId" class="btn btn-sm btn-primary" target="_blank">Edit</a></div>
                 </td>
                 <td>
                     <div class="small">@Html.DisplayFor(modelItem => item.ClientTicketWork.DateWorkDone)</div>

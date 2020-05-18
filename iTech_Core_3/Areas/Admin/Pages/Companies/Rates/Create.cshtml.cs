@@ -42,7 +42,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Companies.Rates
             //    CompanyRate.EndDate = enddate;
             //}
 
-            _context.CompanyRate.Add(CompanyRate);
+            _context.CompanyRates.Add(CompanyRate);
             await _context.SaveChangesAsync();
 
             Global.Display_Message(DisplayMessageResult.Success, DisplayMessages.RecordCreated);

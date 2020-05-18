@@ -1,0 +1,198 @@
+﻿@model iTech.Data.ClientInvoice
+@using System.Text.RegularExpressions;
+
+@{
+
+    decimal InvoiceTotal = 0;
+
+    string minPanelHeight = "250px";
+
+    double HoursTotal = 0;
+
+}
+<style type="text/css">
+
+    table.work tr {
+        border-bottom: 0px solid black !important;
+    }
+</style>
+
+
+<div class="card">
+    <div class="card-header">
+        <div class="float-right">Invoice Date: @Convert.ToDateTime(Model.Date).ToShortDateString()</div>
+        <div class="text-bold">@Model.Name</div>
+    </div>
+
+    <div class="card-body">
+        <div class="card-text">
+            <div class="row">
+                <div class="col-7">
+                    <div class="card" style="min-height:@minPanelHeight;">
+                        <div class="card-header text-bold">
+                            Bill To:
+                        </div>
+                        <div class="card-body">
+                            <div class="card-text">
+                                <div class="text-bold">
+                                    <div style="font-size:larger">@Model.Client.Name</div>
+                                    <div class="pre-line">@Model.ClientAddress.FullAddress</div>
+                                    <div class="small">
+                                        @if (!string.IsNullOrWhiteSpace(@Model.ClientAddress.Email))
+                                        {
+                                            <div>@Model.ClientAddress.Email</div>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(@Model.ClientAddress.Phone))
+                                        {
+                                            <div>@Model.ClientAddress.Phone</div>
+                                        }
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-5">
+                    <div class="card" style="min-height:@minPanelHeight;">
+                        <div class="card-header text-bold">
+                            Payment To:
+                        </div>
+                        <div class="card-body">
+                            <div class="card-text">
+                                <div class="text-bold">
+                                    <div style="font-size:larger">@Model.CompanyAddress.Company.Name</div>
+                                    <div class="pre-line">@Model.CompanyAddress.FullAddress</div>
+                                    <div class="small">
+                                        @if (!string.IsNullOrWhiteSpace(@Model.CompanyAddress.Email))
+                                        {
+                                            <div>@Model.CompanyAddress.Email</div>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(@Model.CompanyAddress.Phone))
+                                        {
+                                            <div>@Model.CompanyAddress.Phone</div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="">&nbsp;</div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="text-bold">
+                        Invoice Breakdown
+                        <small class="float-right">@Model.StartDate.ToShortDateString() - @Model.EndDate.ToShortDateString()</small>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-text">
+                        <table class="table table-condensed table-bordered">
+                            <tr>
+                                <th>Date</th>
+                                <th>Item</th>
+                                <th>Qty</th>
+                                <th>Rate</th>
+                                <th>Amount</th>
+                            </tr>
+                            @foreach (var item in Model.ClientInvoiceTotals)
+                            {
+                                decimal total = item.CompanyRate * item.Quantity;
+                                if (!item.NoCharge)
+                                {
+                                    InvoiceTotal += total;
+                                }
+                                <tr>
+                                    <td>@Model.EndDate.ToShortDateString()</td>
+                                    <td>@item.ClientRateName</td>
+                                    <td>@String.Format("{0:0.00}", item.Quantity)</td>
+                                    <td>@item.CompanyRate.ToString("C2")</td>
+                                    @if (item.NoCharge)
+                                    {
+                                        <td>[@String.Format("{0:C}", total)]</td>
+                                    }
+                                    else
+                                    {
+                                        <td>@String.Format("{0:C}", total)</td>
+                                    }
+                                </tr>
+                            }
+                            <tr>
+                                <th colspan="4" class="text-right">Invoice Total:</th>
+                                <th>@InvoiceTotal.ToString("C2")</th>
+                            </tr>
+                        </table>
+                        <div class="small">[] - Indicates amount is not included in Invoice Total</div>
+                        <div class="small">() - Indicates amount is subtracted in Invoice Total</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-bold text-center">We thank you for your business and continued support!!</div>
+
+            <p>&nbsp;</p>
+        </div>
+    </div>
+</div>
+
+
+<div style="page-break-after:always">&nbsp;</div>
+
+
+
+<div class="card">
+    <div class="card-header">
+        <div class="text-bold">Work Summary</div>
+    </div>
+
+    <div class="card-body">
+        <div class="card-text">
+            <table class="table table-condensed table-bordered work">
+                <tr>
+                    <th>Details</th>
+                    <th>Hours</th>
+                </tr>
+                @foreach (var item in Model.ClientInvoiceWorks.OrderByDescending(c => c.ClientTicketWork.ClientTicket.ClientTicketId).ThenByDescending(c => c.ClientTicketWork.DateWorkDone))
+                {
+                    HoursTotal += item.ClientTicketWork.Hours;
+                    string notes = item.ClientTicketWork.Notes;
+
+                    if (notes != null)
+                    {
+
+                        notes = Regex.Replace(notes, "\n\r", "\n");
+                        notes = Regex.Replace(notes, "\n{3}", "\n");
+                    }
+
+
+                    <tr>
+                        <td style="word-wrap:break-word; overflow:hidden">
+                            <div class="text-bold invoice-work-summary-ticket-name">@item.ClientTicketWork.ClientTicket.Name</div>
+                            <div class="text-bold small">@item.ClientTicketWork.Summary</div>
+                            <div class="pre-line small">@notes</div>
+                        </td>
+                        <td>
+                            <div>@item.ClientTicketWork.Hours</div>
+                            <div class="small">
+                                <div>@item.ClientTicketWork.DateWorkDone.ToShortDateString()</div>
+                                <div>@item.ClientTicketWork.ClientRate.Name</div>
+                                <div>@item.ClientTicketWork.ApplicationUser.Email</div>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                <tr>
+                    <th class="text-right">Hours Total:</th>
+                    <th>@String.Format("{0:0.00}", @HoursTotal)</th>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+
+</div>
+

@@ -50,9 +50,6 @@ namespace iTech.Data
         [StringLength(1000)]
         public string Subject { get; set; }
 
-        [DataType(DataType.MultilineText)]
-        public string Body { get; set; }
-
         public string HtmlBody { get; set; }
         public string TextBody { get; set; }
 

@@ -13,7 +13,7 @@ namespace iTech.Data
 
         public DbSet<Company> Companies { get; set; }
         public DbSet<CompanyAddress> CompanyAddresses { get; set; }
-        public DbSet<CompanyRate> CompanyRate { get; set; }
+        public DbSet<CompanyRate> CompanyRates { get; set; }
 
 
         public DbSet<Client> Clients { get; set; }

@@ -443,6 +443,9 @@ namespace iTech.Data.Migrations
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("Locked")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(255)")
@@ -488,6 +491,9 @@ namespace iTech.Data.Migrations
 
                     b.Property<DateTime>("DateGenerated")
                         .HasColumnType("datetime2");
+
+                    b.Property<bool>("NoCharge")
+                        .HasColumnType("bit");
 
                     b.Property<decimal>("Quantity")
                         .HasColumnType("decimal(18, 4)");
@@ -553,6 +559,9 @@ namespace iTech.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(250)")
                         .HasMaxLength(250);
+
+                    b.Property<bool>("NoCharge")
+                        .HasColumnType("bit");
 
                     b.Property<int>("Order")
                         .HasColumnType("int");
@@ -623,9 +632,6 @@ namespace iTech.Data.Migrations
                         .HasAnnotation("SqlServer:IdentityIncrement", 1)
                         .HasAnnotation("SqlServer:IdentitySeed", 1)
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Body")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Cc")
                         .HasColumnType("nvarchar(4000)")
@@ -963,7 +969,7 @@ namespace iTech.Data.Migrations
 
                     b.HasIndex("CompanyId");
 
-                    b.ToTable("CompanyRate");
+                    b.ToTable("CompanyRates");
                 });
 
             modelBuilder.Entity("iTech.Data.PrivacyType", b =>

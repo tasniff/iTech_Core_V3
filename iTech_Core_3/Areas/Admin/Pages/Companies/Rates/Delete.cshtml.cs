@@ -25,7 +25,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Companies.Rates
                 return NotFound();
             }
 
-            CompanyRate = await _context.CompanyRate
+            CompanyRate = await _context.CompanyRates
                 .Include(c => c.BillingType)
                 .Include(c => c.Company).FirstOrDefaultAsync(m => m.CompanyRateId == rCompanyRateId);
 
@@ -43,11 +43,11 @@ namespace iTech_Core_3.Areas.Admin.Pages.Companies.Rates
                 return NotFound();
             }
 
-            CompanyRate = await _context.CompanyRate.FindAsync(rCompanyRateId);
+            CompanyRate = await _context.CompanyRates.FindAsync(rCompanyRateId);
 
             if (CompanyRate != null)
             {
-                _context.CompanyRate.Remove(CompanyRate);
+                _context.CompanyRates.Remove(CompanyRate);
                 await _context.SaveChangesAsync();
             }
 

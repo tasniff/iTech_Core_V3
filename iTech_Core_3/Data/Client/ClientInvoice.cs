@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
@@ -16,6 +17,8 @@ namespace iTech.Data
             StartDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
             EndDate = StartDate.AddMonths(1).AddDays(-1);
             Billed = false;
+            Locked = false;
+
         }
 
         public int ClientInvoiceId { get; set; }
@@ -23,6 +26,8 @@ namespace iTech.Data
         public bool Disabled { get; set; }
 
         public bool Billed { get; set; }
+
+        public bool Locked { get; set; }
 
         public int ClientId { get; set; }
 

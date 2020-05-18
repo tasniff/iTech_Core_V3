@@ -27,6 +27,8 @@
     <Compile Remove="Data\Migrations\20200123012601_ClientInvoiceRates2.Designer.cs" />
     <Compile Remove="Data\Migrations\20200204121653_ClientTicketWorkDateWorkDoneToIncludeTime.cs" />
     <Compile Remove="Data\Migrations\20200204121653_ClientTicketWorkDateWorkDoneToIncludeTime.Designer.cs" />
+    <Compile Remove="Data\Migrations\20200504185554_RenameCompanyRates.cs" />
+    <Compile Remove="Data\Migrations\20200504185554_RenameCompanyRates.Designer.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -68,7 +70,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="3.1.1" />
-    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.1" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="3.1.2" />
     <PackageReference Include="MimeKit" Version="2.5.0" />
   </ItemGroup>
 

@@ -69,9 +69,9 @@ namespace iTech.Data
         [DataType(DataType.DateTime)]
         public DateTime DateModified { get; set; }
 
-        public Client Client { get; set; }
+        public virtual Client Client { get; set; }
         
-        public State State { get; set; }
+        public virtual State State { get; set; }
 
         public List<ClientInvoice> ClientInvoices { get; set; }
 

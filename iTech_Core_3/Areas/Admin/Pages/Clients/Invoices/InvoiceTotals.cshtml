@@ -3,6 +3,8 @@
 
 @{
     ViewData["Title"] = "ClientInvoiceTotal";
+
+    decimal Total = 0;
 }
 
 <div class="page-title">@ViewData["Title"]</div>
@@ -14,6 +16,9 @@
     <thead>
         <tr>
             @*<th></th>*@
+            <th>
+                @Html.DisplayNameFor(model => model.ClientInvoiceTotal[0].NoCharge)
+            </th>
             <th>
                 @Html.DisplayNameFor(model => model.ClientInvoiceTotal[0].ClientRateName)
             </th>
@@ -46,40 +51,51 @@
     <tbody>
         @foreach (var item in Model.ClientInvoiceTotal)
         {
-            <tr>
-                @*<td>
-                        @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-                        @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-                        @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
-                    </td>*@
-                <td>
-                    @Html.DisplayFor(modelItem => item.ClientRateName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.CompanyRateId)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.CompanyRateName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Quantity)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.CompanyRate)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Total)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.DateGenerated)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.ClientInvoice.Name)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.ClientRate.Name)
-                </td>
-            </tr>
+            Total += item.Total;
+        <tr>
+            @*<td>
+            @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+            @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+        </td>*@
+            <td>
+                @Html.DisplayFor(modelItem => item.NoCharge)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClientRateName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CompanyRateId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CompanyRateName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Quantity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CompanyRate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Total)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DateGenerated)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClientInvoice.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ClientRate.Name)
+            </td>
+        </tr>
         }
     </tbody>
 </table>
+
+@{ 
+
+    String totalString = string.Format("Total: {0:C2}", Total);
+}
+
+<div class="font-weight-bold">@totalString</div>

@@ -20,11 +20,22 @@ namespace iTech.Areas.Admin.Pages.Clients.Invoices
 
         public IList<ClientInvoiceTotal> ClientInvoiceTotal { get;set; }
 
+        [BindProperty(SupportsGet = true)]
+        public int rCompanyId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientId { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public int rClientInvoiceId { get; set; }
+
         public async Task OnGetAsync()
         {
             ClientInvoiceTotal = await _context.ClientInvoiceTotals
                 .Include(c => c.ClientInvoice)
-                .Include(c => c.ClientRate).ToListAsync();
+                .Include(c => c.ClientRate)
+                .Where(c => c.ClientInvoiceId == rClientInvoiceId)
+                .ToListAsync();
         }
     }
 }

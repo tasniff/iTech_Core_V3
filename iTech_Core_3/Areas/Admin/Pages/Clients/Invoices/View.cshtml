@@ -1,0 +1,32 @@
+﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Invoices/{rClientInvoiceId}/View"
+@model iTech.Areas.Admin.Pages.Clients.Invoices.ViewModel
+
+@{
+    ViewData["Title"] = "Invoice (" + Model.ClientInvoice.Name + ")";
+
+
+}
+
+<style type="text/css">
+    .text-bold {
+        font-weight: bold !important;
+    }
+</style>
+
+<div class="page-title">@ViewData["Title"]</div>
+
+
+<div class="text-right">
+    <a class="btn btn-sm btn-success"
+       target="_print"
+       asp-area="Admin"
+       asp-route-rCompanyId="@Model.rCompanyId"
+       asp-route-rClientId="@Model.rClientId"
+       asp-route-rClientInvoiceId="@Model.rClientInvoiceId"
+       asp-page="/Clients/Invoices/Print">Print</a>
+</div>
+<div>&nbsp;</div>
+
+<partial name="_InvoiceBodyPartial" model="Model.ClientInvoice" />
+
+

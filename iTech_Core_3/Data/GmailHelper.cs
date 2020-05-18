@@ -73,7 +73,7 @@ namespace iTech.Helpers.Mail.Gmail
             {
                 client.ServerCertificateValidationCallback = (s, c, ch, e) => true;
                 client.Connect("imap.gmail.com", 993, SecureSocketOptions.SslOnConnect);
-                client.Authenticate("support@ubidog.com", "lihzmozyaupmqzsi");
+                client.Authenticate("support@ubidog.com", "nutvefacdwtfrwsx");
 
                 //mailclient.Connect("imap.gmail.com", 993, true);
                 //var oauth2 = new SaslMechanismOAuth2("support@ubidog.com", credential.Token.AccessToken);
@@ -156,7 +156,7 @@ namespace iTech.Helpers.Mail.Gmail
                     }
 
 
-                    gmessage.Body = message.Body.ToString();
+                    //gmessage.Body = message.Body.ToString();
 
                     if (String.IsNullOrWhiteSpace(message.Subject))
                     {
@@ -210,7 +210,7 @@ namespace iTech.Helpers.Mail.Gmail
                     gmessage.Importance = message.Importance.ToString();
                     gmessage.Headers = message.Headers.ToString();
                     gmessage.Sender = message.Sender != null ? message.Sender.ToString() : String.Empty;
-                    gmessage.MimeVersion = message.MimeVersion.ToString();
+                    if (message.MimeVersion != null) gmessage.MimeVersion = message.MimeVersion.ToString();
 
                     messages.Add(gmessage);
                 }
@@ -265,12 +265,10 @@ namespace iTech.Helpers.Mail.Gmail
                             email.To = message.To;
                             email.Cc = message.Cc;
                             email.Subject = message.Subject;
-                            email.Body = message.Body;
                             email.Priority = message.Priority;
                             email.XPriority = message.XPriority;
                             email.Importance = message.Importance;
                             email.ReplyTo = message.ReplyTo;
-                            email.Body = message.Body;
                             email.HtmlBody = message.HtmlBody;
                             email.TextBody = message.TextBody;
                             email.References = message.References;
@@ -352,12 +350,10 @@ namespace iTech.Helpers.Mail.Gmail
                         email.To = message.To;
                         email.Cc = message.Cc;
                         email.Subject = message.Subject;
-                        email.Body = message.Body;
                         email.Priority = message.Priority;
                         email.XPriority = message.XPriority;
                         email.Importance = message.Importance;
                         email.ReplyTo = message.ReplyTo;
-                        email.Body = message.Body;
                         email.HtmlBody = message.HtmlBody;
                         email.TextBody = message.TextBody;
                         email.References = message.References;

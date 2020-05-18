@@ -20,7 +20,7 @@ namespace iTech.Areas.AppAdmin.Pages.Email
         public int Days { get; set; } = 3;
 
         [BindProperty(SupportsGet = true)]
-        public bool Preview { get; set; } = true;
+        public bool Preview { get; set; } = false;
 
         //private bool Doit = true;
 

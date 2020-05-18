@@ -24,7 +24,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Companies.Rates
                 return NotFound();
             }
 
-            CompanyRate = await _context.CompanyRate
+            CompanyRate = await _context.CompanyRates
                 .Include(c => c.BillingType)
                 .Include(c => c.Company).FirstOrDefaultAsync(m => m.CompanyRateId == rCompanyRateId);
 

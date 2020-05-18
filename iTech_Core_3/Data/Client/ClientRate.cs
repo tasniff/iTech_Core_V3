@@ -11,6 +11,7 @@ namespace iTech.Data
         {
             DateCreated = DateModified = DateTime.Now;
             Disabled = true;
+            NoCharge = false;
         }
 
         [Display(Name = "Client Rate Id")]
@@ -22,7 +23,9 @@ namespace iTech.Data
         [Display(Name = "Company Rate Id")]
         public int CompanyRateId { get; set; }
 
-        public bool Disabled { get; set; } = true;
+        public bool Disabled { get; set; }
+
+        public bool NoCharge { get; set; }
 
         [Required]
         [StringLength(250)]

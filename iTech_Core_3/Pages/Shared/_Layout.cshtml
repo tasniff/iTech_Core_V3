@@ -128,12 +128,14 @@
                             <div class="dropdown-menu">
                                 <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-page="/Clients/Tickets/Index">Tickets</a>
                                 <div class="dropdown-divider"></div>
+                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-page="/Clients/Invoices/Index">Invoices</a>
+                                <div class="dropdown-divider"></div>
                                 <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-page="/Clients/Details">Details</a>
                                 @*<a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Edit">Edit</a>
-                                    <hr />
-                                    <a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Addresses/Index">Addresses</a>
-                                    <a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Rates/Index">Rates</a>
-                                    <a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/TicketStatuses/Index">Ticket Statuses</a>*@
+        <hr />
+        <a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Addresses/Index">Addresses</a>
+        <a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Rates/Index">Rates</a>
+        <a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/TicketStatuses/Index">Ticket Statuses</a>*@
                             </div>
                         </li>
                     }
@@ -154,7 +156,7 @@
                         <li class="breadcrumb-item dropdown">
                             <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@invoiceName</a>
                             <div class="dropdown-menu">
-                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rInvoiceId="@invoiceId" asp-page="/Clients/Invoices/Details">Details</a>
+                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientInvoiceId="@invoiceId" asp-page="/Clients/Invoices/Details">Details</a>
                             </div>
                         </li>
                     }

@@ -15,7 +15,7 @@
         <tr>
             <th></th>
             <th>
-                @Html.DisplayNameFor(model => model.ClientRate[0].Disabled)
+                
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.ClientRate[0].Name)
@@ -37,7 +37,8 @@
                 <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientRateId="@item.ClientRateId" class="btn btn-sm btn-primary">Details</a>
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Disabled)
+                <div>Disabled: @Html.DisplayFor(modelItem => item.Disabled)</div>
+                <div>No Charge: @Html.DisplayFor(modelItem => item.NoCharge)</div>
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Name)

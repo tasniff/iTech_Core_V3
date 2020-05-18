@@ -1,0 +1,66 @@
+﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Invoices/{rClientInvoiceId}/Print"
+@model iTech.Areas.Admin.Pages.Clients.Invoices.PrintModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = Model.ClientInvoice.Name;
+
+
+}
+<link href="~/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+<link href="~/css/site.css" rel="stylesheet" />
+
+<title>@ViewData["Title"]</title>
+
+<style type="text/css">
+    body {
+        margin: 8px !important;
+        padding-top: 10px !important;
+    }
+
+    .text-bold {
+        font-weight: bold !important;
+    }
+
+    .panel-heading {
+        background-color: #f5f5f5 !important;
+        font-size: 12px;
+    }
+
+    .panel-body {
+        font-size: 10px;
+    }
+
+    table.table {
+        border: 1px solid lightgrey;
+    }
+
+    table.table-bordered td,
+    .table-bordered th {
+        border: 1px solid lightgrey;
+    }
+
+    .table td, .table th, pre {
+        font-size: 14px;
+        page-break-before: avoid;
+        page-break-inside: avoid;
+        page-break-after: avoid;
+    }
+
+
+    .table th {
+        background-color: #f5f5f5 !important;
+    }
+
+    pre {
+        page-break-before: avoid;
+        page-break-inside: avoid;
+        page-break-after: avoid;
+    }
+</style>
+
+<div class="page-title">Invoice</div>
+
+<partial name="_InvoiceBodyPartial" model="Model.ClientInvoice" />
+
+
