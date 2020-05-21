@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using iTech.Data;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.AspNetCore.Builder;
 
 namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
 {
@@ -22,27 +24,29 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
         [BindProperty]
         public ClientTicketWork ClientTicketWork { get; set; }
 
-        public async Task<IActionResult> OnGetAsync(int? rClientTicketWorkId, int rCompanyId, int rClientId, int rClientTicketId)
+        public bool Locked { get; set; } = false;
+
+        public async Task<IActionResult> OnGetAsync(int rClientTicketWorkId, int rCompanyId, int rClientId, int rClientTicketId)
         {
-            if (rClientTicketWorkId == null)
-            {
-                return NotFound();
-            }
+            Locked = await new ClientInvoiceWorksRepo(_context).CheckWorkIsLocked(rClientTicketWorkId);
 
-            ClientTicketWork = await _context.ClientTicketWorks
-                .Include(c => c.ApplicationUser)
-                .Include(c => c.ClientTicket)
-                .Include(c => c.ClientRate)
-                .Include(c => c.ClientRate.CompanyRate)
-                .FirstOrDefaultAsync(m => m.ClientTicketWorkId == rClientTicketWorkId);
-
-            if (ClientTicketWork == null)
+            if (!Locked)
             {
-                return NotFound();
+                ClientTicketWork = await _context.ClientTicketWorks
+                    .Include(c => c.ApplicationUser)
+                    .Include(c => c.ClientTicket)
+                    .Include(c => c.ClientRate)
+                    .Include(c => c.ClientRate.CompanyRate)
+                    .FirstOrDefaultAsync(m => m.ClientTicketWorkId == rClientTicketWorkId);
+
+                if (ClientTicketWork == null)
+                {
+                    return NotFound();
+                }
+                //ViewData["UserId"] = new SelectList(_context.Users, "Id", "Id");
+                //ViewData["ClientTicketId"] = new SelectList(_context.ClientTickets, "ClientTicketId", "Name");
+                ViewData["ClientRateId"] = new Global(_context).GetClientRatesSelectListByClientId(rClientId);
             }
-            //ViewData["UserId"] = new SelectList(_context.Users, "Id", "Id");
-            //ViewData["ClientTicketId"] = new SelectList(_context.ClientTickets, "ClientTicketId", "Name");
-            ViewData["ClientRateId"] = new Global(_context).GetClientRatesSelectListByClientId(rClientId);
             return Page();
         }
 

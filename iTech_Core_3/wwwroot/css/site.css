@@ -254,12 +254,19 @@ li:empty {
 }
 
 table {
+    page-break-inside: auto
 }
 
-    table.table {
-        border: 5px solid lightskyblue;
-        border-top: 1px solid lightskyblue;
-    }
+
+table tr {
+    page-break-inside: auto;
+    page-break-after: auto;
+}
+
+table.table {
+    border: 5px solid lightskyblue;
+    border-top: 1px solid lightskyblue;
+}
 
     table th {
         background-color: lightskyblue !important;

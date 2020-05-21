@@ -17,6 +17,22 @@ namespace iTech.Data
             _context = context;
         }
 
+        public async Task<bool> CheckWorkIsLocked(int ClientTicketWorkId)
+        {
+
+            bool locked = true;
+
+            var clientInvoiceWork = await _context.ClientInvoiceWorks
+                .Where(c => c.ClientTicketWorkId == ClientTicketWorkId)
+                .Where(c => c.ClientInvoice.Locked == true || c.ClientInvoice.Billed == true)
+                .SingleOrDefaultAsync();
+
+            if (clientInvoiceWork == null) locked = false;
+
+            return locked;
+        }
+
+
         public async Task<bool> ClearInvoiceWork(int invoiceid)
         {
             bool completed = false;

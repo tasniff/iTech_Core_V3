@@ -20,15 +20,53 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
 
         public IList<ClientTicketWork> ClientTicketWork { get;set; }
 
+        public bool ShowTicket { get; set; } = true;
+
         public async Task OnGetAsync(int rCompanyId, int rClientId, int rClientTicketId)
         {
-            ClientTicketWork = await _context.ClientTicketWorks
-                .Include(c => c.ApplicationUser)
-                .Include(c => c.ClientTicket)
-                .Include(c => c.ClientRate)
-                .Include(c => c.ClientRate.CompanyRate)
-                .Where(c => c.ClientTicketId == rClientTicketId)
-                .ToListAsync();
+            if (rClientTicketId > 0)
+            {
+
+
+                ClientTicketWork = await _context.ClientTicketWorks
+                    .Include(c => c.ApplicationUser)
+                    .Include(c => c.ClientTicket)
+                    .Include(c => c.ClientTicket.Client)
+                    .Include(c => c.ClientRate)
+                    .Include(c => c.ClientRate.CompanyRate)
+                    .Where(c => c.ClientTicketId == rClientTicketId)
+                    .OrderByDescending(c => c.ClientTicketId)
+                    .ThenByDescending(c => c.DateWorkDone)
+                    .ToListAsync();
+                ShowTicket = false;
+
+            }
+            else if (rClientId > 0)
+            {
+                ClientTicketWork = await _context.ClientTicketWorks
+                    .Include(c => c.ApplicationUser)
+                    .Include(c => c.ClientTicket)
+                    .Include(c => c.ClientTicket.Client)
+                    .Include(c => c.ClientRate)
+                    .Include(c => c.ClientRate.CompanyRate)
+                    .Where(c => c.ClientTicket.ClientId == rClientId)
+                    .OrderByDescending(c => c.ClientTicketId)
+                    .ThenByDescending(c => c.DateWorkDone)
+                    .ToListAsync();
+            }
+            else if (rCompanyId > 0)
+            {
+                ClientTicketWork = await _context.ClientTicketWorks
+                    .Include(c => c.ApplicationUser)
+                    .Include(c => c.ClientTicket)
+                    .Include(c => c.ClientTicket.Client)
+                    .Include(c => c.ClientRate)
+                    .Include(c => c.ClientRate.CompanyRate)
+                    .Where(c => c.ClientTicket.Client.CompanyId == rCompanyId)
+                    .OrderByDescending(c => c.ClientTicketId)
+                    .ThenByDescending(c => c.DateWorkDone)
+                    .ToListAsync();
+            }
         }
     }
 }

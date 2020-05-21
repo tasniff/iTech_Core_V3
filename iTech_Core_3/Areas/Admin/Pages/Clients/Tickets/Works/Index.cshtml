@@ -26,9 +26,16 @@
         @foreach (var item in Model.ClientTicketWork) {
         <tr>
             <td>
-                <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketWorkId="@item.ClientTicketWorkId" class="btn btn-sm btn-primary">Details</a>
+                <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketWorkId="@item.ClientTicketWorkId" class="btn btn-sm btn-success">Details</a>
             </td>
             <td>
+                @if (Model.ShowTicket) {
+                <div class="font-weight-bold">
+                    <a asp-page="/Clients/Tickets/Works/Index" asp-route-rCompanyId="@item.ClientTicket.Client.CompanyId" asp-route-rCLientId="@item.ClientTicket.ClientId"
+                       asp-route-rClientTicketId="@item.ClientTicketId">@Html.DisplayFor(modelItem => item.ClientTicket.Name)</a>
+                </div>
+                <hr />
+                }
                 <div class="font-weight-bold">@Html.DisplayFor(modelItem => item.Summary)</div>
                 <hr />
                 <div><span class="pre-line">@Html.DisplayFor(modelItem => item.Notes)</span></div>

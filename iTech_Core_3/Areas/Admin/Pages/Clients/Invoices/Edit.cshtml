@@ -34,64 +34,100 @@ else
                 <input type="hidden" asp-for="ClientInvoice.ClientInvoiceId" />
                 <input type="hidden" asp-for="ClientInvoice.Locked" />
 
-                <div class="form-group form-check">
-                    <label class="form-check-label">
-                        <input class="form-check-input" asp-for="ClientInvoice.Disabled" /> @Html.DisplayNameFor(model => model.ClientInvoice.Disabled)
-                    </label>
-                </div>
-                <div class="form-group form-check">
-                    <label class="form-check-label">
-                        <input class="form-check-input" asp-for="ClientInvoice.Billed" /> @Html.DisplayNameFor(model => model.ClientInvoice.Billed)
-                    </label>
-                </div>
-                <div class="form-group">
-                    <label asp-for="ClientInvoice.ClientId" class="control-label"></label>
-                    <select asp-for="ClientInvoice.ClientId" class="form-control" asp-items="ViewBag.ClientId"></select>
-                    <span asp-validation-for="ClientInvoice.ClientId" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="ClientInvoice.Date" class="control-label"></label>
-                    <input asp-for="ClientInvoice.Date" class="form-control" />
-                    <span asp-validation-for="ClientInvoice.Date" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="ClientInvoice.Name" class="control-label"></label>
-                    <input asp-for="ClientInvoice.Name" class="form-control" />
-                    <span asp-validation-for="ClientInvoice.Name" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="ClientInvoice.StartDate" class="control-label"></label>
-                    <input asp-for="ClientInvoice.StartDate" class="form-control" />
-                    <span asp-validation-for="ClientInvoice.StartDate" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="ClientInvoice.EndDate" class="control-label"></label>
-                    <input asp-for="ClientInvoice.EndDate" class="form-control" />
-                    <span asp-validation-for="ClientInvoice.EndDate" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="ClientInvoice.ClientAddress" class="control-label"></label>
-                    <select asp-for="ClientInvoice.ClientAddressId" class="form-control" asp-items="ViewBag.ClientAddressId"></select>
-                    <span asp-validation-for="ClientInvoice.ClientAddressId" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="ClientInvoice.CompanyAddress" class="control-label"></label>
-                    <select asp-for="ClientInvoice.CompanyAddressId" class="form-control" asp-items="ViewBag.CompanyAddressId"></select>
-                    <span asp-validation-for="ClientInvoice.CompanyAddressId" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="ClientInvoice.DateCreated" class="control-label"></label>
-                    <input asp-for="ClientInvoice.DateCreated" class="form-control" readonly="readonly" />
-                    <span asp-validation-for="ClientInvoice.DateCreated" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <label asp-for="ClientInvoice.DateModified" class="control-label"></label>
-                    <input asp-for="ClientInvoice.DateModified" class="form-control" disabled="disabled" />
-                    <span asp-validation-for="ClientInvoice.DateModified" class="text-danger"></span>
-                </div>
-                <div class="form-group">
-                    <input type="submit" value="Save" class="btn btn-success" />
-                </div>
+                @if (Model.ClientInvoice.Locked)
+                {
+                    <input type="hidden" asp-for="ClientInvoice.Disabled" />
+                    <input type="hidden" asp-for="ClientInvoice.ClientId" />
+                    <input type="hidden" asp-for="ClientInvoice.Date" />
+                    <input type="hidden" asp-for="ClientInvoice.Name" />
+                    <input type="hidden" asp-for="ClientInvoice.StartDate" />
+                    <input type="hidden" asp-for="ClientInvoice.EndDate" />
+                    <input type="hidden" asp-for="ClientInvoice.ClientAddressId" />
+                    <input type="hidden" asp-for="ClientInvoice.CompanyAddressId" />
+                    <input type="hidden" asp-for="ClientInvoice.DateCreated" />
+                    if (Model.ClientInvoice.Billed)
+                    {
+                        <input type="hidden" asp-for="ClientInvoice.Billed" />
+                    }
+                    else
+                    {
+                        <div class="form-group form-check">
+                            <label class="form-check-label">
+                                <input class="form-check-input" asp-for="ClientInvoice.Billed" /> @Html.DisplayNameFor(model => model.ClientInvoice.Billed)
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <input type="submit" value="Save" class="btn btn-success" />
+                        </div>
+
+                    }
+                }
+                else
+                {
+                    <div class="form-group form-check">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="ClientInvoice.Disabled" /> @Html.DisplayNameFor(model => model.ClientInvoice.Disabled)
+                        </label>
+                    </div>
+                    <div class="form-group form-check">
+                        <label class="form-check-label">
+                            <input class="form-check-input" asp-for="ClientInvoice.Billed" /> @Html.DisplayNameFor(model => model.ClientInvoice.Billed)
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ClientInvoice.ClientId" class="control-label"></label>
+                        <select asp-for="ClientInvoice.ClientId" class="form-control" asp-items="ViewBag.ClientId" disabled></select>
+                        <span asp-validation-for="ClientInvoice.ClientId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ClientInvoice.Date" class="control-label"></label>
+                        <input asp-for="ClientInvoice.Date" class="form-control" />
+                        <span asp-validation-for="ClientInvoice.Date" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ClientInvoice.Name" class="control-label"></label>
+                        <input asp-for="ClientInvoice.Name" class="form-control" />
+                        <span asp-validation-for="ClientInvoice.Name" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ClientInvoice.StartDate" class="control-label"></label>
+                        <input asp-for="ClientInvoice.StartDate" class="form-control" />
+                        <span asp-validation-for="ClientInvoice.StartDate" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ClientInvoice.EndDate" class="control-label"></label>
+                        <input asp-for="ClientInvoice.EndDate" class="form-control" />
+                        <span asp-validation-for="ClientInvoice.EndDate" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ClientInvoice.ClientAddress" class="control-label"></label>
+                        <select asp-for="ClientInvoice.ClientAddressId" class="form-control" asp-items="ViewBag.ClientAddressId"></select>
+                        <span asp-validation-for="ClientInvoice.ClientAddressId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ClientInvoice.CompanyAddress" class="control-label"></label>
+                        <select asp-for="ClientInvoice.CompanyAddressId" class="form-control" asp-items="ViewBag.CompanyAddressId"></select>
+                        <span asp-validation-for="ClientInvoice.CompanyAddressId" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ClientInvoice.DateCreated" class="control-label"></label>
+                        <input asp-for="ClientInvoice.DateCreated" class="form-control" readonly="readonly" />
+                        <span asp-validation-for="ClientInvoice.DateCreated" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ClientInvoice.DateModified" class="control-label"></label>
+                        <input asp-for="ClientInvoice.DateModified" class="form-control" disabled="disabled" />
+                        <span asp-validation-for="ClientInvoice.DateModified" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="Save" class="btn btn-success" />
+                    </div>
+
+                }
+
+
             </form>
         </div>
     </div>

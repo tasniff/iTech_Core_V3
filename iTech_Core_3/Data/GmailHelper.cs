@@ -1,4 +1,5 @@
-﻿using iTech.Data;
+﻿using iTech.Areas.Admin.Pages.Clients.Invoices;
+using iTech.Data;
 using MailKit;
 using MailKit.Net.Imap;
 using MailKit.Search;
@@ -26,6 +27,8 @@ namespace iTech.Helpers.Mail.Gmail
         public int SkippedCount = 0;
         public int NewTicketCount = 0;
         public int NewMessageCount = 0;
+
+        public string DomainName;
 
         //public List<GmailMessage> SkippedAlreadyExisted = new List<GmailMessage>();
 
@@ -123,6 +126,35 @@ namespace iTech.Helpers.Mail.Gmail
                         gmessage.Date = message.Date.UtcDateTime.AddHours(-7);
                     }
 
+
+                    MailboxAddress fromaddress = null;
+                    foreach (var a in message.From.Mailboxes)
+                    {
+                        fromaddress = a;
+                        break;
+                    }
+
+                    MailboxAddress toaddress = null;
+                    foreach (var a in message.To.Mailboxes)
+                    {
+                        toaddress = a;
+                        break;
+                    }
+
+                    if (ubidogEmailList.Contains(fromaddress.Address))
+                    {
+                        gmessage.Domain = new MailAddress(toaddress.Address).Host;
+                    }
+                    else
+                    {
+                        gmessage.Domain = new MailAddress(fromaddress.Address).Host;
+                    }
+
+                    if (DomainName != null)
+                    {
+                        if (gmessage.Domain != DomainName) continue;
+                    }
+
                     var attachments = message.Attachments.ToList();
 
                     if (attachments.Any())
@@ -137,22 +169,6 @@ namespace iTech.Helpers.Mail.Gmail
                             }
                         }
                         message.Body = multipart;
-                    }
-
-
-
-                    MailboxAddress fromaddress = null;
-                    foreach (var a in message.From.Mailboxes)
-                    {
-                        fromaddress = a;
-                        break;
-                    }
-
-                    MailboxAddress toaddress = null;
-                    foreach (var a in message.To.Mailboxes)
-                    {
-                        toaddress = a;
-                        break;
                     }
 
 
@@ -186,14 +202,6 @@ namespace iTech.Helpers.Mail.Gmail
                     //}
 
 
-                    if (ubidogEmailList.Contains(fromaddress.Address))
-                    {
-                        gmessage.Domain = new MailAddress(toaddress.Address).Host;
-                    }
-                    else
-                    {
-                        gmessage.Domain = new MailAddress(fromaddress.Address).Host;
-                    }
 
                     gmessage.From = String.Join(",", message.From.Mailboxes.ToArray().Distinct());
 

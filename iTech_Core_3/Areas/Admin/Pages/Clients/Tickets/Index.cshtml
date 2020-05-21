@@ -28,8 +28,8 @@
                 <ul class="nav nav-pills">
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false" style="width:125px;">Status</a>
-                        <div class="dropdown-menu">
-                            <a asp-page="Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="">All</a>
+                        <div class="dropdown-menu" style="font-size:10px;">
+                            <a asp-page="Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="">All (Not Closed)</a>
                             <a asp-page="Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="1">New</a>
                             <a asp-page="Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="2">Open</a>
                             <a asp-page="Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="3">Closed</a>

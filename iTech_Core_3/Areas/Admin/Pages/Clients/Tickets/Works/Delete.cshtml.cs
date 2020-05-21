@@ -21,23 +21,27 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
         [BindProperty]
         public ClientTicketWork ClientTicketWork { get; set; }
 
-        public async Task<IActionResult> OnGetAsync(int? rClientTicketWorkId, int rCompanyId, int rClientId, int rClientTicketId)
+        public bool Locked { get; set; } = false;
+
+        public async Task<IActionResult> OnGetAsync(int rClientTicketWorkId, int rCompanyId, int rClientId, int rClientTicketId)
         {
-            if (rClientTicketWorkId == null)
-            {
-                return NotFound();
-            }
+            Locked = await new ClientInvoiceWorksRepo(_context).CheckWorkIsLocked(rClientTicketWorkId);
 
-            ClientTicketWork = await _context.ClientTicketWorks
-                .Include(c => c.ApplicationUser)
-                .Include(c => c.ClientTicket)
-                .Include(c => c.ClientRate)
-                .Include(c => c.ClientRate.CompanyRate)
-                .FirstOrDefaultAsync(m => m.ClientTicketWorkId == rClientTicketWorkId);
-
-            if (ClientTicketWork == null)
+            if (!Locked)
             {
-                return NotFound();
+
+                ClientTicketWork = await _context.ClientTicketWorks
+                    .Include(c => c.ApplicationUser)
+                    .Include(c => c.ClientTicket)
+                    .Include(c => c.ClientRate)
+                    .Include(c => c.ClientRate.CompanyRate)
+                    .FirstOrDefaultAsync(m => m.ClientTicketWorkId == rClientTicketWorkId);
+
+                if (ClientTicketWork == null)
+                {
+                    return NotFound();
+                }
+
             }
             return Page();
         }
@@ -56,7 +60,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
                 _context.ClientTicketWorks.Remove(ClientTicketWork);
                 await _context.SaveChangesAsync();
             }
-        
+
             Global.Display_Message(DisplayMessageResult.Success, DisplayMessages.RecordDeleted);
             return RedirectToPage("./Index", new { rCompanyId = rCompanyId, rClientId = rClientId, rClientTicketId = rClientTicketId });
         }

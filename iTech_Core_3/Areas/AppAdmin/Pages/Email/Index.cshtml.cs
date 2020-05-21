@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using iTech.Data;
 using iTech.Helpers.Mail.Gmail;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
 
 namespace iTech.Areas.AppAdmin.Pages.Email
 {
@@ -21,6 +22,10 @@ namespace iTech.Areas.AppAdmin.Pages.Email
 
         [BindProperty(SupportsGet = true)]
         public bool Preview { get; set; } = false;
+
+        [BindProperty(SupportsGet = true)]
+        [Display(Name = "Domain")]
+        public string DomainName { get; set; }
 
         //private bool Doit = true;
 
@@ -57,6 +62,8 @@ namespace iTech.Areas.AppAdmin.Pages.Email
 
             //DoIt();
 
+            ViewData["ClientDomains"] = new ClientDomainRepo(_context).GetDomainsSelectList(null);
+
             return Page();
         }
 
@@ -68,6 +75,8 @@ namespace iTech.Areas.AppAdmin.Pages.Email
                 return Page();
             }
 
+            ViewData["ClientDomains"] = new ClientDomainRepo(_context).GetDomainsSelectList(null);
+
             DoIt();
 
             return Page();
@@ -77,6 +86,8 @@ namespace iTech.Areas.AppAdmin.Pages.Email
         {
             gmailHelper.CreateTicket = !Preview;
             gmailHelper.DaysToCheck = DateTime.Now.AddDays(-(Days));
+
+            if (DomainName != null) gmailHelper.DomainName = DomainName;
 
 
             gmailHelper.FullProcess();

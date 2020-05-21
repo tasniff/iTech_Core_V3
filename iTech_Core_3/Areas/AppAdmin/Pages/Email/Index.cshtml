@@ -14,6 +14,7 @@
             else
             {
                 <h3 class="text-success">Processed</h3>
+                <div>Domain: @Model.DomainName</div>
             }
             <div class="small">
                 <div>Inbox: @Model.InboxCount</div>
@@ -29,13 +30,19 @@
         </div>
         <div class="col-md-5">
             <form class="form-inline" method="post">
-                <label class="my-1 mr-2" for="inlineFormCustomSelectPref">Days</label>
-                <input class="my-1 mr-sm-2" id="inlineFormCustomSelectPref" asp-for="Days" />
-                <div class="custom-control custom-checkbox my-1 mr-sm-2">
+                <label asp-for="DomainName" class="control-label"></label>:
+                <select asp-for="DomainName" class="form-control" asp-items="ViewBag.ClientDomains">
+                    <option value="">-- Filter Domain ---</option>
+                </select>
+                &nbsp;
+                <label class="control-label" asp-for="Days">Days</label>:
+                <input class="form-control" asp-for="Days" />
+                &nbsp;
+                <div class="custom-control custom-checkbox">
                     <input type="checkbox" class="custom-control-input" id="customControlInline" asp-for="Preview">
-                    <label class="custom-control-label" for="customControlInline">Preview</label>
+                    <label class="custom-control-label" asp-for="Preview">Preview</label>
                 </div>
-
+                &nbsp;
                 <button type="submit" class="btn btn-primary my-1">Submit</button>
             </form>
         </div>

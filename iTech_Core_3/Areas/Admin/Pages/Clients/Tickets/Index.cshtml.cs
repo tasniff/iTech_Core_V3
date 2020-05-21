@@ -45,8 +45,8 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets
                     .Include(c => c.ClientTicketStatus)
                     .Include(c => c.ClientTicketStatus.TicketStatusType)
                     .Where(c => c.Client.CompanyId == rCompanyId)
-                    .OrderBy(c => c.ClientTicketStatus.Order)
-                    .ThenByDescending(c => c.IssueDate)
+                    //.OrderBy(c => c.ClientTicketStatus.Order)
+                    .OrderByDescending(c => c.IssueDate)
                     .ToListAsync();
             }
             else
@@ -56,8 +56,8 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets
                     .Include(c => c.ClientTicketStatus)
                     .Include(c => c.ClientTicketStatus.TicketStatusType)
                     .Where(c => c.ClientId == rClientId)
-                    .OrderBy(c => c.ClientTicketStatus.Order)
-                    .ThenByDescending(c => c.IssueDate)
+                    //.OrderBy(c => c.ClientTicketStatus.Order)
+                    .OrderByDescending(c => c.IssueDate)
                     .ToListAsync();
             }
 
