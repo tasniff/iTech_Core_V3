@@ -94,7 +94,8 @@ namespace iTech.Data
                 entity.Property(e => e.ClientTicketId).UseIdentityColumn();
                 entity.HasOne(e => e.Client).WithMany(e => e.ClientTickets).HasForeignKey(e => e.ClientId);
                 entity.HasOne(e => e.ClientTicketStatus).WithMany(e => e.ClientTickets).HasForeignKey(e => e.ClientTicketStatusId);
-                entity.HasMany(e => e.ClientTicketWorks).WithOne(e => e.ClientTicket).OnDelete(DeleteBehavior.Cascade);
+                entity.HasMany(e => e.ClientTicketWorks).WithOne(e => e.ClientTicket).OnDelete(DeleteBehavior.Restrict);
+                entity.HasMany(e => e.ClientTicketEmails).WithOne(e => e.ClientTicket).OnDelete(DeleteBehavior.Cascade);
                 entity.HasOne(e => e.Owner).WithMany(e => e.ClientTickets).HasForeignKey(e => e.CreatorUserId);
             });
 

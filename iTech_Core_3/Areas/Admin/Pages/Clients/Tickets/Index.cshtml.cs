@@ -11,7 +11,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets
 {
     public class IndexModel : PageModel
     {
-        private readonly iTech.Data.ApplicationDbContext _context;
+        public readonly iTech.Data.ApplicationDbContext _context;
 
         public IndexModel(iTech.Data.ApplicationDbContext context)
         {
@@ -72,7 +72,8 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets
                 ClientTicket = ClientTicket.Where(c => c.ClientTicketStatus.TicketStatusTypeId != 3).ToList();
             }
 
-            Pager = new Pager(ClientTicket.Count(), rPage);
+            Pager = new Pager(ClientTicket.Count(), rPage, 50);
+
 
             ClientTicket = ClientTicket.Skip((Pager.CurrentPage - 1) * Pager.PageSize).Take(Pager.PageSize).ToList();
 

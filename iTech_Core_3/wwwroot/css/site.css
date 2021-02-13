@@ -337,7 +337,7 @@ a:hover {
 
 
 textarea {
-    min-height: 150px;
+    min-height: 200px;
 }
 
 
@@ -364,6 +364,10 @@ textarea {
     background-color: lightgray;
 }
 
+.badge-bad-ticket {
+    background-color: lightcoral;
+}
+
 .badge-ticket-status {
     padding: 4px 8px !important;
     border: 1px black solid;
@@ -380,3 +384,6 @@ textarea {
 }
 
 
+tr.bad-ticket {
+    background-color: lightpink !important;
+}

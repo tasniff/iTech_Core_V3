@@ -143,56 +143,61 @@
 <div style="page-break-after:always">&nbsp;</div>
 
 
+@if (Model.ClientInvoiceWorks != null)
+{
 
-<div class="card">
-    <div class="card-header">
-        <div class="text-bold">Work Summary</div>
-    </div>
-
-    <div class="card-body">
-        <div class="card-text">
-            <table class="table table-condensed table-bordered work">
-                <tr>
-                    <th>Details</th>
-                    <th>Hours</th>
-                </tr>
-                @foreach (var item in Model.ClientInvoiceWorks.OrderByDescending(c => c.ClientTicketWork.ClientTicket.ClientTicketId).ThenByDescending(c => c.ClientTicketWork.DateWorkDone))
-                {
-                    HoursTotal += item.ClientTicketWork.Hours;
-                    string notes = item.ClientTicketWork.Notes;
-
-                    if (notes != null)
-                    {
-
-                        notes = Regex.Replace(notes, "\n\r", "\n");
-                        notes = Regex.Replace(notes, "\n{3}", "\n");
-                    }
-
-
-                    <tr>
-                        <td style="word-wrap:break-word; overflow:hidden">
-                            <div class="text-bold invoice-work-summary-ticket-name">@item.ClientTicketWork.ClientTicket.Name</div>
-                            <div class="text-bold small">@item.ClientTicketWork.Summary</div>
-                            <div class="pre-line small">@notes</div>
-                        </td>
-                        <td>
-                            <div>@item.ClientTicketWork.Hours</div>
-                            <div class="small">
-                                <div>@item.ClientTicketWork.DateWorkDone.ToShortDateString()</div>
-                                <div>@item.ClientTicketWork.ClientRate.Name</div>
-                                <div>@item.ClientTicketWork.ApplicationUser.Email</div>
-                            </div>
-                        </td>
-                    </tr>
-                }
-                <tr>
-                    <th class="text-right">Hours Total:</th>
-                    <th>@String.Format("{0:0.00}", @HoursTotal)</th>
-                </tr>
-            </table>
+    <div class="card">
+        <div class="card-header">
+            <div class="text-bold">Work Summary</div>
         </div>
+
+        <div class="card-body">
+            <div class="card-text">
+                <table class="table table-condensed table-bordered work">
+                    <tr>
+                        <th>Details</th>
+                        <th>Hours</th>
+                    </tr>
+
+                    @foreach (var item in Model.ClientInvoiceWorks.OrderByDescending(c => c.ClientTicketWork.ClientTicket.ClientTicketId).ThenByDescending(c => c.ClientTicketWork.DateWorkDone))
+                    {
+                        HoursTotal += item.ClientTicketWork.Hours;
+                        string notes = item.ClientTicketWork.Notes;
+
+                        if (notes != null)
+                        {
+
+                            notes = Regex.Replace(notes, "\n\r", "\n");
+                            notes = Regex.Replace(notes, "\n{3}", "\n");
+                        }
+
+
+                        <tr>
+                            <td style="word-wrap:break-word; overflow:hidden">
+                                <div class="text-bold invoice-work-summary-ticket-name">@item.ClientTicketWork.ClientTicket.Name</div>
+                                <div class="text-bold small">@item.ClientTicketWork.Summary</div>
+                                <div class="pre-line small">@notes</div>
+                            </td>
+                            <td>
+                                <div>@item.ClientTicketWork.Hours</div>
+                                <div class="small">
+                                    <div>@item.ClientTicketWork.DateWorkDone.ToShortDateString()</div>
+                                    <div>@item.ClientTicketWork.ClientRate.Name</div>
+                                    <div>@item.ClientTicketWork.ApplicationUser.Email</div>
+                                </div>
+                            </td>
+                        </tr>
+
+                    }
+                    <tr>
+                        <th class="text-right">Hours Total:</th>
+                        <th>@String.Format("{0:0.00}", @HoursTotal)</th>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+
     </div>
 
-
-</div>
-
+}

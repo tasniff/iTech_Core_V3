@@ -2,6 +2,7 @@
 @model iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.IndexModel
 
 @{
+    //        public iTech.Data.ApplicationDbContext context = new iTech.Data.ApplicationDbContext();
     ViewData["Title"] = "Client Tickets";
 }
 
@@ -40,6 +41,9 @@
             <th>
                 @Html.DisplayNameFor(model => model.ClientTicket[0].Name)
             </th>
+            <th>
+                Counts
+            </th>
             <th class="fit">Options</th>
         </tr>
     </thead>
@@ -48,6 +52,12 @@
         {
             string trclass = string.Empty;
             string badgecolor = string.Empty;
+
+            int emailCount = @Model._context.ClientTicketEmails.Where(a => a.ClientTicketId == item.ClientTicketId).Count();
+            int workCount = @Model._context.ClientTicketWorks.Where(a => a.ClientTicketId == item.ClientTicketId).Count();
+
+
+
             if (item.ClientTicketStatus.TicketStatusTypeId == 1)
             {
                 badgecolor = "badge-new";
@@ -63,6 +73,14 @@
                 badgecolor = "badge-closed";
                 //trclass = "ticket-status-closed";
             }
+
+
+            if (emailCount == 0 & workCount == 0)
+            {
+                badgecolor = "badge-bad-ticket";
+            }
+
+
             <tr class="@trclass">
                 <td class="fit">
                     <div><span class="badge badge-ticket-status @badgecolor">@Html.DisplayFor(modelItem => item.ClientTicketStatus.Name)</span></div>
@@ -71,6 +89,10 @@
                     <div class="small"><a asp-page="./Index" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rStatus="">@Html.DisplayFor(modelItem => item.Client.Name)</a></div>
                     <div class="font-weight-bold">@Html.DisplayFor(modelItem => item.Name)</div>
                     <div class="small">@Html.DisplayFor(modelItem => item.IssueDate)</div>
+                </td>
+                <td class="small">
+                    <div>Emails: @emailCount</div>
+                    <div>Work: @workCount</div>
                 </td>
                 <td class="fit">
                     <ul class="nav nav-pills">

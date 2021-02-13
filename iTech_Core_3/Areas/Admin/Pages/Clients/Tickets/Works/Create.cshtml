@@ -5,6 +5,7 @@
     ViewData["Title"] = "ClientTicketWork (Create)";
 }
 
+
 <div class="page-title">@ViewData["Title"]</div>
 
 <div class="row">
@@ -51,3 +52,10 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
+
+
+<style type="text/css">
+    textarea {
+        min-height: 500px !important;
+    }
+</style>
