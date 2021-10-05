@@ -72,7 +72,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets
                 ClientTicket = ClientTicket.Where(c => c.ClientTicketStatus.TicketStatusTypeId != 3).ToList();
             }
 
-            Pager = new Pager(ClientTicket.Count(), rPage, 50);
+            Pager = new Pager(ClientTicket.Count(), rPage, 100);
 
 
             ClientTicket = ClientTicket.Skip((Pager.CurrentPage - 1) * Pager.PageSize).Take(Pager.PageSize).ToList();

@@ -3,13 +3,42 @@
 
 @{
     ViewData["Title"] = "ClientTicketWork";
+    double totalHours = 0;
 }
 
 <div class="page-title">@ViewData["Title"]</div>
 
+
 <p>
     <a asp-page="Create" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-primary">New ClientTicketWork</a>
 </p>
+
+<hr />
+
+<form>
+    <div class="row">
+        <div class="col">
+            <div class="input-group flex-nowrap">
+                <span class="input-group-text" id="addon-wrapping">Start Date</span>
+                <input type="date" name="sStartDate" id="sStartDate" class="form-control" placeholder="Start Date" aria-label="StartDate" aria-describedby="addon-wrapping" value="@ViewData["sStartDate"]">
+            </div>
+        </div>
+        <div class="col">
+            <div class="input-group flex-nowrap">
+                <span class="input-group-text" id="addon-wrapping">End Date</span>
+                <input type="date" name="sEndDate" id="sEndDate" class="form-control" placeholder="End Date" aria-label="End Date" aria-describedby="addon-wrapping" value="@ViewData["sEndDate"]">
+            </div>
+        </div>
+        <div class="col">
+            <input type="submit" name="submit"/>
+
+        </div>
+    </div>
+</form>
+
+<hr />
+
+
 <table class="table table-sm table-striped table-bordered">
     <thead>
         <tr>
@@ -23,30 +52,48 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var item in Model.ClientTicketWork) {
-        <tr>
-            <td>
-                <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketWorkId="@item.ClientTicketWorkId" class="btn btn-sm btn-success">Details</a>
-            </td>
-            <td>
-                @if (Model.ShowTicket) {
-                <div class="font-weight-bold">
-                    <a asp-page="/Clients/Tickets/Works/Index" asp-route-rCompanyId="@item.ClientTicket.Client.CompanyId" asp-route-rCLientId="@item.ClientTicket.ClientId"
+        @foreach (var item in Model.ClientTicketWork)
+        {
+            totalHours += item.Hours;
+            <tr>
+                <td>
+                    <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientTicketWorkId="@item.ClientTicketWorkId" class="btn btn-sm btn-success">Details</a>
+                </td>
+                <td>
+                    @if (Model.ShowTicket)
+                    {
+                        <div class="font-weight-bold">
+                            <a asp-page="/Clients/Tickets/Works/Index" asp-route-rCompanyId="@item.ClientTicket.Client.CompanyId" asp-route-rCLientId="@item.ClientTicket.ClientId"
                        asp-route-rClientTicketId="@item.ClientTicketId">@Html.DisplayFor(modelItem => item.ClientTicket.Name)</a>
-                </div>
-                <hr />
-                }
-                <div class="font-weight-bold">@Html.DisplayFor(modelItem => item.Summary)</div>
-                <hr />
-                <div><span class="pre-line">@Html.DisplayFor(modelItem => item.Notes)</span></div>
-            </td>
-            <td>
-                <div>@Html.DisplayFor(modelItem => item.Hours)</div>
-                <div class="small">@Html.DisplayFor(modelItem => item.DateWorkDone)</div>
-                <div class="small">@Html.DisplayFor(modelItem => item.ClientRate.Name)</div>
-                <div class="small">@Html.DisplayFor(modelItem => item.ApplicationUser.UserName)</div>
+                        </div>
+                        <hr />
+                    }
+                    <div class="font-weight-bold">@Html.DisplayFor(modelItem => item.Summary)</div>
+                    <hr />
+                    <div><span class="pre-line">@Html.DisplayFor(modelItem => item.Notes)</span></div>
+                </td>
+                <td>
+                    <div>@Html.DisplayFor(modelItem => item.Hours)</div>
+                    <div class="small">@Html.DisplayFor(modelItem => item.DateWorkDone)</div>
+                    <div class="small">@Html.DisplayFor(modelItem => item.ClientRate.Name)</div>
+                    <div class="small">@Html.DisplayFor(modelItem => item.ApplicationUser.UserName)</div>
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="3" class="font-weight-bold text-right">
+                Total: @totalHours
             </td>
         </tr>
-    }
-    </tbody>
+    </tfoot>
 </table>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $("#sStartDate").datepicker();
+        $("#sEndDate").datepicker();
+    });
+</script>
