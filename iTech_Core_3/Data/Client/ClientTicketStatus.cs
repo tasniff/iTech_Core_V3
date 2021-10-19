@@ -21,6 +21,9 @@ namespace iTech.Data
         [Display(Name = "Disabled")]
         public bool Disabled { get; set; }
 
+        [Display(Name = "Default")]
+        public bool IsDefault { get; set; }
+
         public int TicketStatusTypeId { get; set; }
 
         [Required]

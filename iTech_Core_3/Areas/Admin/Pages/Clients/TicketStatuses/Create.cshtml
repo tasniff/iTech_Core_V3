@@ -19,6 +19,11 @@
                     <input class="form-check-input" asp-for="ClientTicketStatus.Disabled" /> @Html.DisplayNameFor(model => model.ClientTicketStatus.Disabled)
                 </label>
             </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="ClientTicketStatus.IsDefault" /> @Html.DisplayNameFor(model => model.ClientTicketStatus.IsDefault)
+                </label>
+            </div>
             <div class="form-group">
                 <label asp-for="ClientTicketStatus.ClientId" class="control-label"></label>
                 <select asp-for="ClientTicketStatus.ClientId" class="form-control" asp-items="ViewBag.ClientId"></select>

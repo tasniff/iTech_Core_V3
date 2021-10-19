@@ -2,7 +2,7 @@
 @model iTech.Admin.Pages.Clients.Tickets.Emails.IndexModel
 
 @{
-    ViewData["Title"] = "ClientTicketNote";
+    ViewData["Title"] = "Emails (Ticket)";
 }
 
 <div class="page-title">@ViewData["Title"]</div>
@@ -36,7 +36,7 @@
         <div class="card-body">
             <div class="card-text">
                 <div class="small">
-                    <div>Date: @Html.DisplayFor(modelItem => item.Date)</div>
+                    <div>Date: @item.Date.DayOfWeek @Html.DisplayFor(modelItem => item.Date)</div>
                     <div>MessageId: @Html.DisplayFor(modelItem => item.MessageId)</div>
                     <div>From: @Html.DisplayFor(modelItem => item.From)</div>
                     <div>To: @Html.DisplayFor(modelItem => item.To)</div>

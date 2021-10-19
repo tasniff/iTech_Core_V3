@@ -39,6 +39,9 @@
                 </ul>
             </th>
             <th>
+                @Html.DisplayNameFor(model => model.ClientTicket[0].Client.Name)
+            </th>
+            <th>
                 @Html.DisplayNameFor(model => model.ClientTicket[0].Name)
             </th>
             <th>
@@ -56,21 +59,26 @@
             int emailCount = @Model._context.ClientTicketEmails.Where(a => a.ClientTicketId == item.ClientTicketId).Count();
             int workCount = @Model._context.ClientTicketWorks.Where(a => a.ClientTicketId == item.ClientTicketId).Count();
 
-
+            int? closedClientTicketStatusId = null;
+            int? newClientTicketStatusId = null;
 
             if (item.ClientTicketStatus.TicketStatusTypeId == 1)
             {
                 badgecolor = "badge-new";
+                closedClientTicketStatusId = Model._context.ClientTicketStatuses.Where(m => m.TicketStatusTypeId == 3).Where(m => m.IsDefault).Select(m => m.ClientTicketStatusId).SingleOrDefault();
                 //trclass = "ticket-status-new";
             }
             else if (item.ClientTicketStatus.TicketStatusTypeId == 2)
             {
                 badgecolor = "badge-open";
+                closedClientTicketStatusId = Model._context.ClientTicketStatuses.Where(m => m.TicketStatusTypeId == 3).Where(m => m.IsDefault).Select(m => m.ClientTicketStatusId).SingleOrDefault();
                 //trclass = "ticket-status-open";
             }
             else
             {
                 badgecolor = "badge-closed";
+                newClientTicketStatusId = Model._context.ClientTicketStatuses.Where(m => m.TicketStatusTypeId == 1).Where(m => m.IsDefault).Select(m => m.ClientTicketStatusId).SingleOrDefault();
+
                 //trclass = "ticket-status-closed";
             }
 
@@ -87,27 +95,29 @@
                 </td>
                 <td>
                     <div class="small"><a asp-page="./Index" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rStatus="">@Html.DisplayFor(modelItem => item.Client.Name)</a></div>
+                </td>
+                <td>
                     <div class="font-weight-bold">@Html.DisplayFor(modelItem => item.Name)</div>
-                    <div class="small">@Html.DisplayFor(modelItem => item.IssueDate)</div>
+                    <div class="small">@item.IssueDate.DayOfWeek @Html.DisplayFor(modelItem => item.IssueDate)</div>
                 </td>
                 <td class="small">
-                    <div>Emails: @emailCount</div>
-                    <div>Work: @workCount</div>
+                    <div><a asp-page="./Emails/Index" class="ddropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" title="Email">Emails</a>: @emailCount</div>
+                    <div><a asp-page="./Works/Index" class="ddropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" title="Work">Work</a>: @workCount</div>
                 </td>
-                <td class="fit">
-                    <ul class="nav nav-pills">
+                <td class="fit small">
+                    @*                    <ul class="nav nav-pills">
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false" style="width:150px">Select</a>
-                            <div class="dropdown-menu">
-                                <a asp-page="./Emails/Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" title="Email">Emails</a>
-                                <a asp-page="./Works/Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" title="Work">Work</a>
-                                <div class="dropdown-divider"></div>
-                                <a asp-page="./Details" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" title="Details">Details</a>
-                                @*<a asp-page="./Notes/Index" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" title="Notes"></a>*@
-                            </div>
+                        <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false" style="width:150px">Select</a>
+                        <div class="dropdown-menu">
+                    *@
+                    <div>
+                        [<a asp-page="./Details" class="ddropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" title="Details">Details</a>]
+                    </div>
+                    @*<a asp-page="./Notes/Index" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" title="Notes"></a>*@
+                    @*                          </div>
                         </li>
-                    </ul>
-
+                        </ul>
+                    *@
                 </td>
 
             </tr>
