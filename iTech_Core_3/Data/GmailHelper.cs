@@ -76,7 +76,8 @@ namespace iTech.Helpers.Mail.Gmail
             {
                 client.ServerCertificateValidationCallback = (s, c, ch, e) => true;
                 client.Connect("imap.gmail.com", 993, SecureSocketOptions.SslOnConnect);
-                client.Authenticate("support@ubidog.com", "nutvefacdwtfrwsx");
+                //client.Authenticate("support@ubidog.com", "nutvefacdwtfrwsx");
+                client.Authenticate("support@ubidog.com", "aqbirdymfitoalxu");
 
                 //mailclient.Connect("imap.gmail.com", 993, true);
                 //var oauth2 = new SaslMechanismOAuth2("support@ubidog.com", credential.Token.AccessToken);

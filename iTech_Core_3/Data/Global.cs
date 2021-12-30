@@ -130,7 +130,7 @@ namespace iTech.Data
                 .Where(c => c.Disabled == false)
                 .Where(c => c.StartDate != null)
                 .Where(c => c.StartDate.Value.Date <= DateTime.Today)
-                .Where(c => c.EndDate.Value == null || c.EndDate.Value > DateTime.Today)
+                .Where(c => c.EndDate == null || c.EndDate > DateTime.Today)
                 .OrderBy(c => c.Name)
                 .ToList();
             return new SelectList(rates, "CompanyRateId", "NameForSelect", companyRateId);

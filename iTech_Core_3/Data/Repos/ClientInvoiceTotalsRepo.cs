@@ -27,7 +27,7 @@ namespace iTech.Data
                     ParameterName = "InvoiceId",
                     Value = invoiceid
                 };
-                await _context.Database.ExecuteSqlCommandAsync("EXEC sp_GenerateClientInvoiceTotals @InvoiceId", invParam);
+                await _context.Database.ExecuteSqlRawAsync("EXEC sp_GenerateClientInvoiceTotals @InvoiceId", invParam);
                 completed = true;
             }
             catch

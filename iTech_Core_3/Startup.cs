@@ -36,15 +36,15 @@ namespace iTech
             services.AddMvc(options =>
             {
                 options.Filters.Add(new PageFilters.Filters.GlobalAsyncPageFilter());
-            })
-            .SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
+            });
+            //.SetCompatibilityVersion(CompatibilityVersion.Latest);
 
             services.AddRazorPages()
                 .AddRazorPagesOptions(options =>
                 {
                     options.Conventions.AuthorizeFolder("/", "AppAdmin");
                     options.Conventions.AllowAnonymousToPage("/Index");
-                    options.Conventions.AuthorizeAreaFolder("Identity", "/Account");
+                    //options.Conventions.AuthorizeAreaFolder("Identity", "/Account");
                     options.Conventions.AuthorizeAreaFolder("AppAdmin", "/", "AppAdmin");
                     options.Conventions.AuthorizeAreaFolder("Admin", "/", "AppAdmin");
                     //options.Conventions.AuthorizeAreaFolder("Admin", "/Companies", "CompanyAdmin");
@@ -73,7 +73,7 @@ namespace iTech
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
-                app.UseDatabaseErrorPage();
+                //app.UseDatabaseErrorPage();
             }
             else
             {

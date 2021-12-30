@@ -74,7 +74,7 @@
                 </td>
                 <td>
                     <div>@Html.DisplayFor(modelItem => item.Hours)</div>
-                    <div class="small">@Html.DisplayFor(modelItem => item.DateWorkDone)</div>
+                    <div class="small">@item.DateWorkDone.DayOfWeek @Html.DisplayFor(modelItem => item.DateWorkDone)</div>
                     <div class="small">@Html.DisplayFor(modelItem => item.ClientRate.Name)</div>
                     <div class="small">@Html.DisplayFor(modelItem => item.ApplicationUser.UserName)</div>
                 </td>
