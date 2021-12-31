@@ -1,0 +1,67 @@
+﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Invoices/{rClientInvoiceId}/Totals/Edit"
+@model iTech.Areas.Admin.Pages.Clients.Invoices.Totals.EditModel
+
+@{
+    ViewData["Title"] = "Invoice Totals (Edit)";
+}
+
+
+<hr />
+
+<div class="row">
+    <div class="col-md-3">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ClientInvoiceTotal.ClientInvoiceId" />
+            <input type="hidden" asp-for="ClientInvoiceTotal.ClientRateId" />
+            <div class="form-group">
+                <label asp-for="ClientInvoiceTotal.ClientRateName" class="control-label"></label>
+                <input asp-for="ClientInvoiceTotal.ClientRateName" class="form-control" readonly="readonly" />
+                <span asp-validation-for="ClientInvoiceTotal.ClientRateName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientInvoiceTotal.CompanyRateId" class="control-label"></label>
+                <input asp-for="ClientInvoiceTotal.CompanyRateId" class="form-control" readonly="readonly" />
+                <span asp-validation-for="ClientInvoiceTotal.CompanyRateId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientInvoiceTotal.CompanyRateName" class="control-label"></label>
+                <input asp-for="ClientInvoiceTotal.CompanyRateName" class="form-control" readonly="readonly" />
+                <span asp-validation-for="ClientInvoiceTotal.CompanyRateName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientInvoiceTotal.Quantity" class="control-label"></label>
+                <input asp-for="ClientInvoiceTotal.Quantity" class="form-control" />
+                <span asp-validation-for="ClientInvoiceTotal.Quantity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientInvoiceTotal.CompanyRate" class="control-label"></label>
+                <input asp-for="ClientInvoiceTotal.CompanyRate" class="form-control" readonly="readonly" />
+                <span asp-validation-for="ClientInvoiceTotal.CompanyRate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientInvoiceTotal.Total" class="control-label"></label>
+                <input asp-for="ClientInvoiceTotal.Total" class="form-control"  readonly="readonly" />
+                <span asp-validation-for="ClientInvoiceTotal.Total" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="ClientInvoiceTotal.NoCharge" readonly="readonly" /> @Html.DisplayNameFor(model => model.ClientInvoiceTotal.NoCharge)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClientInvoiceTotal.DateGenerated" class="control-label"></label>
+                <input asp-for="ClientInvoiceTotal.DateGenerated" class="form-control" readonly="readonly" />
+                <span asp-validation-for="ClientInvoiceTotal.DateGenerated" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

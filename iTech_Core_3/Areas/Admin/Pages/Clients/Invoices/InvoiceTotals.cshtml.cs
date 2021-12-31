@@ -18,7 +18,7 @@ namespace iTech.Areas.Admin.Pages.Clients.Invoices
             _context = context;
         }
 
-        public IList<ClientInvoiceTotal> ClientInvoiceTotal { get;set; }
+        public IList<ClientInvoiceTotal> ClientInvoiceTotals { get;set; }
 
         [BindProperty(SupportsGet = true)]
         public int rCompanyId { get; set; }
@@ -31,7 +31,7 @@ namespace iTech.Areas.Admin.Pages.Clients.Invoices
 
         public async Task OnGetAsync()
         {
-            ClientInvoiceTotal = await _context.ClientInvoiceTotals
+            ClientInvoiceTotals = await _context.ClientInvoiceTotals
                 .Include(c => c.ClientInvoice)
                 .Include(c => c.ClientRate)
                 .Where(c => c.ClientInvoiceId == rClientInvoiceId)

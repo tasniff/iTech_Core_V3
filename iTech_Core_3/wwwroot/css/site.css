@@ -9,8 +9,9 @@ html {
 
 body {
     /* Margin bottom by footer height */
-    margin-top: 60px;
+    /*    margin-top: 60px;
     margin-bottom: 60px;
+*/
 }
 
 
@@ -118,8 +119,89 @@ button.accept-policy {
 }
 
 .content {
-    margin-top: 10px;
+    margin-top: 120px;
 }
+
+/**************** Start Layout ****************/
+
+div#header-container {
+    position: fixed;
+    height: 50px;
+    top: 0px;
+    left: 0px;
+    border-bottom: 1px solid black;
+    z-index: 100;
+    width: 100% !important;
+}
+
+div#content-header-container {
+    position: fixed;
+    margin-left: 200px;
+    padding: 10px 10px;
+    width: calc(100% - 200px);
+    z-index: 100;
+}
+
+
+div#sidebar-container {
+    height: 100%; /* 100% Full-height */
+    width: 200px;
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Stay on top */
+    left: 0;
+    background-color: aliceblue;
+    overflow-x: hidden; /* Disable horizontal scroll */
+    /*transition: 0.5s;*/ /* 0.5 second transition effect to slide in the sidebar */
+    border-right: 1px solid black;
+    border-top: 0px solid black;
+    padding: 10px 5px;
+    /*padding-right: 10px;*/
+}
+
+div#sidebar-container, div#content-header-container {
+    top: 50px;
+}
+
+
+div#header-container {
+    background-color: lightskyblue;
+}
+
+
+div#sidebar-container {
+    background-color: aliceblue;
+}
+
+
+/**************** End Layout ****************/
+
+nav > ol.breadcrumb {
+    background: white !important;
+    padding: 10px 10px;
+    margin: 5px 10px;
+    border: 1px solid black;
+    background-color:aliceblue !important;
+    font-weight: bold;
+}
+
+
+div.back-button {
+    position: fixed;
+    left: 15px;
+    bottom: 15px;
+    padding: 5px;
+    border: 1px solid black;
+    background-color: white;
+    border-radius: 5px;
+    z-index: 100;
+}
+
+div.content div.page-title {
+    text-align: right !important;
+    padding: 0px !important;
+}
+
+
 
 .bg-lightskyblue {
     background-color: lightskyblue;
@@ -132,25 +214,7 @@ button.accept-policy {
 .navbar-collapse {
 }
 
-#sidebar {
-    height: 100%; /* 100% Full-height */
-    width: 200px;
-    position: fixed; /* Stay in place */
-    z-index: 1; /* Stay on top */
-    top: 49px;
-    left: 0;
-    background-color: aliceblue;
-    overflow-x: hidden; /* Disable horizontal scroll */
-    /*transition: 0.5s;*/ /* 0.5 second transition effect to slide in the sidebar */
-    border-right: 1px solid black;
-    border-top: 0px solid black;
-    padding: 10px 5px;
-    /*padding-right: 10px;*/
-}
 
-.bg-sidebar {
-    background-color: aliceblue !important;
-}
 
 #content {
     /* transition: margin-left .5s;  If you want a transition effect */
@@ -234,20 +298,13 @@ input.btn {
 
 .pre-line {
     white-space: pre-line;
-    word-break:break-word;
+    word-break: break-word;
 }
 
 li:empty {
     display: none;
 }
 
-.breadcrumb {
-    background: aliceblue !important;
-    padding: 8px 10px;
-    margin: 0;
-    margin-right: 10px;
-    border: 1px solid lightskyblue;
-}
 
 .main {
     padding: 10px;
@@ -258,15 +315,15 @@ table {
 }
 
 
-table tr {
-    page-break-inside: auto;
-    page-break-after: auto;
-}
+    table tr {
+        page-break-inside: auto;
+        page-break-after: auto;
+    }
 
-table.table {
-    border: 5px solid lightskyblue;
-    border-top: 1px solid lightskyblue;
-}
+    table.table {
+        border: 5px solid lightskyblue;
+        border-top: 1px solid lightskyblue;
+    }
 
     table th {
         background-color: lightskyblue !important;

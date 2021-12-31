@@ -1,0 +1,79 @@
+﻿@page
+@model iTech.Areas.Admin.Pages.Clients.Invoices.Totals.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>ClientInvoiceTotal</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoiceTotal.ClientRateName)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoiceTotal.ClientRateName)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoiceTotal.CompanyRateId)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoiceTotal.CompanyRateId)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoiceTotal.CompanyRateName)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoiceTotal.CompanyRateName)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoiceTotal.Quantity)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoiceTotal.Quantity)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoiceTotal.CompanyRate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoiceTotal.CompanyRate)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoiceTotal.Total)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoiceTotal.Total)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoiceTotal.NoCharge)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoiceTotal.NoCharge)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoiceTotal.DateGenerated)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoiceTotal.DateGenerated)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoiceTotal.ClientInvoice)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoiceTotal.ClientInvoice.Name)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.ClientInvoiceTotal.ClientRate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ClientInvoiceTotal.ClientRate.Name)
+        </dd>
+    </dl>
+</div>
+<div>
+    @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |
+    <a asp-page="./Index">Back to List</a>
+</div>

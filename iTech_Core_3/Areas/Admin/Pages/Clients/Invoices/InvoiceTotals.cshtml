@@ -1,4 +1,4 @@
-﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Invoices/{rClientInvoiceId}/Totals"
+﻿@page "/Admin/Companies/{rCompanyId}/Clients/{rClientId}/Invoices/{rClientInvoiceId}/InvoiceTotals"
 @model iTech.Areas.Admin.Pages.Clients.Invoices.InvoiceTotalsModel
 
 @{
@@ -17,39 +17,39 @@
         <tr>
             @*<th></th>*@
             <th>
-                @Html.DisplayNameFor(model => model.ClientInvoiceTotal[0].NoCharge)
+                @Html.DisplayNameFor(model => model.ClientInvoiceTotals[0].NoCharge)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ClientInvoiceTotal[0].ClientRateName)
+                @Html.DisplayNameFor(model => model.ClientInvoiceTotals[0].ClientRateName)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ClientInvoiceTotal[0].CompanyRateId)
+                @Html.DisplayNameFor(model => model.ClientInvoiceTotals[0].CompanyRateId)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ClientInvoiceTotal[0].CompanyRateName)
+                @Html.DisplayNameFor(model => model.ClientInvoiceTotals[0].CompanyRateName)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ClientInvoiceTotal[0].Quantity)
+                @Html.DisplayNameFor(model => model.ClientInvoiceTotals[0].Quantity)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ClientInvoiceTotal[0].CompanyRate)
+                @Html.DisplayNameFor(model => model.ClientInvoiceTotals[0].CompanyRate)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ClientInvoiceTotal[0].Total)
+                @Html.DisplayNameFor(model => model.ClientInvoiceTotals[0].Total)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ClientInvoiceTotal[0].DateGenerated)
+                @Html.DisplayNameFor(model => model.ClientInvoiceTotals[0].DateGenerated)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ClientInvoiceTotal[0].ClientInvoice)
+                @Html.DisplayNameFor(model => model.ClientInvoiceTotals[0].ClientInvoice)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ClientInvoiceTotal[0].ClientRate)
+                @Html.DisplayNameFor(model => model.ClientInvoiceTotals[0].ClientRate)
             </th>
         </tr>
     </thead>
     <tbody>
-        @foreach (var item in Model.ClientInvoiceTotal)
+        @foreach (var item in Model.ClientInvoiceTotals)
         {
             Total += item.Total;
         <tr>

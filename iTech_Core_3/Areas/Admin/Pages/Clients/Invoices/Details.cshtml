@@ -92,7 +92,7 @@
 
     <div class="">
         <a asp-page="./View" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientInvoiceId="@Model.ClientInvoice.ClientInvoiceId" class="btn btn-sm btn-success">View</a>
-        <a asp-page="./InvoiceTotals" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientInvoiceId="@Model.ClientInvoice.ClientInvoiceId" class="btn btn-sm btn-success">Invoice Totals</a>
+        <a asp-page="./Totals/Index" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientInvoiceId="@Model.ClientInvoice.ClientInvoiceId" class="btn btn-sm btn-success">Invoice Totals</a>
         <a asp-page="./Works/Index" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientInvoiceId="@Model.ClientInvoice.ClientInvoiceId" class="btn btn-sm btn-success">Invoice Work</a>
     </div>
     <hr />
