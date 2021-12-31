@@ -9,9 +9,8 @@ html {
 
 body {
     /* Margin bottom by footer height */
-    /*    margin-top: 60px;
-    margin-bottom: 60px;
-*/
+    margin-top: 50px;
+    margin-bottom: 20px;
 }
 
 
@@ -27,15 +26,6 @@ body {
     z-index: 1;*/
 }
 
-.footer {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    white-space: nowrap;
-    background-color: white;
-    line-height: 60px; /* Vertically center the text there */
-    padding-left: 250px;
-}
 
 
 @media (min-width: 768px) {
@@ -120,6 +110,7 @@ button.accept-policy {
 
 .content {
     margin-top: 120px;
+    overflow: visible;
 }
 
 /**************** Start Layout ****************/
@@ -172,6 +163,25 @@ div#sidebar-container {
     background-color: aliceblue;
 }
 
+div#content {
+    /* transition: margin-left .5s;  If you want a transition effect */
+    padding: 5px;
+    margin-left: 200px;
+    z-index: 500;
+    overflow: visible;
+}
+
+
+div#footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    background-color: aliceblue;
+    line-height: 20px; /* Vertically center the text there */
+    padding-left: 250px;
+    z-index: 1000;
+}
 
 /**************** End Layout ****************/
 
@@ -180,7 +190,7 @@ nav > ol.breadcrumb {
     padding: 10px 10px;
     margin: 5px 10px;
     border: 1px solid black;
-    background-color:aliceblue !important;
+    background-color: aliceblue !important;
     font-weight: bold;
 }
 
@@ -188,7 +198,7 @@ nav > ol.breadcrumb {
 div.back-button {
     position: fixed;
     left: 15px;
-    bottom: 15px;
+    bottom: 100px;
     padding: 5px;
     border: 1px solid black;
     background-color: white;
@@ -216,14 +226,6 @@ div.content div.page-title {
 
 
 
-#content {
-    /* transition: margin-left .5s;  If you want a transition effect */
-    padding: 5px;
-    margin-left: 210px;
-}
-
-.content {
-}
 /* Custom
 -------------------------------------------------- */
 
@@ -262,7 +264,8 @@ form {
         padding: 10px;
         background-color: lightyellow;
         border-radius: 5px;
-        width: 100%;
+        min-width: 100% !important;
+        z-index: 500;
     }
 
 
@@ -393,10 +396,18 @@ a:hover {
 }
 
 
-textarea {
-    min-height: 200px;
+.textarea {
+    /*    min-height: 100px;
+*/
+    resize: both !important;
+    max-height: 200px !important;
+    height: 200px !important
 }
 
+.textarea-work-notes {
+    /*    max-height: 100px !important;
+*/
+}
 
 .panel-info {
     border: 1px solid black;

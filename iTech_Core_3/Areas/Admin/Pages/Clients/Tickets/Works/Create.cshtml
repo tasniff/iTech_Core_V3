@@ -6,10 +6,8 @@
 }
 
 
-<div class="page-title">@ViewData["Title"]</div>
-
 <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-6 w-100">
         <form method="post" class="form-panel">
             <div class="text-right">
                 <a asp-page="Index" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-sm btn-primary">Back to ClientTicketWork</a>
@@ -38,7 +36,7 @@
             </div>
             <div class="form-group">
                 <label asp-for="ClientTicketWork.Notes" class="control-label"></label>
-                <textarea asp-for="ClientTicketWork.Notes" class="form-control"></textarea>
+                <textarea asp-for="ClientTicketWork.Notes" class="form-control textarea-work-notes"></textarea>
                 <span asp-validation-for="ClientTicketWork.Notes" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -49,8 +47,12 @@
 </div>
 
 
+
+
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+}
 }
 
 
