@@ -3,6 +3,11 @@
 
 @{
     ViewData["Title"] = "Emails (Ticket)";
+    int count = 1;
+    int @divHeight = 300;
+    string cssHeightValue = divHeight + "px";
+    string emailDivIdBase = "email-body-";
+    string bookmarkDivIdBase = "email-bookmark-";
 }
 
 
@@ -18,21 +23,52 @@
             border-bottom-color: lightskyblue;
         }
 
+    .email-text {
+        height: @cssHeightValue;
+        overflow: hidden;
+    }
+
 </style>
 
 @*<p>
-        <a asp-page="Create" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-primary">New ClientTicketNote</a>
+    <a asp-page="Create" asp-all-route-data="@MyRouteDataHelper.RouteData" class="btn btn-primary">New ClientTicketNote</a>
     </p>*@
 
+<p class="text-right" style="margin-right: 10px;">
+    <i class="fa-solid fa-expand fa-2xl fa-color" onclick="email_shrink_all()" title="Shrink All"></i>
+</p>
 
+@await Component.InvokeAsync("Pager", new iTech.ViewComponents.PagerViewModel() { Pager = Model.Pager, PagePath = ViewContext.HttpContext.Request.Path, PageQueryString = ViewContext.HttpContext.Request.QueryString.ToString() })
 @foreach (var item in Model.Email)
 {
 
-    <div class="card">
+
+    string emailDivId = emailDivIdBase + count;
+    string bookmarkDivId = bookmarkDivIdBase + count;
+
+    <div class="card" id="@bookmarkDivId">
         <div class="card-header">
-            @Html.DisplayFor(modelItem => item.Subject)
-            <a asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Tickets/Works/Create" asp-route-rClientTicketEmailId="@item.ClientTicketEmailId" class="btn btn-sm btn-success">Create Work</a>
+            @*<div class="container-fluid">*@
+
+            <div class="row">
+                <div class="col-8 font-weight-bold">
+                    @Html.DisplayFor(modelItem => item.Subject)
+                    @if (item.ClientTicket.ClientTicketStatus.TicketStatusTypeId == 3)
+                    {
+                        <button>closed</button>
+                    }
+                </div>
+                <div class="col-4 text-right">
+                    <a asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Tickets/Works/Create" asp-route-rCompanyId="@Model.rCompanyId" asp-route-rClientId="@Model.rClientId" asp-route-rClientTicketId="@item.ClientTicketId" asp-route-rClientTicketEmailId="@item.ClientTicketEmailId" class="fa-solid fa-circle-plus fa-2xl fa-color" title="Create Work From Emaail"></a>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+                    <a asp-area="Admin" asp-page="/Clients/Tickets/Details" asp-route-rCompanyId="@Model.rCompanyId" asp-route-rClientId="@Model.rClientId" asp-route-rClientTicketId="@item.ClientTicketId"><i class="fa-solid fa-ticket fa-2xl fa-color" title="Ticket"></i></a>
+                    &nbsp;
+                    <a asp-area="Admin" asp-page="/Clients/Tickets/Works/Index" asp-route-rCompanyId="@Model.rCompanyId" asp-route-rClientId="@Model.rClientId" asp-route-rClientTicketId="@item.ClientTicketId"><i class="fa-solid fa-person-digging fa-2xl fa-color" title="Work"></i></a>
+                </div>
+            </div>
         </div>
+        @*</div>*@
         <div class="card-body">
             <div class="card-text">
                 <div class="small">
@@ -43,11 +79,59 @@
                     <div>CC: @Html.DisplayFor(modelItem => item.Cc)</div>
                     <div>Privacy: @Html.DisplayFor(modelItem => item.PrivacyType.Name)</div>
                 </div>
+
+
                 <hr />
-                <div class="pre-line">@Html.DisplayFor(modelItem => item.TextBody)</div>
+                <i class="fa-solid fa-expand fa-xl fa-color float-right" onclick="email_expand('@count')" title="Expand/Shrink"></i>
+
+                <div id="@emailDivId" class="email-text pre-line">@Html.DisplayFor(modelItem => item.TextBody)</div>
+
+                <i class="fa-solid fa-expand fa-xl fa-color float-right" onclick="email_expand('@count')" title="Expand/Shrink"></i>
 
             </div>
         </div>
     </div>
-    <p>&nbsp;</p>
+    <p class="text-right" style="margin:10px;">
+        <i class="fa-solid fa-circle-up fa-color" onclick="scroll_top()"></i>
+    </p>
+
+    count++;
 }
+
+
+<script>
+
+    function scroll_top() {
+        window.scrollTo(0,0);
+    }
+
+        function email_shrink_all() {
+            $('.email-text').css("height", @divHeight);
+            $('.email-text').css("overflow", "hidden");
+            //$('.email-text').css("-max-height", @divHeight);
+        }
+
+        function email_expand(count) {
+            var textbox = "#" + '@emailDivIdBase' + count;
+            var bookmark = "#" + '@bookmarkDivIdBase' + count;
+
+            if ($(textbox).height() > @divHeight) {
+                //$(selector).css("max-height", @divHeight);
+                $(textbox).css("height", @divHeight);
+                $(textbox).css("overflow", "hidden")
+
+            }
+            else {
+                //$(selector).css("max-height", 'fit-content');
+                email_shrink_all();
+                $(textbox).css("height", 'fit-content');
+                $(textbox).css("overflow", "visible")
+            }
+
+            location.hash = bookmark;
+
+            //alert("all good");
+        }
+
+
+</script>

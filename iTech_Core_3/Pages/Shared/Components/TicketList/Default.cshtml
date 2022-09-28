@@ -1,0 +1,101 @@
+﻿@model iTech.ViewComponents.TicketListViewComponentModel
+@inject iTech.Data.ApplicationDbContext _context
+
+
+<div id="ticket-list" class="tickets-list">
+    @await Component.InvokeAsync("Pager", new iTech.ViewComponents.PagerViewModel() { Pager = Model.Pager, PagePath = ViewContext.HttpContext.Request.Path, PageQueryString = ViewContext.HttpContext.Request.QueryString.ToString() })
+    <table class="table table-sm table-striped table-bordered">
+        <thead>
+            <tr>
+                <th class="fit">
+                    <ul class="nav nav-pills">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false" style="width:125px;">Status</a>
+                            <div class="dropdown-menu" style="font-size:10px;">
+                                <a asp-page="Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="">All (Not Closed)</a>
+                                <a asp-page="Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="1">New</a>
+                                <a asp-page="Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="2">Open</a>
+                                <a asp-page="Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="3">Closed</a>
+                            </div>
+                        </li>
+                    </ul>
+                </th>
+                <th>
+                    Client
+                </th>
+                <th>
+                    Ticket
+                </th>
+                <th>
+                    Counts
+                </th>
+                <th class="fit">Options</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.ClientTickets.ToList().OrderByDescending(c => c.IssueDate))
+            {
+                string trclass = string.Empty;
+                string badgecolor = string.Empty;
+
+                int emailCount = item.ClientTicketEmails.Count();
+                int workCount = item.ClientTicketWorks.Count();
+
+@*                int emailCount = _context.ClientTicketEmails.Where(a => a.ClientTicketId == item.ClientTicketId).Count();
+                int workCount = _context.ClientTicketWorks.Where(a => a.ClientTicketId == item.ClientTicketId).Count();
+*@
+
+                if (item.ClientTicketStatus.TicketStatusTypeId == 1)
+                {
+                    badgecolor = "badge-new";
+                }
+                else if (item.ClientTicketStatus.TicketStatusTypeId == 2)
+                {
+                    badgecolor = "badge-open";
+                }
+                else
+                {
+                    badgecolor = "badge-closed";
+                    if (emailCount == 0 & workCount == 0)
+                    {
+                        badgecolor = "badge-bad-ticket";
+                    }
+                }
+
+
+
+
+                <tr class="@trclass">
+                    <td class="fit">
+                        <div><span class="badge badge-ticket-status @badgecolor">@Html.DisplayFor(modelItem => item.ClientTicketStatus.Name) </span></div>
+                    </td>
+                    <td>
+                        <div class="small"><a asp-page="./Index" asp-route-rCompanyId="@item.Client.CompanyId" asp-route-rClientId="@item.ClientId" asp-route-rStatus="">@Html.DisplayFor(modelItem => item.Client.Name)</a></div>
+                    </td>
+                    <td>
+                        <div class="font-weight-bold">@Html.DisplayFor(modelItem => item.Name)</div>
+                        <div class="small">@item.IssueDate.DayOfWeek @Html.DisplayFor(modelItem => item.IssueDate)</div>
+                    </td>
+                    <td class="small">
+                        <div><a asp-page="./Emails/Index" class="ddropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" asp-route-rStatus="" title="Email">Emails</a>: @emailCount</div>
+                        <div><a asp-page="./Works/Index" class="ddropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" asp-route-rStatus="" title="Work">Work</a>: @workCount</div>
+                    </td>
+                    <td class="fit small">
+                        <div>
+                            [<a asp-page="./Details" class="ddropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" title="Details">Details</a>]
+                        </div>
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan=4>Total: @Model.TotalCount</td>
+            </tr>
+        </tfoot>
+    </table>
+    <dv>
+        @await Component.InvokeAsync("Pager", new iTech.ViewComponents.PagerViewModel() { Pager = Model.Pager, PagePath = ViewContext.HttpContext.Request.Path, PageQueryString = ViewContext.HttpContext.Request.QueryString.ToString() })
+    </dv>
+</div>

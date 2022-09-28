@@ -10,7 +10,7 @@ using iTech.Data;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.AspNetCore.Builder;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
+namespace iTech.Areas.Admin.Pages.Clients.Tickets.Works
 {
     public class EditModel : PageModel
     {

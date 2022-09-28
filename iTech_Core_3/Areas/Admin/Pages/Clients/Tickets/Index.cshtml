@@ -1,134 +1,19 @@
 ﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Tickets/Index"
-@model iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.IndexModel
+@model iTech.Areas.Admin.Pages.Clients.Tickets.IndexModel
+@{
+}
+
 
 @{
-    //        public iTech.Data.ApplicationDbContext context = new iTech.Data.ApplicationDbContext();
     ViewData["Title"] = "Client Tickets";
 }
 
 
 
-<p class="container-fluid">
-    <div class="row">
-        <div class="col-3">
             @if (Model.rClientId != 0)
             {
                 <a asp-page="Create" asp-all-route-data="@MyRouteDataHelper.RouteData" title="New Ticket" class="btn btn-sm btn-success"><i class="fa fa-ticket-alt"></i> New Ticket</a>
             }
-        </div>
-        <div class="col-9 text-right">
-            <div class="float-right">
-            </div>
-        </div>
-    </div>
-</p>
-<table class="table table-sm table-striped table-bordered">
-    <thead>
-        <tr>
-            <th class="fit">
-                <ul class="nav nav-pills">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false" style="width:125px;">Status</a>
-                        <div class="dropdown-menu" style="font-size:10px;">
-                            <a asp-page="Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="">All (Not Closed)</a>
-                            <a asp-page="Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="1">New</a>
-                            <a asp-page="Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="2">Open</a>
-                            <a asp-page="Index" class="dropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rStatus="3">Closed</a>
-                        </div>
-                    </li>
-                </ul>
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicket[0].Client.Name)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.ClientTicket[0].Name)
-            </th>
-            <th>
-                Counts
-            </th>
-            <th class="fit">Options</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model.ClientTicket)
-        {
-            string trclass = string.Empty;
-            string badgecolor = string.Empty;
-
-            int emailCount = @Model._context.ClientTicketEmails.Where(a => a.ClientTicketId == item.ClientTicketId).Count();
-            int workCount = @Model._context.ClientTicketWorks.Where(a => a.ClientTicketId == item.ClientTicketId).Count();
-
-            int? closedClientTicketStatusId = null;
-            int? newClientTicketStatusId = null;
-
-            if (item.ClientTicketStatus.TicketStatusTypeId == 1)
-            {
-                badgecolor = "badge-new";
-                closedClientTicketStatusId = Model._context.ClientTicketStatuses.Where(m => m.TicketStatusTypeId == 3).Where(m => m.IsDefault).Select(m => m.ClientTicketStatusId).SingleOrDefault();
-                //trclass = "ticket-status-new";
-            }
-            else if (item.ClientTicketStatus.TicketStatusTypeId == 2)
-            {
-                badgecolor = "badge-open";
-                closedClientTicketStatusId = Model._context.ClientTicketStatuses.Where(m => m.TicketStatusTypeId == 3).Where(m => m.IsDefault).Select(m => m.ClientTicketStatusId).SingleOrDefault();
-                //trclass = "ticket-status-open";
-            }
-            else
-            {
-                badgecolor = "badge-closed";
-                newClientTicketStatusId = Model._context.ClientTicketStatuses.Where(m => m.TicketStatusTypeId == 1).Where(m => m.IsDefault).Select(m => m.ClientTicketStatusId).SingleOrDefault();
-
-                //trclass = "ticket-status-closed";
-            }
 
 
-            if (emailCount == 0 & workCount == 0)
-            {
-                badgecolor = "badge-bad-ticket";
-            }
-
-
-            <tr class="@trclass">
-                <td class="fit">
-                    <div><span class="badge badge-ticket-status @badgecolor">@Html.DisplayFor(modelItem => item.ClientTicketStatus.Name)</span></div>
-                </td>
-                <td>
-                    <div class="small"><a asp-page="./Index" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rStatus="">@Html.DisplayFor(modelItem => item.Client.Name)</a></div>
-                </td>
-                <td>
-                    <div class="font-weight-bold">@Html.DisplayFor(modelItem => item.Name)</div>
-                    <div class="small">@item.IssueDate.DayOfWeek @Html.DisplayFor(modelItem => item.IssueDate)</div>
-                </td>
-                <td class="small">
-                    <div><a asp-page="./Emails/Index" class="ddropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" title="Email">Emails</a>: @emailCount</div>
-                    <div><a asp-page="./Works/Index" class="ddropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" title="Work">Work</a>: @workCount</div>
-                </td>
-                <td class="fit small">
-                    @*                    <ul class="nav nav-pills">
-                        <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false" style="width:150px">Select</a>
-                        <div class="dropdown-menu">
-                    *@
-                    <div>
-                        [<a asp-page="./Details" class="ddropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" title="Details">Details</a>]
-                    </div>
-                    @*<a asp-page="./Notes/Index" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" title="Notes"></a>*@
-                    @*                          </div>
-                        </li>
-                        </ul>
-                    *@
-                </td>
-
-            </tr>
-        }
-    </tbody>
-</table>
-
-
-@await Component.InvokeAsync("Pager", new iTech.ViewComponents.PagerViewModel() { Pager = Model.Pager, PagePath = HttpContext.Request.Path, PageQueryString = HttpContext.Request.QueryString.ToString() })
-
-@*<partial name="Pager" model="new iTech.Pages.Shared.PagerModel(Model.Pager) { PagePath = (HttpContext.Request.Path + HttpContext.Request.QueryString) }" />*@
-
-@*@(await Html.RenderComponentAsync<iTech.Components.Pager>(RenderMode.Static, new { myPager = Model.Pager }))*@
-
+@await Component.InvokeAsync("TicketList", new { model = Model.TicketListViewComponentModel })

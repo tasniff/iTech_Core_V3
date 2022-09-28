@@ -86,5 +86,12 @@ namespace iTech.ViewComponents
         public int PageSize { get; set; } = 15;
 
         public int TotalPages { get; set; } = 10;
+
+        public bool UseAjax { get; set; }
+
+        public string DivId { get; set; }
+
+        public int MaxPages { get; set; } = 20;
     }
+
 }

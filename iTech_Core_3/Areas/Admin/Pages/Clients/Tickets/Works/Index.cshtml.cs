@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using iTech.Data;
 using System.Globalization;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
+namespace iTech.Areas.Admin.Pages.Clients.Tickets.Works
 {
     public class IndexModel : PageModel
     {
@@ -34,7 +34,7 @@ namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
             }
             else
             {
-                startDate = datetimehelp.FirstDayOfMonth(DateTime.Today).AddMonths(-2);
+                startDate = datetimehelp.FirstDayOfMonth(DateTime.Today).AddMonths(-4);
             }
 
             if (DateTime.TryParse(sEndDate, out endDate))

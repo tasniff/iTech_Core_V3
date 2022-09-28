@@ -39,7 +39,6 @@ namespace iTech.Data
 
         public double Hours { get; set; }
 
-        [Required]
         [StringLength(255)]
         public string Summary { get; set; }
 

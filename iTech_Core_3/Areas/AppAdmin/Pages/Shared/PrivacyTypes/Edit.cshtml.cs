@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using iTech.Data;
 
-namespace iTech_Core_3.Areas.AppAdmin.Pages.Shared.PrivacyTypes
+namespace iTech.Areas.AppAdmin.Pages.Shared.PrivacyTypes
 {
     public class EditModel : PageModel
     {

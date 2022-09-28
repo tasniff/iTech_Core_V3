@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Threading.Tasks;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets
+namespace iTech.Areas.Admin.Pages.Clients.Tickets
 {
     public class CreateModel : PageModel
     {

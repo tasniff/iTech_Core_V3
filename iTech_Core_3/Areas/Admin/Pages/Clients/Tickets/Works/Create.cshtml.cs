@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using iTech.Data;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Clients.Tickets.Works
+namespace iTech.Areas.Admin.Pages.Clients.Tickets.Works
 {
     public class CreateModel : PageModel
     {

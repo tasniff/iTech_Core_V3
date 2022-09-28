@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Companies.Rates
+namespace iTech.Areas.Admin.Pages.Companies.Rates
 {
     public class EditModel : PageModel
     {

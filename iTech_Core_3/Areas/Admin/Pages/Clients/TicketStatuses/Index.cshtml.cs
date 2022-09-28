@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Clients.TicketStatuses
+namespace iTech.Areas.Admin.Pages.Clients.TicketStatuses
 {
     public class IndexModel : PageModel
     {

@@ -2,42 +2,30 @@
 
 @{
     string companyName = "", clientName = "", ticketName = "", invoiceName = "";
-    int companyId = 0, clientId = 0, ticketId = 0, invoiceId = 0;
 
-    if (ViewData["rCompanyId"] != null)
+
+    int companyId = Convert.ToInt32(ViewData["rCompanyid"]?.ToString());
+    if (companyId > 0) 
     {
-        companyId = Convert.ToInt32(ViewData["rCompanyid"].ToString());
-        if (companyId > 0)
-        {
-            companyName = DbContext.Companies.Find(companyId).Name.ToString();
-        }
+        companyName = DbContext.Companies.Find(companyId).Name.ToString();
     }
 
-    if (ViewData["rClientId"] != null)
+    int clientId = Convert.ToInt32(ViewData["rClientId"]?.ToString());
+    if (clientId > 0)
     {
-        clientId = Convert.ToInt32(ViewData["rClientId"].ToString());
-        if (clientId > 0)
-        {
-            clientName = DbContext.Clients.Find(clientId).Name.ToString();
-        }
+        clientName = DbContext.Clients.Find(clientId).Name.ToString();
     }
 
-    if (ViewData["rClientTicketId"] != null)
+    int ticketId = Convert.ToInt32(ViewData["rClientTicketId"]?.ToString());
+    if (ticketId > 0)
     {
-        ticketId = Convert.ToInt32(ViewData["rClientTicketId"].ToString());
-        if (ticketId > 0)
-        {
-            ticketName = DbContext.ClientTickets.Find(ticketId).Name.ToString();
-        }
+        ticketName = DbContext.ClientTickets.Find(ticketId).Name.ToString();
     }
 
-    if (ViewData["rClientInvoiceId"] != null)
+    int invoiceId = Convert.ToInt32(ViewData["rClientInvoiceId"]?.ToString());
+    if (invoiceId > 0)
     {
-        invoiceId = Convert.ToInt32(ViewData["rClientInvoiceId"].ToString());
-        if (invoiceId > 0)
-        {
-            invoiceName = DbContext.ClientInvoices.Find(invoiceId).Name.ToString();
-        }
+        invoiceName = DbContext.ClientInvoices.Find(invoiceId).Name.ToString();
     }
 }
 
@@ -50,7 +38,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/lib/jquery-ui/jquery-ui.min.css" />
     <link rel="stylesheet" href="~/css/site.css" />
-    <script src="https://kit.fontawesome.com/7e101beea6.js" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/f64c0702c9.js" crossorigin="anonymous"></script>
     <script defer src="https://friconix.com/cdn/friconix.js"></script>
     <base href="~/" />
 </head>
@@ -78,36 +66,43 @@
     <div id="sidebar-container" class="sidebar-container bg-sidebar">
 
         <ul class="nav nav-pills flex-column">
-            @if (Global.IsAuthenticated())
+            @if (Context.User.Identity.IsAuthenticated)
             {
                 <li class="nav-item">
                     <a class="nav-link" asp-area="Admin" asp-page="/Companies/Index">Companies</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link" href="/Admin/Company/1/Client/0/Tickets/Index">Tickets</a>
+                </li>
+                <li class="nav-item">
+                    <hr>
+                    <a class="nav-link" asp-area="AppAdmin" asp-page="/Email/Index">Pull Email</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" asp-area="AppAdmin" asp-page="/Index">AppAdmin</a>
                 </li>
-@*                <li class="nav-item">
-                    <a class="nav-link" asp-area="Admin" asp-page="/Index">Admin</a>
+                <li>
+                    <hr>
+                    <a class="nav-link" href="#" onclick="window.history.back()">Back</a>
                 </li>
-*@            }
+            }
         </ul>
 
-        <div><a asp-area="AppAdmin" asp-page="/Email/Index">Email</a></div>
 
     </div>
 
-    @if (Global.IsAuthenticated())
-    {
+    @*    @if (Global.IsAuthenticated())
+        {
         <div class="back-button">
-            <div><button onclick="window.history.back()" class="btn btn-sm btn-primary">Back</button></div>
+        <div><button onclick="window.history.back()" class="btn btn-sm btn-primary">Back</button></div>
         </div>
-    }
-
+        }
+    *@
     <div id="content-header-container" class="content-header-container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb small">
                 <li class="breadcrumb-item"><a asp-area="" asp-page="/Index">Home</a></li>
-                @if (Global.IsAuthenticated())
+                @if (Context.User.Identity.IsAuthenticated)
                 {
                     if (companyId > 0)
                     {
@@ -132,6 +127,8 @@
                             <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">@clientName</a>
                             <div class="dropdown-menu">
                                 <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-page="/Clients/Tickets/Index">Tickets</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientTicketId="0" asp-page="/Clients/Tickets/Emails/Index">Emails</a>
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId"
                            asp-route-rClientTicketId="0" asp-page="/Clients/Tickets/Works/Index">All Work</a>
@@ -216,27 +213,26 @@
             });
 
 
-
         });
 
-        function openNav() {
+        //function openNav() {
 
-            //alert($("#sidebar").width());
+        //    //alert($("#sidebar").width());
 
-            if ($("#sidebar").width() == "0") {
-                //alert("expanding");
-                $("#sidebar").animate({ width: "200px" }, 100);
-                $("#content").animate({ marginLeft: "210px" }, 100);
-                $("#footer").animate({ paddingLeft: "210px" }, 100);
-            }
-            else {
-                //alert("shrinking");
-                $("#sidebar").animate({ width: "0" }, 100);
-                $("#content").animate({ marginLeft: "20px" }, 100);
-                $("#footer").animate({ paddingLeft: "20px" }, 100);
-            }
+        //    if ($("#sidebar").width() == "0") {
+        //        //alert("expanding");
+        //        $("#sidebar").animate({ width: "200px" }, 100);
+        //        $("#content").animate({ marginLeft: "210px" }, 100);
+        //        $("#footer").animate({ paddingLeft: "210px" }, 100);
+        //    }
+        //    else {
+        //        //alert("shrinking");
+        //        $("#sidebar").animate({ width: "0" }, 100);
+        //        $("#content").animate({ marginLeft: "20px" }, 100);
+        //        $("#footer").animate({ paddingLeft: "20px" }, 100);
+        //    }
 
-        }
+        //}
 
     </script>
 </body>

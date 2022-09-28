@@ -57,11 +57,11 @@ namespace iTech.Data
         public virtual ApplicationUser Owner { get; set; }
 
         [Display(Name = "Status")]
-        public ClientTicketStatus ClientTicketStatus { get; set; }
+        public virtual ClientTicketStatus ClientTicketStatus { get; set; }
 
-        public List<ClientTicketWork> ClientTicketWorks { get; set; }
+        public virtual List<ClientTicketWork> ClientTicketWorks { get; set; }
 
-        public List<ClientTicketEmail> ClientTicketEmails { get; set; }
+        public virtual List<ClientTicketEmail> ClientTicketEmails { get; set; }
 
     }
 }

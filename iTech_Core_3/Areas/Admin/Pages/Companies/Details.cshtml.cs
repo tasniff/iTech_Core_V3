@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Companies
+namespace iTech.Areas.Admin.Pages.Companies
 {
     public class DetailsModel : PageModel
     {

@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Companies.Addresses
+namespace iTech.Areas.Admin.Pages.Companies.Addresses
 {
     public class IndexModel : PageModel
     {

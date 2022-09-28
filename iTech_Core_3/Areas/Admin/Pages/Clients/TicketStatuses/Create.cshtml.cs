@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Clients.TicketStatuses
+namespace iTech.Areas.Admin.Pages.Clients.TicketStatuses
 {
     public class CreateModel : PageModel
     {

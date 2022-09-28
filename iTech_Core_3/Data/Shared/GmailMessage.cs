@@ -15,9 +15,10 @@ namespace iTech.Data
 
         public string Offset { get; set; }
 
-        public string From { get; set; }
 
         public string Domain { get; set; }
+
+        public string From { get; set; }
 
         public string To { get; set; }
 

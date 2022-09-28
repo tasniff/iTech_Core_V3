@@ -1,0 +1,16 @@
+﻿@page "/Admin/Company/{rCompanyId}/Client/{rClientId}/Tickets/IndexPartial"
+@model iTech.Areas.Admin.Pages.Clients.Tickets.IndexPartialModel
+@{
+}
+
+
+@{
+    ViewData["Title"] = "Client Tickets";
+
+}
+
+
+
+<partial name="Tickets/_TicketList" model="Model.TicketListModel" />
+
+

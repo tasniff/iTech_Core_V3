@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Clients.TicketStatuses
+namespace iTech.Areas.Admin.Pages.Clients.TicketStatuses
 {
     public class DetailsModel : PageModel
     {

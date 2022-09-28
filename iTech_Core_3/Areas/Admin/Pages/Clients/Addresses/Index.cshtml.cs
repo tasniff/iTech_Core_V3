@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Linq;
 
-namespace iTech_Core_3.Areas.Admin.Pages.Clients.Addresses
+namespace iTech.Areas.Admin.Pages.Clients.Addresses
 {
     public class IndexModel : PageModel
     {

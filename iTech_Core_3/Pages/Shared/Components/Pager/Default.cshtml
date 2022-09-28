@@ -1,11 +1,12 @@
 ﻿@model iTech.ViewComponents.PagerViewModel
 
+@{
+    int count = 1;
+}
+
 <div class="container-fluid">
     <div class="row">
-        <div class="col-3">
-            <div>Total: @Model.TotalItems</div>
-        </div>
-        <div class="col-9">
+        <div class="col-sm-12">
             <div class="float-right">
                 @if (Model.Pager.Pages.Any())
                 {
@@ -23,9 +24,20 @@
 
                             @foreach (var p in Model.Pager.Pages)
                             {
-                                <li class="page-item @(p == Model.Pager.CurrentPage ? "active" : "")">
-                                    <a class="page-link" href="@(Model.PagePath)@(p)">@p</a>
-                                </li>
+                                if (count <= Model.MaxPages)
+                                {
+                                    <li class="page-item @(p == Model.Pager.CurrentPage ? "active" : "")">
+                                        @if (Model.UseAjax)
+                                        {
+                                            <a href="" class="page-link" data-ajax="true" data-ajax-update="@Model.DivId" data-ajax-url="@(Model.PagePath)@(p)">@p</a>
+                                        }
+                                        else
+                                        {
+                                            <a class="page-link" href="@(Model.PagePath)@(p)">@p</a>
+                                        }
+                                    </li>
+                                }
+                                count++;
                             }
 
                             @if (Model.Pager.CurrentPage < Model.Pager.TotalPages)

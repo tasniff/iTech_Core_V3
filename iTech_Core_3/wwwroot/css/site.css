@@ -40,7 +40,7 @@ a.navbar-brand {
 }
 
 /* Provide sufficient contrast against white background */
-a {
+a  {
     color: #0366d6;
 }
 
@@ -149,9 +149,13 @@ div#sidebar-container {
     /*padding-right: 10px;*/
 }
 
-div#sidebar-container, div#content-header-container {
-    top: 50px;
-}
+    div#sidebar-container > ul > li.nav-item {
+        margin-bottom:5px;
+    }
+
+    div#sidebar-container, div#content-header-container {
+        top: 50px;
+    }
 
 
 div#header-container {
@@ -395,13 +399,16 @@ a:hover {
     font-weight: bold;
 }
 
+textarea {
+    min-height: 150px;
+}
 
 .textarea {
-    /*    min-height: 100px;
-*/
+        min-height: 100px;
+
     resize: both !important;
-    max-height: 200px !important;
-    height: 200px !important
+    max-height: 300px !important;
+    height: 300px !important
 }
 
 .textarea-work-notes {
@@ -455,3 +462,23 @@ a:hover {
 tr.bad-ticket {
     background-color: lightpink !important;
 }
+
+
+.btn-email-expand {
+    font-size: 10px;
+    padding: 1px 5px;
+    border: 1px dotted black;
+    border-radius: 5px;
+    text-align: center;
+}
+
+
+
+.fa-color {
+    color: #28a745;
+    
+}
+
+    .fa-color:hover {
+        color: #218838;
+    }

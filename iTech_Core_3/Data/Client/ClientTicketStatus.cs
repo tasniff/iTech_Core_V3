@@ -19,10 +19,11 @@ namespace iTech.Data
         public int ClientId { get; set; }
 
         [Display(Name = "Disabled")]
-        public bool Disabled { get; set; }
+        public bool Disabled { get; set; } = true;
 
-        [Display(Name = "Default")]
-        public bool IsDefault { get; set; }
+        [Display(Name = "Default Closed")]
+        public bool IsDefault { get; set; } = false;
+
 
         public int TicketStatusTypeId { get; set; }
 
@@ -36,7 +37,7 @@ namespace iTech.Data
         [DataType(DataType.MultilineText)]
         public string Notes { get; set; }
 
-        public int Order { get; set; }
+        public int Order { get; set; } = 999;
 
         [Display(Name = "Date Created")]
         public DateTime DateCreated { get; set; }

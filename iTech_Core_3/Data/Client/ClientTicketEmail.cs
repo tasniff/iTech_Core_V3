@@ -30,6 +30,10 @@ namespace iTech.Data
         [StringLength(1000)]
         public string Sender { get; set; }
 
+        [StringLength(255)]
+        public string Domain { get; set; }
+
+
         [StringLength(1000)]
         public string From { get; set; }
 

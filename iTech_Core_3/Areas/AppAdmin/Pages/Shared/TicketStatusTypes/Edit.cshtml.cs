@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace iTech_Core_3.Areas.AppAdmin.Pages.Shared.TicketStatusTypes
+namespace iTech.Areas.AppAdmin.Pages.Shared.TicketStatusTypes
 {
     public class EditModel : PageModel
     {
