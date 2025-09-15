@@ -34,7 +34,7 @@ namespace iTech.Areas.Admin.Pages.Clients.Tickets.Works
             }
             else
             {
-                startDate = datetimehelp.FirstDayOfMonth(DateTime.Today).AddMonths(-4);
+                startDate = datetimehelp.FirstDayOfMonth(DateTime.Today).AddMonths(-1);
             }
 
             if (DateTime.TryParse(sEndDate, out endDate))
