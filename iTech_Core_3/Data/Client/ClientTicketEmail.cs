@@ -11,10 +11,14 @@ namespace iTech.Data
         {
             Date = DateCreated = DateModified = DateTime.Now;
             PrivacyTypeId = 1;  // 1- Public, 2 - Private
+            Archived = false;
 
         }
 
         public int ClientTicketEmailId { get; set; }
+
+
+        public bool Archived { get; set; }
 
         [Display(Name = "Client")]
         public int ClientTicketId { get; set; }

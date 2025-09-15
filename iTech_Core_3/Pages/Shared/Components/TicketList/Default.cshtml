@@ -41,7 +41,7 @@
                 int emailCount = item.ClientTicketEmails.Count();
                 int workCount = item.ClientTicketWorks.Count();
 
-@*                int emailCount = _context.ClientTicketEmails.Where(a => a.ClientTicketId == item.ClientTicketId).Count();
+                @*                int emailCount = _context.ClientTicketEmails.Where(a => a.ClientTicketId == item.ClientTicketId).Count();
                 int workCount = _context.ClientTicketWorks.Where(a => a.ClientTicketId == item.ClientTicketId).Count();
 *@
 
@@ -78,7 +78,18 @@
                     </td>
                     <td class="small">
                         <div><a asp-page="./Emails/Index" class="ddropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" asp-route-rStatus="" title="Email">Emails</a>: @emailCount</div>
-                        <div><a asp-page="./Works/Index" class="ddropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" asp-route-rStatus="" title="Work">Work</a>: @workCount</div>
+                        @if (workCount > 0)
+                        {
+                            <div class="">
+                                <a asp-page="./Works/Index" class="ddropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" asp-route-rStatus="" title="Work">Work</a>:
+                                @workCount
+                                <span class="text-danger font-weight-bold"> **</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div><a asp-page="./Works/Index" class="ddropdown-item" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientId="@item.ClientId" asp-route-rClientTicketId="@item.ClientTicketId" asp-route-rStatus="" title="Work">Work</a>: @workCount</div>
+                        }
                     </td>
                     <td class="fit small">
                         <div>

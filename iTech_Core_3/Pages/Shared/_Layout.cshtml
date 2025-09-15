@@ -5,7 +5,7 @@
 
 
     int companyId = Convert.ToInt32(ViewData["rCompanyid"]?.ToString());
-    if (companyId > 0) 
+    if (companyId > 0)
     {
         companyName = DbContext.Companies.Find(companyId).Name.ToString();
     }
@@ -92,11 +92,11 @@
     </div>
 
     @*    @if (Global.IsAuthenticated())
-        {
-        <div class="back-button">
-        <div><button onclick="window.history.back()" class="btn btn-sm btn-primary">Back</button></div>
-        </div>
-        }
+    {
+    <div class="back-button">
+    <div><button onclick="window.history.back()" class="btn btn-sm btn-primary">Back</button></div>
+    </div>
+    }
     *@
     <div id="content-header-container" class="content-header-container">
         <nav aria-label="breadcrumb">
@@ -115,9 +115,9 @@
                                 <hr />
                                 <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-page="/Companies/Details">Details</a>
                                 @*<a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Edit">Edit</a>
-                                    <hr />
-                                    <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Addresses/Index">Addresses</a>
-                                    <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Rates/Index">Rates</a>*@
+                        <hr />
+                        <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Addresses/Index">Addresses</a>
+                        <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@ViewData["rCompanyId"]" asp-page="/Companies/Rates/Index">Rates</a>*@
                             </div>
                         </li>
                     }
@@ -137,10 +137,10 @@
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-page="/Clients/Details">Details</a>
                                 @*<a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Edit">Edit</a>
-                                    <hr />
-                                    <a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Addresses/Index">Addresses</a>
-                                    <a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Rates/Index">Rates</a>
-                                    <a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/TicketStatuses/Index">Ticket Statuses</a>*@
+                        <hr />
+                        <a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Addresses/Index">Addresses</a>
+                        <a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Rates/Index">Rates</a>
+                        <a class="dropdown-item small" asp-area="Admin" asp-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/TicketStatuses/Index">Ticket Statuses</a>*@
                             </div>
                         </li>
                     }
@@ -152,7 +152,7 @@
                                 <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientTicketId="@ticketId" asp-page="/Clients/Tickets/Emails/Index">Emails</a>
                                 <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientTicketId="@ticketId" asp-page="/Clients/Tickets/Works/Index">Work</a>
                                 <hr />
-                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientTicketId="@ticketId" asp-page="/Clients/Tickets/Details">Details</a>
+                                <a class="dropdown-item small" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientTicketId="@ticketId" asp-page="/Clients/Tickets/Edit">Details</a>
                             </div>
                         </li>
                     }
@@ -168,6 +168,21 @@
                 }
             </ol>
         </nav>
+
+        <ul class="nav nav-pills">
+            @if (clientId > 0)
+            {
+                <li><a class="btn btn-sm btn-primary btn-item-nav" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-page="/Clients/Tickets/Index">Tickets</a></li>
+            }
+            @if (ticketId > 0)
+            {
+                <li><a class="btn btn-sm btn-primary btn-item-nav" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientTicketId="@ticketId" asp-page="/Clients/Tickets/Edit">Ticket</a></li>
+                <li><a class="btn btn-sm btn-primary btn-item-nav" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientTicketId="@ticketId" asp-page="/Clients/Tickets/Emails/Index">Emails</a></li>
+                <li><a class="btn btn-sm btn-primary btn-item-nav" asp-area="Admin" asp-route-rCompanyId="@companyId" asp-route-rClientId="@clientId" asp-route-rClientTicketId="@ticketId" asp-page="/Clients/Tickets/Works/Index">Work</a></li>
+            }
+            
+        </ul>
+
     </div>
 
     <div class="content" id="content">
@@ -215,24 +230,24 @@
 
         });
 
-        //function openNav() {
+                //function openNav() {
 
-        //    //alert($("#sidebar").width());
+                //    //alert($("#sidebar").width());
 
-        //    if ($("#sidebar").width() == "0") {
-        //        //alert("expanding");
-        //        $("#sidebar").animate({ width: "200px" }, 100);
-        //        $("#content").animate({ marginLeft: "210px" }, 100);
-        //        $("#footer").animate({ paddingLeft: "210px" }, 100);
-        //    }
-        //    else {
-        //        //alert("shrinking");
-        //        $("#sidebar").animate({ width: "0" }, 100);
-        //        $("#content").animate({ marginLeft: "20px" }, 100);
-        //        $("#footer").animate({ paddingLeft: "20px" }, 100);
-        //    }
+                //    if ($("#sidebar").width() == "0") {
+                //        //alert("expanding");
+                //        $("#sidebar").animate({ width: "200px" }, 100);
+                //        $("#content").animate({ marginLeft: "210px" }, 100);
+                //        $("#footer").animate({ paddingLeft: "210px" }, 100);
+                //    }
+                //    else {
+                //        //alert("shrinking");
+                //        $("#sidebar").animate({ width: "0" }, 100);
+                //        $("#content").animate({ marginLeft: "20px" }, 100);
+                //        $("#footer").animate({ paddingLeft: "20px" }, 100);
+                //    }
 
-        //}
+                //}
 
     </script>
 </body>

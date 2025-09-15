@@ -24,7 +24,7 @@ namespace iTech.Areas.Admin.Pages.Clients.Tickets.Works
 
         public bool ShowTicket { get; set; } = true;
 
-        public async Task OnGetAsync(int rCompanyId, int rClientId, int rClientTicketId, string sStartDate, string sEndDate)
+        public async Task OnGetAsync(int rCompanyId, int rClientId, int rClientTicketId, string sStartDate, string sEndDate, string rUserName)
         {
 
             DateTime startDate, endDate;
@@ -91,6 +91,11 @@ namespace iTech.Areas.Admin.Pages.Clients.Tickets.Works
                     .ToListAsync();
             }
 
+            if (!String.IsNullOrEmpty(rUserName))
+            {
+                ClientTicketWork = ClientTicketWork.Where(u => u.ApplicationUser.UserName == rUserName).ToList();
+            }
+
             ClientTicketWork = ClientTicketWork
                     .Where(c => c.DateWorkDone >= startDate)
                     .Where(c => c.DateWorkDone <= endDate)
@@ -100,6 +105,7 @@ namespace iTech.Areas.Admin.Pages.Clients.Tickets.Works
 
             ViewData["sStartDate"] = startDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             ViewData["sEndDate"] = endDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            ViewData["rUserName"] = rUserName;
 
         }
     }

@@ -39,7 +39,7 @@
 </p>
 
 @await Component.InvokeAsync("Pager", new iTech.ViewComponents.PagerViewModel() { Pager = Model.Pager, PagePath = ViewContext.HttpContext.Request.Path, PageQueryString = ViewContext.HttpContext.Request.QueryString.ToString() })
-@foreach (var item in Model.Email)
+@foreach (var item in Model.EmailList)
 {
 
 
@@ -53,12 +53,24 @@
             <div class="row">
                 <div class="col-8 font-weight-bold">
                     @Html.DisplayFor(modelItem => item.Subject)
+                    @if (item.Archived)
+                    {
+                        <button class="btn btn-sm btn-danger">Archived</button>
+                    }
                     @if (item.ClientTicket.ClientTicketStatus.TicketStatusTypeId == 3)
                     {
-                        <button>closed</button>
+                        <button class="btn btn-sm btn-primary">closed</button>
                     }
                 </div>
                 <div class="col-4 text-right">
+                    @if (!item.Archived)
+                    {
+                        <a asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Tickets/Emails/Index" asp-route-rCompanyId="@Model.rCompanyId" asp-route-rClientId="@Model.rClientId" asp-route-rClientTicketId="@Model.rClientTicketId" asp-route-rEmailIdToArchive="@item.ClientTicketEmailId" class="fa-solid fa-inbox fa-2xl fa-color" title="Archive"></a>
+                        <span>
+                            &nbsp; &nbsp; &nbsp; &nbsp;
+                            &nbsp; &nbsp; &nbsp; &nbsp;
+                        </span>
+                    }
                     <a asp-area="Admin" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-page="/Clients/Tickets/Works/Create" asp-route-rCompanyId="@Model.rCompanyId" asp-route-rClientId="@Model.rClientId" asp-route-rClientTicketId="@item.ClientTicketId" asp-route-rClientTicketEmailId="@item.ClientTicketEmailId" class="fa-solid fa-circle-plus fa-2xl fa-color" title="Create Work From Emaail"></a>
                     &nbsp;&nbsp;&nbsp;&nbsp;
                     &nbsp;&nbsp;&nbsp;&nbsp;
@@ -72,6 +84,7 @@
         <div class="card-body">
             <div class="card-text">
                 <div class="small">
+                    <div>Archived: @item.Archived</div>
                     <div>Date: @item.Date.DayOfWeek @Html.DisplayFor(modelItem => item.Date)</div>
                     <div>MessageId: @Html.DisplayFor(modelItem => item.MessageId)</div>
                     <div>From: @Html.DisplayFor(modelItem => item.From)</div>
@@ -102,36 +115,36 @@
 <script>
 
     function scroll_top() {
-        window.scrollTo(0,0);
+        window.scrollTo(0, 0);
     }
 
-        function email_shrink_all() {
-            $('.email-text').css("height", @divHeight);
-            $('.email-text').css("overflow", "hidden");
-            //$('.email-text').css("-max-height", @divHeight);
+    function email_shrink_all() {
+        $('.email-text').css("height", @divHeight);
+        $('.email-text').css("overflow", "hidden");
+        //$('.email-text').css("-max-height", @divHeight);
+    }
+
+    function email_expand(count) {
+        var textbox = "#" + '@emailDivIdBase' + count;
+        var bookmark = "#" + '@bookmarkDivIdBase' + count;
+
+        if ($(textbox).height() > @divHeight) {
+            //$(selector).css("max-height", @divHeight);
+            $(textbox).css("height", @divHeight);
+            $(textbox).css("overflow", "hidden")
+
+        }
+        else {
+            //$(selector).css("max-height", 'fit-content');
+            email_shrink_all();
+            $(textbox).css("height", 'fit-content');
+            $(textbox).css("overflow", "visible")
         }
 
-        function email_expand(count) {
-            var textbox = "#" + '@emailDivIdBase' + count;
-            var bookmark = "#" + '@bookmarkDivIdBase' + count;
+        location.hash = bookmark;
 
-            if ($(textbox).height() > @divHeight) {
-                //$(selector).css("max-height", @divHeight);
-                $(textbox).css("height", @divHeight);
-                $(textbox).css("overflow", "hidden")
-
-            }
-            else {
-                //$(selector).css("max-height", 'fit-content');
-                email_shrink_all();
-                $(textbox).css("height", 'fit-content');
-                $(textbox).css("overflow", "visible")
-            }
-
-            location.hash = bookmark;
-
-            //alert("all good");
-        }
+        //alert("all good");
+    }
 
 
 </script>

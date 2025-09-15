@@ -50,6 +50,10 @@ a  {
     border-color: #1861ac;
 }
 
+.btn-item-nav {
+    margin: 2px 0px 2px 5px;
+}
+
 .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
     color: #fff;
     background-color: #1b6ec2;
