@@ -73,7 +73,14 @@
                         <div class="small"><a asp-page="./Index" asp-route-rCompanyId="@item.Client.CompanyId" asp-route-rClientId="@item.ClientId" asp-route-rStatus="">@Html.DisplayFor(modelItem => item.Client.Name)</a></div>
                     </td>
                     <td>
-                        <div class="font-weight-bold">@Html.DisplayFor(modelItem => item.Name)</div>
+                        @if (workCount > 0)
+                        {
+                            <div class="font-weight-bold text-success">@Html.DisplayFor(modelItem => item.Name)</div>
+                        }
+                        else
+                        {
+                            <div class="font-weight-bold text-danger">@Html.DisplayFor(modelItem => item.Name)</div>
+                        }
                         <div class="small">@item.IssueDate.DayOfWeek @Html.DisplayFor(modelItem => item.IssueDate)</div>
                     </td>
                     <td class="small">

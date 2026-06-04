@@ -21,6 +21,7 @@ namespace iTech.Data
         {
             int id = _context.ClientDomains
                 .Where(d => d.Domain.ToLower().Trim() == domain.ToLower().Trim())
+                .Where(d => d.Client.Disabled == false)
                 .Select(d => d.ClientId)
                 .FirstOrDefault();
             return id;

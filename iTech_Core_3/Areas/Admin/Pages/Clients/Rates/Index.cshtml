@@ -32,7 +32,8 @@
     <tbody>
         @foreach (var item in Model.ClientRate)
         {
-        <tr>
+            string rowDisabled = item.Disabled ? "disabled-row" : "";
+            <tr class="@rowDisabled">
             <td>
                 <a asp-page="./Details" asp-all-route-data="@MyRouteDataHelper.RouteData" asp-route-rClientRateId="@item.ClientRateId" class="btn btn-sm btn-primary">Details</a>
             </td>

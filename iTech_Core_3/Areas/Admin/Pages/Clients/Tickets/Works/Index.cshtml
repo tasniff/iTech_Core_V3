@@ -30,8 +30,8 @@
             </div>
         </div>
         <div class="col">
-            <input type="hidden" name="rUserName" value="@ViewData["rUserName"]"/>
-            <input type="submit" name="submit"/>
+            <input type="hidden" name="rUserName" value="@ViewData["rUserName"]" />
+            <input type="submit" name="submit" />
 
         </div>
     </div>
@@ -65,7 +65,7 @@
                     {
                         <div class="font-weight-bold">
                             <a asp-page="/Clients/Tickets/Works/Index" asp-route-rCompanyId="@item.ClientTicket.Client.CompanyId" asp-route-rCLientId="@item.ClientTicket.ClientId"
-                       asp-route-rClientTicketId="@item.ClientTicketId" asp-route-rUserId="@item.ApplicationUser.UserName">@Html.DisplayFor(modelItem => item.ClientTicket.Name)</a>
+                               asp-route-rClientTicketId="@item.ClientTicketId" asp-route-rUserId="@item.ApplicationUser.UserName">@Html.DisplayFor(modelItem => item.ClientTicket.Name)</a>
                         </div>
                         <hr />
                     }
@@ -76,9 +76,10 @@
                 <td>
                     <div>@Html.DisplayFor(modelItem => item.Hours)</div>
                     <div class="small">@item.DateWorkDone.DayOfWeek @Html.DisplayFor(modelItem => item.DateWorkDone)</div>
-                    <div class="small">@Html.DisplayFor(modelItem => item.ClientRate.Name)</div>
-                    <div class="small"> <a asp-page="/Clients/Tickets/Works/Index" asp-route-rCompanyId="@item.ClientTicket.Client.CompanyId" asp-route-rCLientId="@item.ClientTicket.ClientId"
-                       asp-route-rUserName="@item.ApplicationUser.UserName">@Html.DisplayFor(modelItem => item.ApplicationUser.UserName)</a></div>
+                    <div class="small">@Html.DisplayFor(modelItem => item.ClientRate.Name) (@item.ClientRate.CompanyRate.Amount)</div>
+                    <div class="small">
+                        <a asp-page="/Clients/Tickets/Works/Index" asp-route-rCompanyId="@item.ClientTicket.Client.CompanyId" asp-route-rCLientId="@item.ClientTicket.ClientId" asp-route-rUserName="@item.ApplicationUser.UserName">@Html.DisplayFor(modelItem => item.ApplicationUser.UserName)</a>
+                    </div>
                 </td>
             </tr>
         }

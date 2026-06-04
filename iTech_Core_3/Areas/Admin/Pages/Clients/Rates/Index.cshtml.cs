@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using iTech.Data;
+using Org.BouncyCastle.Crypto.Engines;
 
 namespace iTech
 {
@@ -33,7 +34,8 @@ namespace iTech
                 .Include(c => c.CompanyRate)
                 .Include(c => c.CompanyRate.BillingType)
                 .Where(c => c.ClientId == rClientId)
-                .OrderBy(c => c.Order)
+                .OrderBy(c => c.Disabled)
+                .ThenBy(c => c.Order)
                 .ToListAsync();
         }
     }
